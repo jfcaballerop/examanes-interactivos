@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trabajo de Sociales — Parque Nacional de Sierra Nevada</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      :root {
+        --frame: #8fb3d9;
+        --line: #6c9bc9;
+        --text: #1f2937;
+        --blue: #4a7fb0;
+        --teal: #3f8f8a;
+        --orange: #e8834a;
+        --red: #d9534f;
+        --green: #5a9e4b;
+        --strong: #1e4f7a;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", system-ui, sans-serif;
+        color: var(--text);
+        background: #dbe7f3;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      /* ---------- Barra de herramientas (solo pantalla) ---------- */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+        padding: 14px;
+        font-size: 0.95rem;
+      }
+
+      .toolbar a,
+      .toolbar button {
+        font: inherit;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 14px;
+        cursor: pointer;
+        text-decoration: none;
+        background: #2563eb;
+        color: #fff;
+      }
+
+      .toolbar a.secondary {
+        background: #fff;
+        color: #2563eb;
+        border: 1px solid #2563eb;
+      }
+
+      .toolbar .hint {
+        color: #475569;
+        font-size: 0.85rem;
+      }
+
+      /* ---------- Folio A4 horizontal ---------- */
+      .sheet-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: 0 16px 32px;
+        overflow-x: auto;
+      }
+
+      .sheet {
+        position: relative;
+        width: 297mm;
+        height: 210mm;
+        background: #eef4fb;
+        padding: 6mm;
+        box-shadow: 0 10px 30px rgba(30, 64, 120, 0.25);
+        flex-shrink: 0;
+      }
+
+      .frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #fff;
+        border: 1.2mm solid var(--frame);
+        border-radius: 7mm;
+        padding: 11mm 11mm 10mm;
+        display: grid;
+        grid-template-columns: 66mm 1fr 66mm;
+        gap: 0;
+      }
+
+      /* Decoraciones de las esquinas */
+      .deco {
+        position: absolute;
+        font-size: 7mm;
+        line-height: 1;
+        user-select: none;
+      }
+      .deco.small {
+        font-size: 4.5mm;
+      }
+      .tl1 { top: 3mm; left: 5mm; }
+      .tl2 { top: 4.5mm; left: 14mm; }
+      .tl3 { top: 7mm; left: 21mm; }
+      .tr1 { top: 3mm; right: 5mm; }
+      .tr2 { top: 4.5mm; right: 15mm; }
+      .tr3 { top: 7.5mm; right: 22mm; }
+      .bl1 { bottom: 2.5mm; left: 5mm; }
+      .bl2 { bottom: 3.5mm; left: 30mm; }
+      .br1 { bottom: 2.5mm; right: 5mm; }
+      .br2 { bottom: 3.5mm; right: 30mm; }
+      .bc1 { bottom: 3mm; left: 50%; transform: translateX(-50%); }
+
+      /* Columnas de fotos */
+      .photo-col {
+        display: flex;
+        flex-direction: column;
+        gap: 5mm;
+        min-height: 0;
+      }
+
+      .col-label {
+        font-family: "Baloo 2", cursive;
+        font-weight: 800;
+        font-size: 5mm;
+        text-align: center;
+        line-height: 1;
+        letter-spacing: 0.3mm;
+      }
+      .fauna .col-label { color: var(--orange); }
+      .flora .col-label { color: var(--green); }
+
+      figure {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+
+      .photo {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        border-radius: 2mm;
+        overflow: hidden;
+        box-shadow: 0 0.6mm 1.8mm rgba(0, 0, 0, 0.25);
+        background: #e5e7eb;
+      }
+
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .photo .change {
+        position: absolute;
+        right: 2mm;
+        bottom: 2mm;
+        background: rgba(255, 255, 255, 0.9);
+        color: #1e3a8a;
+        font-size: 2.8mm;
+        font-weight: 700;
+        padding: 0.8mm 2mm;
+        border-radius: 1.5mm;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .photo:hover .change,
+      .photo:focus-within .change {
+        opacity: 1;
+      }
+      .photo input[type="file"] {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+
+      figcaption {
+        margin-top: 1.8mm;
+        font-size: 3.2mm;
+        line-height: 1.25;
+        text-align: center;
+      }
+      figcaption b {
+        display: block;
+        font-size: 3.7mm;
+        color: var(--strong);
+      }
+
+      /* Columna central */
+      .center {
+        margin: 0 6mm;
+        padding: 0 6mm;
+        border-left: 0.8mm solid var(--line);
+        border-right: 0.8mm solid var(--line);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+
+      h1 {
+        font-family: "Baloo 2", cursive;
+        font-weight: 800;
+        font-size: 10mm;
+        line-height: 1;
+        text-align: center;
+        margin-bottom: 1mm;
+      }
+      .c-blue { color: var(--blue); }
+      .c-orange { color: var(--orange); }
+      .c-red { color: var(--red); }
+      .c-teal { color: var(--teal); }
+      .c-dark { color: #1f2937; }
+
+      .subtitle {
+        text-align: center;
+        font-size: 3.4mm;
+        font-weight: 600;
+        color: #64748b;
+        margin-bottom: 3mm;
+      }
+
+      .peaks {
+        display: flex;
+        justify-content: center;
+        gap: 3mm;
+        margin-bottom: 3mm;
+      }
+      .peak {
+        background: #eef4fb;
+        border: 0.4mm solid #c7dbef;
+        border-radius: 2mm;
+        padding: 1mm 3mm;
+        text-align: center;
+        font-size: 3.2mm;
+        line-height: 1.2;
+      }
+      .peak b {
+        display: block;
+        color: var(--strong);
+        font-size: 3.6mm;
+      }
+
+      .points {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex: 1;
+        gap: 2mm;
+      }
+
+      .points li {
+        font-size: 3.8mm;
+        line-height: 1.35;
+        padding-left: 6.5mm;
+        position: relative;
+      }
+
+      .points li::before {
+        content: attr(data-icon);
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 4.2mm;
+      }
+
+      .points strong {
+        color: var(--strong);
+      }
+
+      .points .label {
+        font-weight: 800;
+        color: var(--teal);
+      }
+
+      .credits {
+        position: absolute;
+        left: 40mm;
+        right: 40mm;
+        bottom: 1mm;
+        text-align: center;
+        font-size: 1.9mm;
+        color: #94a3b8;
+        line-height: 1.2;
+      }
+
+      @media print {
+        body {
+          background: none;
+        }
+        .toolbar,
+        .photo .change {
+          display: none !important;
+        }
+        .sheet-wrapper {
+          padding: 0;
+          display: block;
+          overflow: visible;
+        }
+        .sheet {
+          box-shadow: none;
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="toolbar" aria-label="Acciones del trabajo">
+      <a href="../index.html" class="secondary">← Volver al portal</a>
+      <button type="button" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+      <span class="hint"
+        >Al imprimir, elige papel A4 en horizontal y sin márgenes. Pasa el ratón sobre una foto
+        para cambiarla por otra.</span
+      >
+    </nav>
+
+    <div class="sheet-wrapper">
+      <main class="sheet" aria-label="Folio A4 horizontal: Parque Nacional de Sierra Nevada">
+        <div class="frame">
+          <span class="deco tl1" aria-hidden="true">🌿</span>
+          <span class="deco small tl2" aria-hidden="true">⭐</span>
+          <span class="deco small tl3" aria-hidden="true">✨</span>
+          <span class="deco small tr3" aria-hidden="true">✨</span>
+          <span class="deco small tr2" aria-hidden="true">⭐</span>
+          <span class="deco tr1" aria-hidden="true">☀️</span>
+          <span class="deco bl1" aria-hidden="true">🌿</span>
+          <span class="deco small bl2" aria-hidden="true">⭐</span>
+          <span class="deco small br2" aria-hidden="true">✨</span>
+          <span class="deco br1" aria-hidden="true">☀️</span>
+
+          <!-- Columna izquierda: Fauna -->
+          <section class="photo-col fauna" aria-label="Fauna">
+            <h2 class="col-label">🐾 Fauna</h2>
+            <figure>
+              <div class="photo">
+                <img
+                  src="img/sociales/cabra-montes.jpg"
+                  alt="Cabra montés macho con grandes cuernos curvados entre rocas y pinos de Sierra Nevada"
+                />
+                <label class="change"
+                  >Cambiar foto<input type="file" accept="image/*"
+                /></label>
+              </div>
+              <figcaption>
+                <b>La cabra montés</b>El animal más característico de las altas cumbres.
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="photo">
+                <img
+                  src="img/sociales/aguila-real.jpg"
+                  alt="Águila real volando con las alas abiertas sobre un cielo azul"
+                />
+                <label class="change"
+                  >Cambiar foto<input type="file" accept="image/*"
+                /></label>
+              </div>
+              <figcaption>
+                <b>El águila real</b>Una de las muchas aves que viven en la montaña.
+              </figcaption>
+            </figure>
+          </section>
+
+          <!-- Columna central: texto -->
+          <article class="center">
+            <h1>
+              <span class="c-blue">Parque</span> <span class="c-orange">Nacional</span><br />
+              <span class="c-dark">de</span> <span class="c-red">Sierra</span>
+              <span class="c-teal">Nevada</span>
+            </h1>
+            <p class="subtitle">Ciencias Sociales · 5.º de Primaria</p>
+
+            <div class="peaks" aria-label="Picos más altos">
+              <div class="peak"><b>⛰️ Mulhacén</b>3.479 m</div>
+              <div class="peak"><b>⛰️ Veleta</b>3.396 m</div>
+              <div class="peak"><b>⛰️ Alcazaba</b>3.369 m</div>
+            </div>
+
+            <ul class="points">
+              <li data-icon="📍">
+                <span class="label">¿Dónde está y qué representa?</span> Se sitúa en
+                <strong>Andalucía</strong> (entre <strong>Granada y Almería</strong>), dentro de las
+                <strong>Cordilleras Béticas</strong> (Sistema Penibético). Fue declarado Parque
+                Nacional en <strong>1999</strong> y representa la
+                <strong>media y alta montaña mediterránea</strong>.
+              </li>
+              <li data-icon="🏔️">
+                <span class="label">Picos y cumbres:</span> Aquí están las mayores alturas de la
+                Península Ibérica: el <strong>Mulhacén</strong> (el pico más alto de la Península),
+                el <strong>Veleta</strong> y la <strong>Alcazaba</strong>, cumbres de roca y nieve.
+              </li>
+              <li data-icon="❄️">
+                <span class="label">Clima, nieve y agua:</span> Tiene
+                <strong>clima de montaña</strong>: en las cumbres hace frío y hay nieve y hielo gran
+                parte del año. Al derretirse, el agua alimenta <strong>ríos y arroyos</strong> que
+                bajan por los valles y riegan los cultivos cercanos.
+              </li>
+              <li data-icon="🐐">
+                <span class="label">Fauna:</span> Viven anfibios, reptiles, mamíferos, aves y muchos
+                insectos de alta montaña, con <strong>80 endemismos</strong> (especies que solo viven
+                aquí). La <strong>cabra montés</strong> es la más característica de las cumbres.
+              </li>
+              <li data-icon="🌼">
+                <span class="label">Flora:</span> Tiene <strong>más de 2.000 especies de plantas</strong>
+                y <strong>66 endemismos</strong> adaptados al frío, como la
+                <strong>estrella de las nieves</strong>, la <strong>manzanilla de la sierra</strong>,
+                las siemprevivas, las dedaleras o la violeta de Sierra Nevada.
+              </li>
+            </ul>
+          </article>
+
+          <!-- Columna derecha: Flora -->
+          <section class="photo-col flora" aria-label="Flora">
+            <h2 class="col-label">🌸 Flora</h2>
+            <figure>
+              <div class="photo">
+                <img
+                  src="img/sociales/estrella-de-las-nieves.jpg"
+                  alt="Estrella de las nieves: planta pequeña de hojas plateadas y peludas entre rocas"
+                />
+                <label class="change"
+                  >Cambiar foto<input type="file" accept="image/*"
+                /></label>
+              </div>
+              <figcaption>
+                <b>La estrella de las nieves</b>Planta endémica adaptada al frío de las cumbres.
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="photo">
+                <img
+                  src="img/sociales/manzanilla-de-la-sierra.jpg"
+                  alt="Manzanilla de la sierra: tallos plateados con flores redondas en la alta montaña"
+                />
+                <label class="change"
+                  >Cambiar foto<input type="file" accept="image/*"
+                /></label>
+              </div>
+              <figcaption>
+                <b>La manzanilla de la sierra</b>Una de las más de 2.000 plantas del parque.
+              </figcaption>
+            </figure>
+          </section>
+
+          <p class="credits">
+            Fotos: Wikimedia Commons — S. Martín-Bravo (CC BY 4.0), BLM Utah (dominio público),
+            Susana Rams (CC BY-SA 3.0), Juan Pérez Contreras (CC BY-SA 4.0). Datos: MITECO.
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.querySelectorAll(".photo input[type=file]").forEach((input) => {
+        input.addEventListener("change", () => {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const img = input.closest(".photo").querySelector("img");
+          img.src = URL.createObjectURL(file);
+          img.alt = "Foto elegida por el alumno: " + file.name;
+        });
+      });
+    </script>
+  </body>
+</html>
