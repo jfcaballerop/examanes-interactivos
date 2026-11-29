@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Natural Science · Unit 2 · Our senses and sensitivity · 5.º Primaria</title>
+    <style>
+      :root {
+        --primary: #15803d;
+        --primary-dark: #166534;
+        --success: #16a34a;
+        --danger: #dc2626;
+        --bg-body: #f7fdf9;
+        --card-bg: #ffffff;
+        --text-main: #0f172a;
+        --text-muted: #64748b;
+        --border: #cbd5e1;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding-bottom: 60px;
+        background: var(--bg-body);
+        color: var(--text-main);
+        font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 24px;
+        background: #14532d;
+        color: white;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+      }
+      .sticky-header h1 { margin: 0; font-size: 1.1rem; }
+      .timer-badge {
+        flex: 0 0 auto;
+        padding: 6px 16px;
+        border: 1px solid #166534;
+        border-radius: 20px;
+        background: #052e16;
+        color: #86efac;
+        font: 700 1.1rem monospace;
+      }
+      .container { max-width: 860px; margin: 28px auto; padding: 0 16px; }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 16px;
+        padding: 8px 12px;
+        border: 1px solid var(--primary);
+        border-radius: 6px;
+        color: var(--primary-dark);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .back-link:hover, .back-link:focus-visible { background: #dcfce7; }
+      .exam-info {
+        margin-bottom: 22px;
+        padding: 24px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #14532d, #22c55e);
+        color: white;
+      }
+      .exam-info h2 { margin: 0 0 8px; font-size: 1.6rem; }
+      .exam-info p { margin: 0; }
+      .instructions {
+        margin-bottom: 28px;
+        padding: 16px;
+        border-left: 5px solid #22c55e;
+        border-radius: 4px;
+        background: #ecfdf5;
+      }
+      .instructions ul { margin: 8px 0 0; padding-left: 20px; }
+      .section-header {
+        margin: 32px 0 16px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--primary);
+        color: var(--primary-dark);
+        font-size: 1.3rem;
+      }
+      .question-card {
+        margin-bottom: 18px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card-bg);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .03);
+      }
+      .question-title { margin: 0 0 12px; font-size: 1.05rem; font-weight: 600; }
+      .q-num {
+        display: inline-block;
+        margin-right: 8px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: #dcfce7;
+        color: #166534;
+        font-size: .9rem;
+      }
+      .paper-tag {
+        display: inline-block;
+        margin-bottom: 10px;
+        padding: 2px 10px;
+        border-radius: 12px;
+        background: #fef3c7;
+        color: #92400e;
+        font-size: .8rem;
+        font-weight: 600;
+      }
+      .crop {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        margin: 0 auto 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+      }
+      .crop img { position: absolute; max-width: none; height: auto; display: block; }
+      .options-group { display: flex; flex-direction: column; gap: 10px; }
+      .option-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .option-label:hover { background: #f1f5f9; }
+      .option-label input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--primary); }
+      .text-answer {
+        width: 100%;
+        max-width: 380px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 1rem;
+      }
+      .text-answer:focus { outline: 2px solid #86efac; border-color: var(--primary); }
+      .hint { margin: 6px 0 0; color: var(--text-muted); font-size: .85rem; }
+      input:disabled, .option-label:has(input:disabled) { cursor: not-allowed; opacity: .8; }
+      .submit-section, .results-box {
+        margin-top: 32px;
+        padding: 24px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: white;
+        text-align: center;
+      }
+      .btn {
+        padding: 14px 28px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--primary);
+        color: white;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn:hover, .btn:focus-visible { background: var(--primary-dark); }
+      .btn.restart { background: #2563eb; }
+      .btn.restart:hover, .btn.restart:focus-visible { background: #1d4ed8; }
+      .score { margin: 0 0 6px; font-size: 1.8rem; font-weight: 800; color: var(--primary-dark); }
+      .results-box { text-align: left; }
+      .results-summary { text-align: center; margin-bottom: 20px; }
+      .feedback {
+        margin-bottom: 12px;
+        padding: 12px 16px;
+        border-left: 5px solid;
+        border-radius: 6px;
+      }
+      .feedback p { margin: 4px 0; }
+      .feedback.correct { border-color: var(--success); background: #f0fdf4; }
+      .feedback.incorrect { border-color: var(--danger); background: #fef2f2; }
+      @media (max-width: 600px) {
+        .sticky-header { padding: 10px 14px; }
+        .sticky-header h1 { font-size: .95rem; }
+        .exam-info h2 { font-size: 1.3rem; }
+        .question-card { padding: 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sticky-header">
+      <h1>🔬 Natural Science · Unit 2 · Our senses and sensitivity</h1>
+      <div class="timer-badge" id="timer" aria-live="off">⏱️ 00:00</div>
+    </header>
+
+    <main class="container">
+      <a class="back-link" href="../index.html">⬅️ Volver al Índice Principal</a>
+
+      <section class="exam-info">
+        <h2>Unit 2 — Our senses and sensitivity</h2>
+        <p>5.º de Primaria · Natural Science (bilingüe) · 50 preguntas elegidas al azar de un banco de 100.</p>
+      </section>
+
+      <section class="instructions">
+        <strong>📝 Instrucciones</strong>
+        <ul>
+          <li>Ten a mano <strong>papel y lápiz</strong>: dibuja los esquemas (neurona, ojo, oído) y ordena los pasos antes de contestar.</li>
+          <li>Las preguntas de escribir se responden <strong>en inglés</strong> con una o dos palabras (no importan mayúsculas).</li>
+          <li>No verás si aciertas hasta pulsar <strong>«Entregar y Corregir Examen»</strong>. Después, el examen queda bloqueado.</li>
+        </ul>
+      </section>
+
+      <form id="examForm" autocomplete="off" onsubmit="return false;">
+        <h2 class="section-header">Block 1 · Key ideas and vocabulary (1–25)</h2>
+        <div id="block1"></div>
+        <h2 class="section-header">Block 2 · Diagrams, pictures and reasoning (26–50)</h2>
+        <div id="block2"></div>
+      </form>
+
+      <section class="submit-section" id="submitSection">
+        <button type="button" class="btn" id="submitButton">📄 Entregar y Corregir Examen</button>
+      </section>
+
+      <section class="results-box" id="resultsBox" hidden>
+        <div class="results-summary">
+          <p class="score" id="scoreText"></p>
+          <p id="hitsText"></p>
+          <p id="timeText"></p>
+          <button type="button" class="btn restart" id="restartButton">🔄 Reiniciar Examen (Nuevas Preguntas)</button>
+        </div>
+        <h3>Corrección pregunta a pregunta</h3>
+        <div id="feedbackContainer"></div>
+      </section>
+    </main>
+
+    <script>
+      const IMG_DIR = "img/natural/unit2/Captura de pantalla 2026-11-29 ";
+      const PAGES = {
+        cover: { file: "100924", W: 1328, H: 834 },
+        sensitivity: { file: "101003", W: 1325, H: 825 },
+        nervous: { file: "101034", W: 1324, H: 822 },
+        sightHearing: { file: "101056", W: 1326, H: 830 },
+        touchSmellTaste: { file: "101123", W: 1320, H: 825 },
+        lookAfter: { file: "101202", W: 1326, H: 833 },
+        workshop: { file: "101307", W: 1324, H: 839 },
+        checkpoint: { file: "101340", W: 1327, H: 829 },
+        mindMap: { file: "101407", W: 1327, H: 834 },
+      };
+
+      // Crop areas (in pixels of the original screenshot) so that only the useful drawing is shown, not the answers.
+      const CROPS = {
+        brainABC: { page: "nervous", x: 800, y: 645, w: 130, h: 95, alt: "Drawing of the brain with three parts labelled A, B and C" },
+        neuron: { page: "checkpoint", x: 750, y: 158, w: 215, h: 90, alt: "Drawing of a neuron with three parts labelled A, B and C" },
+        eyeAE: { page: "checkpoint", x: 752, y: 608, w: 215, h: 158, alt: "Cross-section of the eye with five parts labelled A, B, C, D and E" },
+        dangers: { page: "sensitivity", x: 765, y: 262, w: 405, h: 122, alt: "Left: a frying pan on fire. Right: a girl making a face after smelling a bottle of milk" },
+        phoneLights: { page: "sensitivity", x: 755, y: 515, w: 180, h: 90, alt: "Photo A: a mobile phone ringing. Photo B: a traffic light for pedestrians showing the green man" },
+        ball: { page: "sensitivity", x: 1005, y: 435, w: 225, h: 325, alt: "Four pictures of a girl: she sees a ball coming, her brain lights up, her nerves light up, and she catches the ball" },
+        sugar: { page: "touchSmellTaste", x: 728, y: 395, w: 98, h: 62, alt: "A sack of sugar cubes" },
+        salt: { page: "touchSmellTaste", x: 892, y: 382, w: 50, h: 78, alt: "A salt shaker" },
+        lemon: { page: "touchSmellTaste", x: 960, y: 405, w: 95, h: 45, alt: "Slices of lemon" },
+        coffee: { page: "touchSmellTaste", x: 1072, y: 410, w: 72, h: 55, alt: "A cup of black coffee" },
+        cheese: { page: "touchSmellTaste", x: 1162, y: 405, w: 98, h: 62, alt: "A piece of cheese and a tomato" },
+        helmet: { page: "lookAfter", x: 162, y: 435, w: 113, h: 95, alt: "A boy rollerskating with a helmet and protection" },
+        seatbelt: { page: "lookAfter", x: 288, y: 430, w: 128, h: 108, alt: "Two children sitting in the back of a car" },
+        dive: { page: "lookAfter", x: 453, y: 438, w: 120, h: 100, alt: "A boy standing at the edge of a swimming pool" },
+        scooter: { page: "lookAfter", x: 1028, y: 610, w: 220, h: 155, alt: "A boy riding a scooter between cars, wearing headphones and no helmet" },
+        goggles: { page: "lookAfter", x: 1092, y: 240, w: 75, h: 75, alt: "A boy swimming with goggles in a swimming pool" },
+        sunburn: { page: "lookAfter", x: 1145, y: 440, w: 100, h: 75, alt: "The red, burnt back and neck of a person after being in the sun" },
+        eyePhoto: { page: "sightHearing", x: 413, y: 210, w: 122, h: 122, alt: "Close-up photo of a brown eye" },
+        pupils: { page: "sightHearing", x: 297, y: 662, w: 75, h: 100, alt: "Two photos of the same eye: in one the black centre is small, in the other it is big" },
+        signs: { page: "sightHearing", x: 975, y: 490, w: 265, h: 70, alt: "Hands making different shapes of sign language" },
+        braille: { page: "workshop", x: 114, y: 440, w: 380, h: 285, alt: "The Braille alphabet: letters, punctuation and numbers made with raised dots" },
+        lipread: { page: "workshop", x: 1058, y: 85, w: 240, h: 145, alt: "A girl and a woman communicating face to face with gestures" },
+        wheel: { page: "cover", x: 70, y: 320, w: 275, h: 260, alt: "Circle 'We respond to our world': lift buttons with Braille, a TV with a sign language interpreter, a white cane and a sound traffic light" },
+        mindMap: { page: "mindMap", x: 740, y: 60, w: 520, h: 270, alt: "Mind map of the sense organs: eye, ear, tongue, skin and nose" },
+      };
+
+      // b: block (1 easy-medium, 2 medium-high) · t: "mc" (multiple choice) or "text" (exact answer).
+      const bank = [
+        // ---------- BLOCK 1 ----------
+        { b: 1, t: "mc", q: "What is sensitivity?", opts: ["Our ability to detect and respond to changes around us", "Our ability to grow and change", "Our ability to breathe and move", "Our ability to eat and digest food"], a: "Our ability to detect and respond to changes around us", why: "Sensitivity = detect a change (stimulus) + respond to it. It is one of the vital functions (interaction)." },
+        { b: 1, t: "mc", q: "Which of these is an EXTERNAL stimulus?", opts: ["The school bell ringing", "Feeling thirsty", "Feeling hungry", "Feeling tired"], a: "The school bell ringing", why: "External stimuli come from outside the body: sounds, smells, light… Thirst, hunger and tiredness come from inside (internal stimuli)." },
+        { b: 1, t: "text", q: "Complete: Changes around us that we detect with our sense organs are called external ______.", a: "stimuli", acc: ["stimuli", "stimulus", "stimuluses"], why: "One stimulus, two stimuli. Sounds, smells and light are external stimuli." },
+        { b: 1, t: "mc", q: "How many senses do we have?", opts: ["Five", "Three", "Four", "Six"], a: "Five", why: "Sight, hearing, smell, touch and taste: five senses." },
+        { b: 1, t: "mc", q: "What is our sense organ of touch?", opts: ["The skin", "The hands only", "The tongue", "The nerves"], a: "The skin", why: "The whole skin has touch receptors. Hands are only one part of the skin." },
+        { b: 1, t: "text", q: "Write the sense organ of smell.", a: "nose", acc: ["nose", "the nose"], why: "The nose detects odours. The receptors are in the olfactory epithelium, inside the nasal cavity." },
+        { b: 1, t: "text", q: "Write the sense organ of taste.", a: "tongue", acc: ["tongue"], why: "The tongue is covered with taste buds that detect flavours." },
+        { b: 1, t: "mc", q: "What are our sense organs of hearing?", opts: ["The ears", "The eyes", "The nose", "The cochlea and the tongue"], a: "The ears", why: "We use our ears to receive sounds and to know where they come from." },
+        { b: 1, t: "mc", q: "Sense organs contain small structures that detect stimuli. What are they called?", opts: ["Receptors", "Muscles", "Bones", "Organelles"], a: "Receptors", why: "Receptors detect the stimulus and send the information to the nervous system." },
+        { b: 1, t: "mc", q: "Which system interprets the information and sends orders?", opts: ["The nervous system", "The skeletal system", "The digestive system", "The respiratory system"], a: "The nervous system", why: "Sense organs → nervous system (interprets and sends orders) → skeletal and muscular systems (respond)." },
+        { b: 1, t: "mc", q: "Which systems receive the orders and respond by moving our body?", opts: ["The skeletal and muscular systems", "The nervous and digestive systems", "The circulatory and respiratory systems", "Only the sense organs"], a: "The skeletal and muscular systems", why: "Our muscles move our bones: they make the response." },
+        { b: 1, t: "text", q: "When we sweat, we lose water and we feel thirsty. Feeling thirsty is a response to an ______ stimulus (internal or external?).", a: "internal", acc: ["internal"], why: "Less water in our cells is a change INSIDE the body, so it is an internal stimulus." },
+        { b: 1, t: "mc", q: "What are the two parts of the nervous system?", opts: ["The central and the peripheral nervous system", "The brain and the heart", "The cerebrum and the eyes", "The internal and the external nervous system"], a: "The central and the peripheral nervous system", why: "Central = brain + spinal cord. Peripheral = nerves." },
+        { b: 1, t: "text", q: "Nervous tissue is made up of nerve cells. What is another name for nerve cells?", a: "neurons", acc: ["neurons", "neuron", "neurones", "neurone", "neuronas"], why: "Nerve cells are called neurons. They carry information and orders." },
+        { b: 1, t: "mc", q: "Which part of the neuron contains the nucleus and the organelles?", opts: ["The body", "The axon", "The dendrites", "The nerve"], a: "The body", why: "The body (cell body) contains the nucleus and the organelles." },
+        { b: 1, t: "mc", q: "What do the dendrites do?", opts: ["They receive the information", "They send signals to the muscles", "They protect the neuron", "They make the neuron longer"], a: "They receive the information", why: "Dendrites are small extensions that receive information. The axon sends it." },
+        { b: 1, t: "text", q: "Write the name of the long part of the neuron that sends signals to other neurons.", a: "axon", acc: ["axon", "the axon", "axons"], why: "The axon is the long part of the neuron. It sends signals to other neurons." },
+        { b: 1, t: "mc", q: "What does the central nervous system consist of?", opts: ["The brain and the spinal cord", "The nerves and the muscles", "The brain and the nerves", "The eyes and the ears"], a: "The brain and the spinal cord", why: "Central nervous system = brain + spinal cord. It controls the whole organism." },
+        { b: 1, t: "mc", q: "Which part of the brain controls voluntary movements, thoughts and memories?", opts: ["The cerebrum", "The cerebellum", "The brainstem", "The spinal cord"], a: "The cerebrum", why: "The cerebrum receives and processes information from stimuli and controls voluntary movements, thoughts and memories." },
+        { b: 1, t: "text", q: "Which part of the brain controls our balance and coordinates movements?", a: "cerebellum", acc: ["cerebellum", "the cerebellum"], why: "The cerebellum controls balance and coordinates movements. Be careful: cerebrum ≠ cerebellum." },
+        { b: 1, t: "mc", q: "What does the brainstem control?", opts: ["Our internal organs", "Our memories", "Our balance", "Our voluntary movements"], a: "Our internal organs", why: "The brainstem controls internal organs, for example the heart beating or breathing." },
+        { b: 1, t: "mc", q: "Which of these is a job of the spinal cord?", opts: ["It controls involuntary movements", "It controls our thoughts", "It detects light", "It produces flavours"], a: "It controls involuntary movements", why: "The spinal cord connects the brain with the nerves and controls involuntary movements." },
+        { b: 1, t: "mc", q: "What is the peripheral nervous system made up of?", opts: ["Nerves", "The brain", "The spinal cord", "Bones"], a: "Nerves", why: "Peripheral nervous system = nerves. Nerves are made of axons of different neurons." },
+        { b: 1, t: "mc", q: "Some nerves send information to the central nervous system. Where does this information come from?", opts: ["From the sense organs and the internal organs", "From the muscles only", "From the bones", "From the brainstem"], a: "From the sense organs and the internal organs", why: "These nerves carry information from the sense organs and internal organs TO the central nervous system." },
+        { b: 1, t: "text", q: "Nerves that send messages both to and from the central nervous system are called ______ nerves.", a: "mixed", acc: ["mixed"], why: "Mixed nerves carry information to the CNS AND orders from the CNS." },
+        { b: 1, t: "mc", q: "What is the iris?", opts: ["The coloured part of the eye", "The black hole in the centre of the eye", "The back part of the eye", "The hairs that protect the eye"], a: "The coloured part of the eye", why: "The iris is the coloured part. It is a different colour for each person." },
+        { b: 1, t: "text", q: "The iris has a hole in the centre that looks black. What is it called?", a: "pupil", acc: ["pupil", "the pupil"], why: "The pupil is the hole in the iris. Light goes through it." },
+        { b: 1, t: "mc", q: "Which parts protect the eye?", opts: ["Eyebrows, eyelashes and eyelids", "Iris, pupil and lens", "Retina and optic nerve", "Cornea and cochlea"], a: "Eyebrows, eyelashes and eyelids", why: "Eyebrows, eyelashes and eyelids protect the eye from sweat, dust and light." },
+        { b: 1, t: "mc", q: "What does the retina do?", opts: ["It detects the light at the back of the eye", "It gives colour to the eye", "It lets the light enter at the front", "It controls the amount of light"], a: "It detects the light at the back of the eye", why: "The retina is at the back of the eye and detects the light." },
+        { b: 1, t: "text", q: "The retina sends information to the brain through the ______ nerve.", a: "optic", acc: ["optic", "optic nerve"], why: "The optic nerve carries the information from the retina to the brain." },
+        { b: 1, t: "mc", q: "Where does light first enter the eye?", opts: ["Through the transparent cornea", "Through the retina", "Through the optic nerve", "Through the eyelid"], a: "Through the transparent cornea", why: "Step 1: light enters through the transparent cornea at the front of the eye." },
+        { b: 1, t: "mc", q: "What does the lens do?", opts: ["It helps the eye to focus", "It detects colours", "It sends information to the brain", "It protects the eye from dust"], a: "It helps the eye to focus", why: "The lens helps the eye to focus, like the lens of a camera." },
+        { b: 1, t: "mc", q: "Look at the two photos. What happens to the pupil when there is a lot of light?", img: "pupils", opts: ["It contracts (gets smaller)", "It dilates (gets bigger)", "It changes colour", "It closes completely"], a: "It contracts (gets smaller)", why: "With a lot of light the pupil contracts, so less light enters and the eye is protected." },
+        { b: 1, t: "mc", q: "Which part of the ear detects sound vibrations first?", opts: ["The outer ear", "The cochlea", "The auditory nerve", "The three small bones"], a: "The outer ear", why: "Step 1: the outer ear detects sound vibrations and they travel along the ear canal." },
+        { b: 1, t: "text", q: "Write the name of the thin membrane at the end of the ear canal that vibrates when sound reaches it.", a: "eardrum", acc: ["eardrum", "ear drum", "the eardrum"], why: "The eardrum is a thin membrane. It vibrates when sound reaches it." },
+        { b: 1, t: "mc", q: "How many small bones does the eardrum connect to?", opts: ["Three", "Two", "Five", "One"], a: "Three", why: "The eardrum connects to three small bones that also start to vibrate." },
+        { b: 1, t: "text", q: "Which part of the ear has receptors that detect the vibrations?", a: "cochlea", acc: ["cochlea", "the cochlea"], why: "The vibrations reach the cochlea, which has receptors that detect them." },
+        { b: 1, t: "mc", q: "The cochlea sends the information to the brain along the…", opts: ["auditory nerve", "optic nerve", "olfactory nerve", "spinal cord"], a: "auditory nerve", why: "Auditory = hearing. The auditory nerve carries sound information to the brain." },
+        { b: 1, t: "mc", q: "What can we feel with our sense of touch?", opts: ["Heat, pain, pressure and texture", "Colours and shapes", "Sounds and music", "Flavours and odours"], a: "Heat, pain, pressure and texture", why: "Touch receptors in the skin detect texture, shape, heat, pain and pressure." },
+        { b: 1, t: "text", q: "The tongue is covered with small bumps that detect flavours. What are they called?", a: "taste buds", acc: ["taste buds", "tastebuds", "taste bud", "tastebud"], why: "Taste buds are receptors that detect flavours and send the information along the nerves to the brain." },
+        { b: 1, t: "mc", q: "How many basic flavours can our taste buds detect?", opts: ["Five", "Three", "Four", "Ten"], a: "Five", why: "Sweet, salty, sour, bitter and umami." },
+        { b: 1, t: "text", q: "Look at the picture. Coffee and grapefruit have a ______ flavour.", img: "coffee", a: "bitter", acc: ["bitter"], why: "Coffee and grapefruit are bitter." },
+        { b: 1, t: "mc", q: "Look at the picture. What flavour do lemon and vinegar have?", img: "lemon", opts: ["Sour", "Sweet", "Salty", "Umami"], a: "Sour", why: "Lemon and vinegar are sour (ácido)." },
+        { b: 1, t: "mc", q: "Which foods have an umami flavour?", opts: ["Cheese and tomato", "Sugar and fruit", "Salt and seafood", "Coffee and grapefruit"], a: "Cheese and tomato", why: "Umami is the fifth flavour: cheese and tomato have it." },
+        { b: 1, t: "mc", q: "How many hours should children of your age sleep every night?", opts: ["9 to 11 hours", "5 to 6 hours", "7 to 8 hours", "12 to 14 hours"], a: "9 to 11 hours", why: "Sleeping 9 to 11 hours every night is good for the nervous system." },
+        { b: 1, t: "mc", q: "Which habit helps to look after the nervous system?", opts: ["Eating a balanced diet", "Eating sweets every day", "Sleeping only 6 hours", "Never doing exercise"], a: "Eating a balanced diet", why: "A healthy lifestyle: balanced diet, 9–11 hours of sleep and physical exercise." },
+        { b: 1, t: "text", q: "Look at the picture. To protect your head when you ride your bike or skate, you must wear a ______.", img: "helmet", a: "helmet", acc: ["helmet", "a helmet"], why: "A helmet protects the head and the brain (central nervous system) in an accident." },
+        { b: 1, t: "text", q: "Look at the picture. In the car or on a coach, always wear a ______.", img: "seatbelt", a: "seatbelt", acc: ["seatbelt", "seat belt", "seatbelts", "seat belts"], why: "A seatbelt is a precaution that protects us, especially our head and spinal cord, in an accident." },
+        { b: 1, t: "mc", q: "Loud sounds can damage our hearing. What is good advice?", opts: ["Reduce the volume of your headphones", "Use headphones all day", "Stand next to big speakers at concerts", "Put a cotton bud deep in your ear canal"], a: "Reduce the volume of your headphones", why: "Reduce the volume, don't use headphones for long periods and stay away from loud music and noises." },
+        { b: 1, t: "mc", q: "What is Braille?", opts: ["A system that blind people use to read and write", "A type of sign language", "A part of the ear", "A way to protect the eyes"], a: "A system that blind people use to read and write", why: "Braille uses raised dots that people feel with their fingers." },
+
+        // ---------- BLOCK 2 ----------
+        { b: 2, t: "mc", q: "Look at the drawing of the brain. Which letter is the cerebellum?", img: "brainABC", opts: ["B", "A", "C"], a: "B", why: "1) A is the big, top part: cerebrum. 2) B is the small part at the back, under the cerebrum: cerebellum. 3) C joins the brain to the spinal cord: brainstem." },
+        { b: 2, t: "text", q: "Look at the drawing of the brain. Write the name of part A.", img: "brainABC", a: "cerebrum", acc: ["cerebrum", "the cerebrum"], why: "A is the largest part, at the top: the cerebrum. It controls voluntary movements, thoughts and memories." },
+        { b: 2, t: "mc", q: "Look at the drawing of the brain. What does part C control?", img: "brainABC", opts: ["The internal organs", "Balance", "Thoughts and memories", "Voluntary movements"], a: "The internal organs", why: "1) C is the brainstem (it connects with the spinal cord). 2) The brainstem controls internal organs (heartbeat, breathing)." },
+        { b: 2, t: "text", q: "Look at the neuron. Write the name of part C.", img: "neuron", a: "axon", acc: ["axon", "the axon"], why: "1) A points to the nucleus inside the body. 2) B points to the short extensions: dendrites. 3) C points to the long part: axon." },
+        { b: 2, t: "mc", q: "Look at the neuron. Which letter shows the part that RECEIVES the information?", img: "neuron", opts: ["B", "A", "C"], a: "B", why: "Dendrites receive the information. B points to the small extensions around the body: the dendrites." },
+        { b: 2, t: "mc", q: "Look at the neuron. What is inside part A?", img: "neuron", opts: ["The nucleus and the organelles", "Only the dendrites", "The optic nerve", "Nothing: it is empty"], a: "The nucleus and the organelles", why: "A is the body of the neuron. The body contains the nucleus and the organelles." },
+        { b: 2, t: "mc", q: "Look at the eye. Which letter is the retina?", img: "eyeAE", opts: ["D", "A", "C", "E"], a: "D", why: "1) The retina is at the BACK of the eye. 2) D points to the yellow layer at the back. 3) E is outside the eye (optic nerve)." },
+        { b: 2, t: "text", q: "Look at the eye. Write the name of part E.", img: "eyeAE", a: "optic nerve", acc: ["optic nerve", "the optic nerve", "optic"], why: "E is the yellow tube that leaves the back of the eye: the optic nerve. It takes information to the brain." },
+        { b: 2, t: "mc", q: "Look at the eye. In which order does light pass through the labelled parts until it reaches the retina?", paper: true, img: "eyeAE", opts: ["A → B → C → D", "D → C → B → A", "B → A → C → D", "A → C → B → E"], a: "A → B → C → D", why: "Draw it on paper: 1) cornea (A), 2) pupil (B), 3) lens (C), 4) retina (D). Then the optic nerve (E) carries the information to the brain." },
+        { b: 2, t: "text", q: "Look at the eye. Part A is transparent and is at the front of the eye. What is it called?", img: "eyeAE", a: "cornea", acc: ["cornea", "the cornea"], why: "Light enters through the transparent cornea, at the front of the eye (A)." },
+        { b: 2, t: "mc", q: "Look at the eye. Which letter shows the part that helps the eye to focus?", img: "eyeAE", opts: ["C", "A", "B", "D"], a: "C", why: "1) After the cornea (A) and the pupil (B), light goes through the lens. 2) The lens is the clear oval shape: C." },
+        { b: 2, t: "mc", q: "Look at the two photos. How does sensitivity help us to survive in these situations?", paper: true, img: "dangers", opts: ["We detect a danger (fire, bad milk) and respond to protect ourselves", "We detect nothing because our senses are asleep", "We only use our sense of taste", "Sensitivity doesn't help in these situations"], a: "We detect a danger (fire, bad milk) and respond to protect ourselves", why: "1) Stimulus: fire / bad smell. 2) Sense organs (eyes, skin, nose) detect it. 3) The nervous system sends an order. 4) Response: move away / don't drink. That keeps us safe." },
+        { b: 2, t: "mc", q: "Look at the photo of the girl with the milk. Which sense organ detects that the milk is bad?", img: "dangers", opts: ["The nose", "The ears", "The skin", "The eyes only"], a: "The nose", why: "She smells the milk: the odours enter her nostrils and the receptors in her nose detect the bad smell." },
+        { b: 2, t: "mc", q: "Look at photo B (pedestrian traffic light). What is the stimulus and what is the response?", img: "phoneLights", opts: ["Stimulus: green man. Response: I cross the street", "Stimulus: I cross the street. Response: green man", "Stimulus: my legs. Response: my eyes", "There is no stimulus"], a: "Stimulus: green man. Response: I cross the street", why: "1) The stimulus is the change we detect (the green light). 2) The response is what we do (we cross)." },
+        { b: 2, t: "text", q: "Look at photo A: the phone is ringing. Which sense organs receive this stimulus?", img: "phoneLights", a: "ears", acc: ["ears", "ear", "the ears", "the ear"], why: "The stimulus is a sound, so it is received by the ears (sense of hearing)." },
+        { b: 2, t: "mc", q: "Look at the pictures of the girl and the ball. Which order describes the process of sensitivity?", paper: true, img: "ball", opts: ["Eyes see the ball → brain interprets → nerves carry the order → muscles catch the ball", "Muscles catch the ball → eyes see the ball → brain interprets → nerves carry the order", "Brain interprets → eyes see the ball → muscles catch → nerves carry the order", "Nerves carry the order → muscles catch → eyes see → brain interprets"], a: "Eyes see the ball → brain interprets → nerves carry the order → muscles catch the ball", why: "1) Stimulus (ball) detected by the eyes. 2) Information goes to the brain, which interprets it. 3) The order travels along the nerves. 4) Muscles and bones respond." },
+        { b: 2, t: "text", q: "Look at the pictures of the girl and the ball. Which organ sends the order to catch the ball?", img: "ball", a: "brain", acc: ["brain", "the brain", "cerebrum", "the cerebrum"], why: "The brain (cerebrum) interprets the information and sends the order. Catching is a voluntary movement." },
+        { b: 2, t: "mc", q: "Look at the pictures of the girl and the ball. Which systems respond to the stimulus?", img: "ball", opts: ["The skeletal and muscular systems", "The sense organs", "The digestive system", "The peripheral nervous system only"], a: "The skeletal and muscular systems", why: "The response is a movement: the muscles move the bones of her arms to catch the ball." },
+        { b: 2, t: "mc", q: "Look at the picture. How is the boy NOT looking after his nervous system?", img: "scooter", opts: ["He has no helmet and he wears headphones in the traffic", "He is wearing a helmet", "He is riding slowly on a cycle path", "He is looking at the cars carefully"], a: "He has no helmet and he wears headphones in the traffic", why: "1) Without a helmet his brain is not protected. 2) With headphones he can't hear the cars (danger). 3) He rides between cars." },
+        { b: 2, t: "mc", q: "Look at the picture. Why is the Sun bad for the skin, our sense organ of touch?", img: "sunburn", opts: ["It can burn and damage the skin, so we must protect it with sun cream", "It makes the skin feel cold", "It makes the skin more sensitive to sounds", "The Sun is never bad for the skin"], a: "It can burn and damage the skin, so we must protect it with sun cream", why: "Too much sun burns the skin. Use sun cream, a hat and a T-shirt to protect it." },
+        { b: 2, t: "mc", q: "Look at the picture. Why is it a good idea to wear goggles in the swimming pool?", img: "goggles", opts: ["To protect our eyes from the water and the chlorine", "To hear better under the water", "To smell the water", "To swim faster"], a: "To protect our eyes from the water and the chlorine", why: "Our eyes are sensitive. Goggles keep the pool water and the chlorine out of our eyes." },
+        { b: 2, t: "text", q: "Look at the photo of the eye. What is the coloured part (brown in this photo) called?", img: "eyePhoto", a: "iris", acc: ["iris", "the iris"], why: "The coloured ring is the iris. The black centre is the pupil." },
+        { b: 2, t: "mc", q: "Look at the two photos. The pupils change size. When there is NOT much light, the pupil…", img: "pupils", opts: ["dilates (opens) to let more light in", "contracts (closes) to let less light in", "disappears", "becomes blue"], a: "dilates (opens) to let more light in", why: "1) Little light → the iris opens the pupil (dilates). 2) More light can enter and we can see better." },
+        { b: 2, t: "mc", q: "Look at the picture. What is sign language?", img: "signs", opts: ["Communicating with hand shapes, facial expressions, lip patterns and shoulder movements", "Reading with your fingers using raised dots", "Writing letters on paper", "Talking very loudly"], a: "Communicating with hand shapes, facial expressions, lip patterns and shoulder movements", why: "Deaf people can use sign language: hands, face, lips and shoulders. Raised dots are Braille, not sign language." },
+        { b: 2, t: "text", q: "Look at the picture. Write the word that means 'to watch someone's lips and face to understand what they say'.", img: "lipread", a: "lip-read", acc: ["lip-read", "lip read", "lipread", "lip-reading", "lipreading", "lip reading"], why: "Lip-read: deaf people watch the lips and face of the speaker to understand them." },
+        { b: 2, t: "mc", q: "Look at the picture. Why can a person understand what someone says by lip-reading?", img: "lipread", opts: ["Because our lips, jaw and tongue move in certain ways when we speak", "Because they can hear very well", "Because they read Braille", "Because the words are written on the face"], a: "Because our lips, jaw and tongue move in certain ways when we speak", why: "Each word makes a pattern with the lips, jaw and tongue. Lip-reading takes years to learn." },
+        { b: 2, t: "mc", q: "You talk to someone who can't hear well. How can you help them?", img: "lipread", opts: ["Look at them and move your lips clearly", "Turn around and speak quickly", "Cover your mouth", "Shout from another room"], a: "Look at them and move your lips clearly", why: "If you face the person and move your lips clearly, they can 'hear with their eyes'." },
+        { b: 2, t: "mc", q: "Look at the Braille alphabet. How many dot positions does each Braille cell have?", img: "braille", opts: ["Six", "Four", "Eight", "Ten"], a: "Six", why: "Each cell has six dots (two columns of three). Some dots are raised and you can feel them." },
+        { b: 2, t: "text", q: "Look at the Braille alphabet. Which part of the body do people use to read Braille?", img: "braille", a: "fingers", acc: ["fingers", "finger", "their fingers", "fingertips", "fingertip", "hands", "hand"], why: "People read Braille by touching the raised dots with their fingers (fingertips have lots of touch receptors)." },
+        { b: 2, t: "mc", q: "Look at the Braille alphabet. In which direction do people move their fingers to read Braille?", img: "braille", opts: ["From left to right", "From right to left", "From bottom to top", "In circles"], a: "From left to right", why: "Like in English or Spanish writing, Braille is read from left to right." },
+        { b: 2, t: "mc", q: "Look at the circle 'We respond to our world'. Braille buttons in a lift, a white cane and a traffic light with sound help…", img: "wheel", opts: ["people who can't see well", "people who can't smell", "people who can't taste", "people who can't feel heat"], a: "people who can't see well", why: "1) Braille → touch instead of sight. 2) White cane → feel obstacles. 3) Sound traffic light → hearing instead of sight. All help blind people." },
+        { b: 2, t: "text", q: "Look at the mind map. Which sense organ do we use to detect flavours?", img: "mindMap", a: "tongue", acc: ["tongue", "the tongue"], why: "Flavours are detected by the taste buds on the tongue." },
+        { b: 2, t: "text", q: "Look at the picture. Write the basic flavour of cheese and tomato.", img: "cheese", a: "umami", acc: ["umami"], why: "Cheese and tomato have an umami flavour." },
+        { b: 2, t: "mc", q: "Look at the picture. What flavour do salt and seafood have?", img: "salt", opts: ["Salty", "Sweet", "Bitter", "Sour"], a: "Salty", why: "Salt and seafood are salty." },
+        { b: 2, t: "text", q: "Look at the picture. Sugar and fruit are ______.", img: "sugar", a: "sweet", acc: ["sweet"], why: "Sugar and fruit are sweet." },
+        { b: 2, t: "mc", q: "If a person has a cold, food tastes strange. Why?", paper: true, opts: ["The nose is blocked, so the brain only gets information from the tongue", "The tongue stops working", "The ears are blocked", "The food changes its flavour"], a: "The nose is blocked, so the brain only gets information from the tongue", why: "1) Taste and smell work together. 2) With a cold, odours can't reach the nasal cavity. 3) The brain gets less information and the flavour is different." },
+        { b: 2, t: "mc", q: "Put the sense of smell in order.", paper: true, opts: ["Nostrils → nasal cavity → olfactory epithelium → olfactory nerve → brain", "Olfactory nerve → nostrils → nasal cavity → brain", "Nasal cavity → brain → nostrils → olfactory epithelium", "Brain → olfactory nerve → nostrils → nasal cavity"], a: "Nostrils → nasal cavity → olfactory epithelium → olfactory nerve → brain", why: "1) Odours enter the nostrils. 2) They reach the nasal cavity. 3) Receptors in the olfactory epithelium detect them. 4) The olfactory nerve takes the information to the brain." },
+        { b: 2, t: "text", q: "Complete: The receptors that detect odours are in the olfactory ______, at the top of the nasal cavity.", a: "epithelium", acc: ["epithelium"], why: "The olfactory epithelium is at the top of the nasal cavity and contains receptors that detect odours." },
+        { b: 2, t: "mc", q: "Describe how sound travels through the ear to the brain. Choose the correct order.", paper: true, opts: ["Outer ear → ear canal → eardrum → three small bones → cochlea → auditory nerve → brain", "Ear canal → cochlea → outer ear → eardrum → brain", "Eardrum → outer ear → auditory nerve → cochlea → brain", "Cochlea → small bones → eardrum → ear canal → brain"], a: "Outer ear → ear canal → eardrum → three small bones → cochlea → auditory nerve → brain", why: "1) Outer ear detects vibrations. 2) Ear canal. 3) Eardrum vibrates. 4) Three small bones vibrate. 5) Cochlea receptors detect them. 6) Auditory nerve → brain." },
+        { b: 2, t: "text", q: "Complete with a part of the ear: 'The ______ vibrates when sound reaches it. The three small bones vibrate too.'", a: "eardrum", acc: ["eardrum", "ear drum", "the eardrum"], why: "The eardrum is the membrane that vibrates first. Then it moves the three small bones." },
+        { b: 2, t: "mc", q: "Why must we NOT put anything in our ear canal (for example, a cotton bud)?", opts: ["It can damage the eardrum", "It makes the cochlea grow", "It improves our hearing", "It cleans the auditory nerve"], a: "It can damage the eardrum", why: "The eardrum is a thin membrane at the end of the ear canal. An object can break it and we can lose hearing." },
+        { b: 2, t: "mc", q: "Some parts of our skin, like our fingertips and lips, are more sensitive to touch. Why?", opts: ["They have more touch receptors", "They have no nerves", "Their skin is thicker", "They are closer to the eyes"], a: "They have more touch receptors", why: "More receptors in a small area = more information sent to the brain = more sensitivity." },
+        { b: 2, t: "mc", q: "Is this true? 'At 11 years old, children need only seven to eight hours of sleep per night.'", opts: ["False: they need 9 to 11 hours", "True: 7 to 8 hours is enough", "False: they need 14 hours", "True: sleeping is not important"], a: "False: they need 9 to 11 hours", why: "Children need 9 to 11 hours of sleep to rest the nervous system." },
+        { b: 2, t: "mc", q: "Which list contains ONLY healthy habits for the nervous system?", opts: ["Eat a balanced diet, do sport, sleep 9–11 hours", "Eat sweets every day, do sport, sleep 9–11 hours", "Eat a balanced diet, sleep 6 hours, do sport", "Do sport, eat sweets every day, use screens all night"], a: "Eat a balanced diet, do sport, sleep 9–11 hours", why: "Check each habit: 'eat sweets every day' and 'sleep 6 hours' are NOT healthy." },
+        { b: 2, t: "mc", q: "Spinal cord injuries can cause paralysis. Why can't a paralysed person move their limbs?", paper: true, opts: ["The orders from the brain can't travel through the spinal cord to the nerves", "The muscles disappear", "The eyes can't see the limbs", "The cerebellum controls the internal organs"], a: "The orders from the brain can't travel through the spinal cord to the nerves", why: "1) The spinal cord connects the brain with the nerves. 2) If it is damaged, orders can't reach the muscles. 3) The limbs can't move." },
+        { b: 2, t: "mc", q: "Look at the picture. 'Only dive into water when you know it is safe.' Which part of the body does this precaution protect most?", img: "dive", opts: ["The head and the spinal cord (central nervous system)", "The tongue", "The eardrum only", "The taste buds"], a: "The head and the spinal cord (central nervous system)", why: "If the water is shallow, you can hit your head and damage your brain or spinal cord." },
+        { b: 2, t: "text", q: "Complete with a preposition of movement: 'Light passes ______ the cornea, pupil and lens.'", a: "through", acc: ["through"], why: "Through = a través de. Light goes through the cornea, the pupil and the lens." },
+        { b: 2, t: "text", q: "Complete with a preposition of movement: 'The information travels from the retina to the brain ______ the optic nerve.'", a: "along", acc: ["along", "through"], why: "Along = a lo largo de. The information travels along the optic nerve." },
+        { b: 2, t: "mc", q: "Which of these is an INTERNAL stimulus?", opts: ["Less water in our cells after sweating", "The smell of bread", "A flash of lightning", "Rain on our skin"], a: "Less water in our cells after sweating", why: "1) Smell, light and rain come from outside (external). 2) Less water in our cells is a change inside the body (internal). Response: we drink." },
+        { b: 2, t: "mc", q: "'I feel rain on my skin → I put up my umbrella.' What is 'I put up my umbrella'?", opts: ["The response", "The stimulus", "The receptor", "The sense organ"], a: "The response", why: "1) Rain on my skin = stimulus. 2) The skin = sense organ (receptors). 3) Putting up the umbrella = response." },
+      ];
+
+      const timerElement = document.getElementById("timer");
+      const submitButton = document.getElementById("submitButton");
+      const restartButton = document.getElementById("restartButton");
+      let questionsData = [];
+      let startTime = 0;
+      let timerInterval = null;
+      let examGraded = false;
+
+      function shuffle(items) {
+        const copy = [...items];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function normalize(text) {
+        return String(text)
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[.,;:!?¡¿'"]/g, "")
+          .replace(/-/g, " ")
+          .replace(/\s+/g, " ")
+          .trim()
+          .replace(/^(the|a|an) /, "");
+      }
+
+      function selectExamQuestions() {
+        const block1 = shuffle(bank.filter((q) => q.b === 1)).slice(0, 25);
+        const block2 = shuffle(bank.filter((q) => q.b === 2)).slice(0, 25);
+        return [...block1, ...block2].map((q, index) => ({
+          ...q,
+          id: index + 1,
+          opts: q.t === "mc" ? shuffle(q.opts) : null,
+        }));
+      }
+
+      function buildCrop(key) {
+        const crop = CROPS[key];
+        const page = PAGES[crop.page];
+        const wrapper = document.createElement("div");
+        wrapper.className = "crop";
+        wrapper.style.aspectRatio = crop.w + " / " + crop.h;
+        wrapper.style.maxWidth = Math.min(Math.round(crop.w * 2.2), 560) + "px";
+        const img = document.createElement("img");
+        img.src = encodeURI(IMG_DIR + page.file + ".png");
+        img.alt = crop.alt;
+        img.loading = "lazy";
+        img.style.width = (page.W / crop.w) * 100 + "%";
+        img.style.left = (-crop.x / crop.w) * 100 + "%";
+        img.style.top = (-crop.y / crop.h) * 100 + "%";
+        wrapper.append(img);
+        return wrapper;
+      }
+
+      function renderQuestions() {
+        document.getElementById("block1").replaceChildren();
+        document.getElementById("block2").replaceChildren();
+        for (const question of questionsData) {
+          const container = document.getElementById(question.id <= 25 ? "block1" : "block2");
+          const card = document.createElement("div");
+          card.className = "question-card";
+
+          if (question.paper) {
+            const tag = document.createElement("span");
+            tag.className = "paper-tag";
+            tag.textContent = "📄 Requiere cálculo / desarrollo en papel";
+            card.append(tag);
+          }
+
+          const title = document.createElement("p");
+          title.className = "question-title";
+          const number = document.createElement("span");
+          number.className = "q-num";
+          number.textContent = question.id;
+          title.append(number, document.createTextNode(question.q));
+          card.append(title);
+
+          if (question.img) card.append(buildCrop(question.img));
+
+          if (question.t === "mc") {
+            const options = document.createElement("div");
+            options.className = "options-group";
+            question.opts.forEach((option, index) => {
+              const label = document.createElement("label");
+              label.className = "option-label";
+              const input = document.createElement("input");
+              input.type = "radio";
+              input.name = "q_" + question.id;
+              input.value = option;
+              const text = document.createElement("span");
+              text.textContent = String.fromCharCode(65 + index) + ". " + option;
+              label.append(input, text);
+              options.append(label);
+            });
+            card.append(options);
+          } else {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "text-answer";
+            input.name = "q_" + question.id;
+            input.placeholder = "Write your answer in English";
+            input.spellcheck = false;
+            input.setAttribute("autocapitalize", "off");
+            input.setAttribute("aria-label", "Answer to question " + question.id);
+            const hint = document.createElement("p");
+            hint.className = "hint";
+            hint.textContent = "✍️ Respuesta escrita (una o dos palabras).";
+            card.append(input, hint);
+          }
+          container.append(card);
+        }
+      }
+
+      function getAnswer(question) {
+        if (question.t === "mc") {
+          const selected = document.querySelector('input[name="q_' + question.id + '"]:checked');
+          return selected ? selected.value : "";
+        }
+        return document.querySelector('input[name="q_' + question.id + '"]').value.trim();
+      }
+
+      function isCorrect(question, answer) {
+        if (!answer) return false;
+        if (question.t === "mc") return answer === question.a;
+        const accepted = (question.acc || [question.a]).map(normalize);
+        return accepted.includes(normalize(answer));
+      }
+
+      function appendFeedbackLine(container, label, value) {
+        const line = document.createElement("p");
+        const heading = document.createElement("strong");
+        heading.textContent = label + ": ";
+        line.append(heading, document.createTextNode(value));
+        container.append(line);
+      }
+
+      function formatTime(totalSeconds) {
+        const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+        const seconds = String(totalSeconds % 60).padStart(2, "0");
+        return minutes + ":" + seconds;
+      }
+
+      function elapsedSeconds() {
+        return Math.floor((Date.now() - startTime) / 1000);
+      }
+
+      function updateTimer() {
+        timerElement.textContent = "⏱️ " + formatTime(elapsedSeconds());
+      }
+
+      function startExam() {
+        examGraded = false;
+        questionsData = selectExamQuestions();
+        renderQuestions();
+        document.getElementById("feedbackContainer").replaceChildren();
+        document.getElementById("resultsBox").hidden = true;
+        document.getElementById("submitSection").hidden = false;
+        clearInterval(timerInterval);
+        startTime = Date.now();
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 1000);
+      }
+
+      function evaluateQuiz() {
+        if (examGraded) return;
+        const unansweredCount = questionsData.filter((q) => !getAnswer(q)).length;
+        if (unansweredCount > 0 && !confirm("Tienes " + unansweredCount + " preguntas sin responder. ¿Quieres entregar el examen igualmente?")) {
+          return;
+        }
+        examGraded = true;
+        clearInterval(timerInterval);
+        updateTimer();
+
+        let score = 0;
+        const feedbackContainer = document.getElementById("feedbackContainer");
+        questionsData.forEach((question) => {
+          const userAnswer = getAnswer(question);
+          const correct = isCorrect(question, userAnswer);
+          if (correct) score++;
+
+          const feedback = document.createElement("div");
+          feedback.className = "feedback " + (correct ? "correct" : "incorrect");
+          const heading = document.createElement("p");
+          const strong = document.createElement("strong");
+          strong.textContent = (correct ? "✅ " : "❌ ") + "Pregunta " + question.id + ": ";
+          heading.append(strong, document.createTextNode(question.q));
+          feedback.append(heading);
+          appendFeedbackLine(feedback, "Tu respuesta", userAnswer || "Sin responder");
+          appendFeedbackLine(feedback, "Respuesta correcta", question.a);
+          appendFeedbackLine(feedback, "Explicación", question.why);
+          feedbackContainer.append(feedback);
+        });
+
+        const mark = ((score / questionsData.length) * 10).toFixed(2).replace(".", ",");
+        document.getElementById("scoreText").textContent = "Nota final: " + mark + " / 10";
+        document.getElementById("hitsText").textContent =
+          score + " aciertos de " + questionsData.length + " · " + (questionsData.length - score - unansweredCount) +
+          " errores · " + unansweredCount + " sin responder";
+        document.getElementById("timeText").textContent = "Tiempo empleado: " + formatTime(elapsedSeconds());
+        document.querySelectorAll("#examForm input").forEach((input) => { input.disabled = true; });
+        document.getElementById("submitSection").hidden = true;
+        document.getElementById("resultsBox").hidden = false;
+        window.scrollTo({ top: document.getElementById("resultsBox").offsetTop - 70, behavior: "smooth" });
+      }
+
+      submitButton.addEventListener("click", evaluateQuiz);
+      restartButton.addEventListener("click", () => {
+        startExam();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      startExam();
+    </script>
+  </body>
+</html>
