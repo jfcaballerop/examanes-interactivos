@@ -1,0 +1,1751 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Examen interactivo de Lengua de 5.º de Primaria sobre los contenidos de la Unidad 3."
+    />
+    <title>Examen Lengua · Unidad 3 · 5.º Primaria</title>
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --success: #15803d;
+        --danger: #b91c1c;
+        --bg-body: #f1f5f9;
+        --card-bg: #ffffff;
+        --text-main: #0f172a;
+        --text-muted: #475569;
+        --border: #cbd5e1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-bottom: 48px;
+        background: var(--bg-body);
+        color: var(--text-main);
+        font-family:
+          Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px max(20px, calc((100vw - 980px) / 2));
+        background: #1e293b;
+        color: #fff;
+        box-shadow: 0 4px 12px rgb(15 23 42 / 18%);
+      }
+
+      .timer-badge {
+        flex: 0 0 auto;
+        padding: 5px 14px;
+        border: 1px solid #475569;
+        border-radius: 999px;
+        background: #0f172a;
+        color: #7dd3fc;
+        font-family: ui-monospace, monospace;
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .container {
+        width: min(940px, calc(100% - 32px));
+        margin: 28px auto;
+      }
+
+      .exam-info {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 22px;
+        padding: 24px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #7f1d1d, #e11d48);
+        color: #fff;
+      }
+
+      .exam-info h1 {
+        margin: 4px 0 8px;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+      }
+
+      .exam-info p {
+        margin: 6px 0;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 6px 10px;
+        border: 1px solid rgb(255 255 255 / 75%);
+        border-radius: 6px;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .back-link:hover,
+      .back-link:focus-visible {
+        background: rgb(255 255 255 / 15%);
+      }
+
+      .hero-image,
+      .question-image {
+        margin: 0;
+      }
+
+      .hero-image img {
+        display: block;
+        width: 100%;
+        max-height: 190px;
+        border: 2px solid rgb(255 255 255 / 65%);
+        border-radius: 9px;
+        object-fit: cover;
+        object-position: center 32%;
+      }
+
+      .hero-image figcaption,
+      .question-image figcaption {
+        margin-top: 5px;
+        font-size: 0.78rem;
+      }
+
+      .section-header {
+        margin: 32px 0 14px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--primary);
+        color: var(--primary-dark);
+        font-size: 1.3rem;
+      }
+
+      .question-card {
+        margin-bottom: 16px;
+        padding: 19px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card-bg);
+        box-shadow: 0 2px 4px rgb(15 23 42 / 3%);
+      }
+
+      .question-title {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+        font-weight: 650;
+      }
+
+      .q-num {
+        flex: 0 0 auto;
+        padding: 1px 8px;
+        border-radius: 5px;
+        background: #ffe4e6;
+        color: #9f1239;
+        font-size: 0.9rem;
+      }
+
+      .question-prompt {
+        margin: 0 0 10px;
+      }
+
+      .question-image {
+        max-width: 470px;
+        margin: 12px 0;
+      }
+
+      .question-image img {
+        display: block;
+        width: 100%;
+        max-height: 250px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        object-fit: contain;
+        background: #f8fafc;
+      }
+
+      .question-image figcaption {
+        color: var(--text-muted);
+      }
+
+      .options-group {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .option-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 9px 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+
+      .option-label:hover {
+        background: #f8fafc;
+      }
+
+      .option-label input {
+        width: 18px;
+        height: 18px;
+        margin-top: 3px;
+        accent-color: var(--primary);
+      }
+
+      .answer-label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: 600;
+      }
+
+      .answer-input {
+        width: min(100%, 360px);
+        padding: 10px 12px;
+        border: 1px solid #94a3b8;
+        border-radius: 7px;
+        background: #fff;
+      }
+
+      .answer-input:focus {
+        border-color: var(--primary);
+        outline: 3px solid rgb(37 99 235 / 17%);
+      }
+
+      .paper-notice {
+        display: inline-block;
+        margin: 2px 0 10px;
+        padding: 3px 9px;
+        border-radius: 5px;
+        background: #fef3c7;
+        color: #854d0e;
+        font-size: 0.83rem;
+        font-weight: 600;
+      }
+
+      .exam-instructions {
+        margin: 18px 0;
+        padding: 13px 16px;
+        border-left: 4px solid #f59e0b;
+        border-radius: 6px;
+        background: #fffbeb;
+      }
+
+      .submit-section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 28px;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      .button {
+        min-height: 46px;
+        padding: 10px 20px;
+        border: 0;
+        border-radius: 8px;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 3px;
+      }
+
+      .button-submit {
+        background: var(--primary);
+      }
+
+      .button-submit:hover {
+        background: var(--primary-dark);
+      }
+
+      .button-reset {
+        background: #334155;
+      }
+
+      .results-summary {
+        display: none;
+        margin: 24px 0;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      .score-box {
+        margin: 8px 0;
+        color: var(--primary-dark);
+        font-size: 2rem;
+        font-weight: 800;
+      }
+
+      .result-item {
+        margin-top: 12px;
+        padding: 13px;
+        border-left: 5px solid;
+        border-radius: 6px;
+        background: #f8fafc;
+      }
+
+      .result-item.correct {
+        border-color: var(--success);
+      }
+
+      .result-item.incorrect {
+        border-color: var(--danger);
+      }
+
+      .result-item p {
+        margin: 4px 0;
+      }
+
+      .result-item .result-status.correct-text {
+        color: var(--success);
+      }
+
+      .result-item .result-status.incorrect-text {
+        color: var(--danger);
+      }
+
+      .steps {
+        margin-top: 7px !important;
+        color: #334155;
+      }
+
+      @media (max-width: 620px) {
+        .sticky-header {
+          padding: 10px 14px;
+          font-size: 0.9rem;
+        }
+
+        .timer-badge {
+          padding: 5px 9px;
+          font-size: 1rem;
+        }
+
+        .exam-info {
+          grid-template-columns: 1fr;
+          padding: 19px;
+        }
+
+        .hero-image img {
+          max-height: 160px;
+        }
+
+        .question-card {
+          padding: 15px;
+        }
+
+        .submit-section .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sticky-header">
+      <strong>Lengua Castellana · Unidad 3: ¡No es justo!</strong>
+      <div class="timer-badge" id="timer" aria-live="off">⏱️ 00:00</div>
+    </header>
+
+    <main class="container">
+      <section class="exam-info" aria-labelledby="exam-title">
+        <div>
+          <a class="back-link" href="../index.html">⬅️ Volver al índice</a>
+          <h1 id="exam-title">Prueba de evaluación: Unidad 3</h1>
+          <p>5.º de Primaria · Lengua Castellana · 50 preguntas por intento</p>
+          <p>
+            📚 Repasa comprensión lectora, vocabulario, ortografía, gramática,
+            poesía y escritura.
+          </p>
+        </div>
+        <figure class="hero-image">
+          <img
+            src="img/lengua/unit3/Captura de pantalla 2026-12-04 175534.png"
+            alt="Portada de la Unidad 3 de Lengua, titulada ¡No es justo!"
+          />
+          <figcaption>Unidad 3: lectura, gramática y escritura.</figcaption>
+        </figure>
+      </section>
+
+      <p class="exam-instructions">
+        Lee con atención cada pregunta. Puedes hacer anotaciones o preparar un
+        borrador en papel; escribe en pantalla solo la respuesta breve que se
+        pide. No verás la corrección hasta entregar el examen.
+      </p>
+
+      <section id="resultsSummary" class="results-summary" aria-live="polite">
+        <h2>Resultados del examen</h2>
+        <div class="score-box" id="finalScore"></div>
+        <p id="detailScoreText"></p>
+        <p id="timeTakenText"></p>
+        <h3>Resultados por contenido</h3>
+        <div id="categoryResults"></div>
+        <h3>Corrección y explicaciones</h3>
+        <div id="resultDetails"></div>
+      </section>
+
+      <form id="examForm">
+        <h2 class="section-header">
+          Bloque 1 · Comprensión y conceptos (preguntas 1–25)
+        </h2>
+        <div id="block1"></div>
+
+        <h2 class="section-header">
+          Bloque 2 · Aplicación y razonamiento (preguntas 26–50)
+        </h2>
+        <div id="block2"></div>
+
+        <div class="submit-section">
+          <button type="submit" class="button button-submit" id="submitButton">
+            📄 Entregar y corregir examen
+          </button>
+          <button
+            type="button"
+            class="button button-reset"
+            id="resetButton"
+            hidden
+          >
+            🔄 Reiniciar examen (nuevas preguntas)
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      const questionBank = [];
+
+      function addMultipleChoice(id, category, question, options, answer, explanation, image) {
+        questionBank.push({
+          id,
+          category,
+          type: "mc",
+          question,
+          options,
+          answer,
+          explanation,
+          ...(image ? { image } : {}),
+        });
+      }
+
+      function addWritten(id, category, question, answer, explanation, image, accepted = []) {
+        questionBank.push({
+          id,
+          category,
+          type: "text",
+          question,
+          answer,
+          accepted,
+          explanation,
+          paper: true,
+          ...(image ? { image } : {}),
+        });
+      }
+
+      function unitImage(filename, alt) {
+        return {
+          src: `img/lengua/unit3/${filename}`,
+          alt,
+        };
+      }
+
+      const storyImage = unitImage(
+        "Captura de pantalla 2026-12-04 175557.png",
+        "Ilustración y fragmentos del cuento de la Unidad 3 sobre una campesina y un juicio",
+      );
+      const wordsImage = unitImage(
+        "Captura de pantalla 2026-12-04 175610.png",
+        "Página didáctica sobre palabras simples y compuestas",
+      );
+      const accentImage = unitImage(
+        "Captura de pantalla 2026-12-04 175621.png",
+        "Página de ortografía sobre la acentuación de diptongos y triptongos",
+      );
+      const grammarImage = unitImage(
+        "Captura de pantalla 2026-12-04 175637.png",
+        "Página de gramática sobre sustantivos, adjetivos y sus grados",
+      );
+      const poemImage = unitImage(
+        "Captura de pantalla 2026-12-04 175700.png",
+        "Página de literatura sobre la lírica, el poema, el verso y la estrofa",
+      );
+      const writingImage = unitImage(
+        "Captura de pantalla 2026-12-04 175649.png",
+        "Página de escritura que explica cómo redactar una reclamación",
+      );
+      const unitReviewImage = unitImage(
+        "Captura de pantalla 2026-12-04 175713.png",
+        "Esquema de repaso de los contenidos principales de Lengua de la Unidad 3",
+      );
+      const progressImage = unitImage(
+        "Captura de pantalla 2026-12-04 175728.png",
+        "Página de autoevaluación y repaso final de la Unidad 3",
+      );
+
+      [
+        [
+          1,
+          "Comprensión lectora",
+          "En el cuento «Una solución justa», ¿qué problema intenta resolver el juez?",
+          [
+            "A quién pertenece una bolsa con dinero",
+            "Quién debe dirigir un club de lectura",
+            "Cómo se organiza una carrera",
+            "Qué libro deben comprar los vecinos",
+          ],
+          0,
+          "El conflicto del cuento gira en torno a una bolsa de dinero y a quién pertenece.",
+          storyImage,
+        ],
+        [
+          2,
+          "Comprensión lectora",
+          "¿Qué valor representa principalmente la decisión razonada del juez?",
+          ["La justicia", "La impaciencia", "La envidia", "La distracción"],
+          0,
+          "El juez escucha el caso y toma una decisión para resolverlo justamente.",
+        ],
+        [
+          3,
+          "Comprensión lectora",
+          "¿Qué tipo de texto es «Una solución justa»?",
+          ["Un cuento narrativo", "Una receta", "Una noticia deportiva", "Una carta formal"],
+          0,
+          "Presenta personajes y hechos organizados en una narración.",
+        ],
+        [
+          4,
+          "Comprensión lectora",
+          "¿Qué actitud ayuda al juez a resolver el conflicto?",
+          [
+            "Escuchar las versiones y fijarse en los datos",
+            "Elegir al azar",
+            "Interrumpir a los personajes",
+            "Decidir antes de conocer el problema",
+          ],
+          0,
+          "Para llegar a un veredicto razonable, el juez escucha y analiza la información.",
+        ],
+        [
+          5,
+          "Vocabulario",
+          "Escribe un sinónimo de «próspera».",
+          "acomodada",
+          "Próspera describe a alguien que disfruta de bienestar o buena situación.",
+          null,
+          ["rica", "afortunada"],
+        ],
+        [
+          6,
+          "Vocabulario",
+          "¿Qué significa «profirió» en una narración?",
+          ["Dijo o pronunció", "Escondió", "Dibujó", "Repartió"],
+          0,
+          "Proferir significa pronunciar o decir palabras.",
+        ],
+        [
+          7,
+          "Vocabulario",
+          "Escribe un antónimo de «descortés».",
+          "amable",
+          "Una persona descortés se comporta con poca educación.",
+          null,
+          ["educado"],
+        ],
+        [
+          8,
+          "Vocabulario",
+          "Escribe qué significa «veredicto» con una palabra.",
+          "decisión",
+          "Veredicto es la decisión que se da al resolver un juicio.",
+          null,
+          ["fallo"],
+        ],
+        [
+          9,
+          "Comprensión lectora",
+          "¿Qué característica hace que una solución sea justa?",
+          [
+            "Se apoya en lo ocurrido y no en un capricho",
+            "Favorece siempre al personaje más rico",
+            "Evita escuchar a las personas",
+            "Se decide sin comprobar nada",
+          ],
+          0,
+          "Una decisión justa atiende a los hechos y escucha a las personas implicadas.",
+        ],
+        [
+          10,
+          "Comprensión lectora",
+          "¿Qué enseñanza encaja mejor con el cuento?",
+          [
+            "La honestidad y la justicia son importantes",
+            "Es mejor quedarse con lo que no es nuestro",
+            "No hay que escuchar a nadie",
+            "Los problemas se resuelven escondiéndolos",
+          ],
+          0,
+          "La historia destaca la honestidad y una resolución justa del conflicto.",
+        ],
+        [
+          11,
+          "Palabras simples y compuestas",
+          "¿Cuál de estas palabras es compuesta?",
+          ["justo", "paraguas", "bolsa", "juez"],
+          1,
+          "Paraguas se ha formado al unir para y aguas.",
+          wordsImage,
+        ],
+        [
+          12,
+          "Palabras simples y compuestas",
+          "Escribe la palabra que se forma uniendo «saca» y «corchos».",
+          "sacacorchos",
+          "Sacacorchos es una palabra compuesta formada por saca y corchos.",
+          null,
+          ["sacacorchos"],
+        ],
+        [
+          13,
+          "Palabras simples y compuestas",
+          "¿Qué opción describe una palabra simple?",
+          [
+            "No está formada uniendo dos palabras",
+            "Siempre tiene cuatro sílabas",
+            "Nombra solo personas",
+            "Lleva siempre tilde",
+          ],
+          0,
+          "Una palabra simple no se forma uniendo dos palabras distintas.",
+        ],
+        [
+          14,
+          "Palabras simples y compuestas",
+          "¿Cuál es una palabra compuesta formada por «abre» y «latas»?",
+          ["abrelatas", "latasabre", "abrilatas", "abrelata"],
+          0,
+          "Abrelatas une abre y latas.",
+        ],
+        [
+          15,
+          "Palabras simples y compuestas",
+          "Escribe la palabra que se forma uniendo «guarda» y «ropa».",
+          "guardarropa",
+          "Guardarropa se forma al unir guarda y ropa.",
+          null,
+          ["guardarropa"],
+        ],
+        [
+          16,
+          "Palabras simples y compuestas",
+          "¿Cuál de estas palabras es simple?",
+          ["baloncesto", "mediodía", "flor", "ciempiés"],
+          2,
+          "Flor no está formada por la unión de otras dos palabras.",
+        ],
+        [
+          17,
+          "Palabras simples y compuestas",
+          "¿Qué dos palabras se unen en «mediodía»?",
+          ["medio + día", "media + día", "medio + día + sol", "medir + día"],
+          0,
+          "Mediodía es una palabra compuesta por medio y día.",
+        ],
+        [
+          18,
+          "Palabras simples y compuestas",
+          "Completa la palabra compuesta: para + ______ = paraguas.",
+          "aguas",
+          "El significado de paraguas se relaciona con protegerse de la lluvia.",
+          null,
+          ["aguas"],
+        ],
+        [
+          19,
+          "Palabras simples y compuestas",
+          "¿Cuál contiene dos palabras unidas?",
+          ["casa", "ciempiés", "mesa", "nube"],
+          1,
+          "Ciempiés es una palabra compuesta y se escribe con tilde en la é.",
+        ],
+        [
+          20,
+          "Palabras simples y compuestas",
+          "¿Qué afirmación sobre las palabras compuestas es correcta?",
+          [
+            "Se forman al unir dos o más palabras",
+            "No tienen significado",
+            "Siempre se escriben separadas",
+            "Solo pueden ser nombres de animales",
+          ],
+          0,
+          "Las palabras compuestas se forman uniendo dos o más palabras simples.",
+        ],
+        [
+          21,
+          "Diptongos y triptongos",
+          "Escribe las dos vocales que forman el diptongo de «ciudad».",
+          "iu",
+          "En ciudad aparecen juntas las vocales cerradas i y u formando diptongo.",
+          accentImage,
+          ["i u"],
+        ],
+        [
+          22,
+          "Diptongos y triptongos",
+          "¿Qué palabra contiene un diptongo?",
+          ["aire", "poeta", "caer", "teatro"],
+          0,
+          "Aire contiene el diptongo ai.",
+        ],
+        [
+          23,
+          "Diptongos y triptongos",
+          "Escribe el triptongo de «averiguáis».",
+          "uái",
+          "En averiguáis, las tres vocales u-a-i se pronuncian en una misma sílaba.",
+          accentImage,
+          ["uai"],
+        ],
+        [
+          24,
+          "Diptongos y triptongos",
+          "¿Cuál contiene un triptongo y está escrita correctamente?",
+          ["averiguáis", "averiguais", "averigüais", "averiguáís"],
+          0,
+          "Averiguáis contiene el triptongo uái y la tilde se coloca en la vocal abierta a.",
+        ],
+        [
+          25,
+          "Diptongos y triptongos",
+          "¿En qué vocal lleva tilde «camión»?",
+          ["En la o", "En la i", "En la a", "No lleva tilde"],
+          0,
+          "Camión tiene un diptongo; la tilde se escribe sobre la vocal abierta o.",
+        ],
+        [
+          26,
+          "Diptongos y triptongos",
+          "¿Qué palabra contiene el diptongo ui?",
+          ["cuidado", "caoba", "teatro", "poeta"],
+          0,
+          "Cuidado contiene las vocales cerradas u e i juntas en la misma sílaba.",
+        ],
+        [
+          27,
+          "Diptongos y triptongos",
+          "¿Cuántas vocales se unen en un triptongo?",
+          ["Tres en una misma sílaba", "Dos en sílabas distintas", "Una sola vocal", "Cuatro en una sílaba"],
+          0,
+          "El triptongo reúne tres vocales en una misma sílaba.",
+        ],
+        [
+          28,
+          "Diptongos y triptongos",
+          "En un diptongo formado por una vocal abierta y otra cerrada átona, ¿dónde se coloca la tilde si la palabra debe llevarla?",
+          [
+            "En la vocal abierta",
+            "En la vocal cerrada átona",
+            "En la consonante final",
+            "Se escribe entre las dos vocales",
+          ],
+          0,
+          "En ese tipo de diptongo, la tilde se coloca sobre la vocal abierta.",
+        ],
+        [
+          29,
+          "Diptongos y triptongos",
+          "¿Qué grupo de vocales aparece en el triptongo de «estudiáis»?",
+          ["iái", "uéi", "aúi", "eía"],
+          0,
+          "En estudiáis, las vocales i-a-i forman un triptongo en la misma sílaba.",
+        ],
+        [
+          30,
+          "Diptongos y triptongos",
+          "¿Qué palabra tiene diptongo en su última sílaba?",
+          ["después", "maestro", "león", "teatro"],
+          0,
+          "Después se divide des-pués; ué forma un diptongo en la última sílaba.",
+        ],
+        [
+          31,
+          "Sustantivos y adjetivos",
+          "¿Cuál es un sustantivo propio?",
+          ["ciudad", "Valencia", "río", "montaña"],
+          1,
+          "Valencia nombra una ciudad concreta y es un sustantivo propio.",
+          grammarImage,
+        ],
+        [
+          32,
+          "Sustantivos y adjetivos",
+          "Escribe un sustantivo concreto de la expresión «un libro rojo».",
+          "libro",
+          "Libro nombra un objeto que se puede percibir con los sentidos; es un sustantivo concreto.",
+          null,
+          ["libro"],
+        ],
+        [
+          33,
+          "Sustantivos y adjetivos",
+          "¿Cuál es un sustantivo abstracto?",
+          ["silla", "alegría", "perro", "ventana"],
+          1,
+          "Alegría nombra un sentimiento, no un objeto que se pueda tocar.",
+        ],
+        [
+          34,
+          "Sustantivos y adjetivos",
+          "¿Cómo se llama el conjunto de ovejas?",
+          "rebaño",
+          "Rebaño, en singular, nombra un conjunto de animales.",
+          null,
+          ["rebaño"],
+        ],
+        [
+          35,
+          "Sustantivos y adjetivos",
+          "¿Qué palabra es un sustantivo individual?",
+          ["enjambre", "orquesta", "abeja", "arboleda"],
+          2,
+          "Abeja nombra un solo animal; enjambre es el colectivo.",
+        ],
+        [
+          36,
+          "Sustantivos y adjetivos",
+          "En «la campesina honrada», ¿qué palabra es el adjetivo?",
+          ["la", "campesina", "honrada", "y"],
+          2,
+          "Honrada expresa una cualidad de la campesina.",
+        ],
+        [
+          37,
+          "Sustantivos y adjetivos",
+          "¿Cuál es el grado positivo del adjetivo?",
+          ["más alto que", "tan alto como", "alto", "altísimo"],
+          2,
+          "El grado positivo expresa la cualidad sin compararla ni intensificarla.",
+        ],
+        [
+          38,
+          "Sustantivos y adjetivos",
+          "«Tan rápida como» expresa un grado comparativo de...",
+          ["superioridad", "igualdad", "inferioridad", "superlativo"],
+          1,
+          "La estructura tan... como establece una comparación de igualdad.",
+        ],
+        [
+          39,
+          "Sustantivos y adjetivos",
+          "¿Cuál es un adjetivo en grado superlativo?",
+          ["amable", "más amable que", "tan amable como", "amabilísimo"],
+          3,
+          "Amabilísimo expresa la cualidad en grado máximo.",
+        ],
+        [
+          40,
+          "Sustantivos y adjetivos",
+          "En «los poemas breves», ¿con qué concuerda el adjetivo «breves»?",
+          [
+            "Con poemas, en masculino plural",
+            "Con los, en femenino singular",
+            "Con poemas, en femenino plural",
+            "No concuerda con ninguna palabra",
+          ],
+          0,
+          "Breves acompaña a poemas y está en plural; el género masculino no se distingue en esta forma.",
+        ],
+        [
+          41,
+          "Lírica y escritura",
+          "¿Qué expresa normalmente la lírica?",
+          [
+            "Pensamientos y sentimientos",
+            "Instrucciones para montar un objeto",
+            "Noticias de actualidad",
+            "Normas de un juego",
+          ],
+          0,
+          "En la lírica, el autor expresa pensamientos, sentimientos o emociones.",
+          poemImage,
+        ],
+        [
+          42,
+          "Lírica y escritura",
+          "¿Cómo se llama cada línea de un poema?",
+          ["Verso", "Párrafo", "Capítulo", "Diálogo"],
+          0,
+          "Cada línea de un poema se llama verso.",
+        ],
+        [
+          43,
+          "Lírica y escritura",
+          "¿Qué nombre recibe un conjunto de versos?",
+          ["Estrofa", "Rima", "Título", "Prosa"],
+          0,
+          "Una estrofa agrupa varios versos.",
+        ],
+        [
+          44,
+          "Lírica y escritura",
+          "¿Qué es un poema?",
+          [
+            "Una composición literaria escrita en versos",
+            "Una lista de instrucciones",
+            "Una noticia con preguntas",
+            "Un conjunto de palabras sin orden",
+          ],
+          0,
+          "Un poema es una composición literaria que suele organizarse en versos y estrofas.",
+        ],
+        [
+          45,
+          "Lírica y escritura",
+          "¿Qué se repite en la rima de dos versos?",
+          [
+            "Sonidos al final de los versos",
+            "El número de palabras de cada verso",
+            "La primera letra de cada palabra",
+            "El título del poema",
+          ],
+          0,
+          "La rima se basa en la repetición de sonidos al final de los versos.",
+        ],
+        [
+          46,
+          "Lírica y escritura",
+          "¿Para qué sirve una reclamación?",
+          [
+            "Para explicar un problema y pedir una solución",
+            "Para contar una aventura fantástica",
+            "Para describir un poema",
+            "Para invitar a un cumpleaños",
+          ],
+          0,
+          "Una reclamación comunica un problema y expresa qué solución se solicita.",
+          writingImage,
+        ],
+        [
+          47,
+          "Lírica y escritura",
+          "¿Qué tono conviene utilizar en una reclamación formal?",
+          ["Respetuoso y claro", "Burlón", "Amenazante", "Desordenado"],
+          0,
+          "Una reclamación formal debe ser respetuosa, clara y precisa.",
+        ],
+        [
+          48,
+          "Lírica y escritura",
+          "¿Qué información es importante incluir en una reclamación?",
+          [
+            "Qué ocurrió y qué solución se pide",
+            "Solo un dibujo",
+            "Una historia que no tenga relación",
+            "Únicamente el nombre de la tienda",
+          ],
+          0,
+          "Hay que explicar el motivo de la reclamación y solicitar una solución concreta.",
+        ],
+        [
+          49,
+          "Lírica y escritura",
+          "¿Qué actividad es propia de un club de lectura?",
+          [
+            "Leer un libro y comentar las ideas",
+            "Resolver divisiones en grupo",
+            "Practicar un deporte sin hablar",
+            "Escribir una reclamación comercial",
+          ],
+          0,
+          "En un club de lectura se comparten lecturas y se conversa sobre ellas.",
+        ],
+        [
+          50,
+          "Lírica y escritura",
+          "¿Qué despedida resulta más adecuada para una reclamación formal?",
+          ["Atentamente", "¡Qué guay!", "Hasta nunca", "Nos vemos, colega"],
+          0,
+          "Atentamente es una fórmula de despedida adecuada para un escrito formal.",
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh);
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth, seventh);
+        }
+      });
+
+      addWritten(
+        51,
+        "Comprensión lectora",
+        "¿Qué virtud de la campesina se pone de relieve en «Una solución justa»?",
+        "honestidad",
+        "La protagonista se caracteriza por actuar con honradez.",
+        storyImage,
+        ["honradez"],
+      );
+      addWritten(
+        52,
+        "Comprensión lectora",
+        "Escribe una palabra que resuma el valor que guía la decisión final del juez.",
+        "justicia",
+        "El juez busca resolver el conflicto de forma justa.",
+      );
+      addMultipleChoice(
+        53,
+        "Comprensión lectora",
+        "¿Qué debe hacer un lector para inferir por qué actúa un personaje?",
+        [
+          "Buscar pistas en sus palabras y acciones",
+          "Fijarse solo en el título",
+          "Ignorar lo que ocurre",
+          "Contar las letras del nombre",
+        ],
+        0,
+        "Las acciones y las palabras ofrecen pistas para comprender los motivos.",
+        storyImage,
+      );
+      addMultipleChoice(
+        54,
+        "Comprensión lectora",
+        "En una narración, ¿qué elemento presenta el problema que mueve la historia?",
+        ["El conflicto", "La rima", "El índice", "La despedida"],
+        0,
+        "El conflicto es el problema que impulsa los acontecimientos de la narración.",
+      );
+      addMultipleChoice(
+        55,
+        "Comprensión lectora",
+        "¿Qué tipo de información ayuda a justificar un veredicto?",
+        [
+          "Los hechos y las versiones de las personas implicadas",
+          "Un rumor sin comprobar",
+          "La opinión de alguien ajeno",
+          "El número de páginas del cuento",
+        ],
+        0,
+        "Los hechos y las versiones relacionadas con el caso permiten razonar la decisión.",
+      );
+      addWritten(
+        56,
+        "Vocabulario",
+        "Escribe un sinónimo de «descortés».",
+        "maleducado",
+        "Maleducado significa que se comporta con poca educación.",
+        null,
+        ["grosero"],
+      );
+      addWritten(
+        57,
+        "Vocabulario",
+        "Escribe una palabra que signifique lo contrario de «honrado».",
+        "deshonesto",
+        "Deshonesto expresa lo contrario de honrado.",
+        null,
+        ["deshonesta"],
+      );
+      addWritten(
+        58,
+        "Vocabulario",
+        "Sustituye «profirió» por una palabra de significado parecido: «El juez profirió unas palabras».",
+        "pronunció",
+        "Profirió significa pronunció o dijo.",
+        null,
+        ["dijo"],
+      );
+      addMultipleChoice(
+        59,
+        "Comprensión lectora",
+        "¿Qué estrategia ayuda a distinguir una opinión de un hecho en un cuento?",
+        [
+          "Comprobar si el texto presenta datos o una valoración personal",
+          "Elegir la frase más larga",
+          "Mirar solo las ilustraciones",
+          "Contar los personajes",
+        ],
+        0,
+        "Un hecho se puede comprobar; una opinión expresa una valoración o punto de vista.",
+      );
+      addMultipleChoice(
+        60,
+        "Comprensión lectora",
+        "¿Qué parte de la narración muestra cómo se resuelve el conflicto?",
+        ["El desenlace", "El título", "La descripción inicial", "El diálogo"],
+        0,
+        "El desenlace presenta la resolución del conflicto.",
+      );
+
+      [
+        [
+          61,
+          "Palabras simples y compuestas",
+          "¿Cuál de estas palabras es compuesta?",
+          ["rompecabezas", "camino", "lápiz", "ventana"],
+          0,
+          "Rompecabezas une las formas rompe y cabezas.",
+          wordsImage,
+        ],
+        [
+          62,
+          "Palabras simples y compuestas",
+          "Escribe la palabra compuesta que se forma con «saca» y «corchos».",
+          "sacacorchos",
+          "Sacacorchos se forma al unir saca y corchos.",
+        ],
+        [
+          63,
+          "Palabras simples y compuestas",
+          "Escribe la palabra simple de esta lista: guardabarros, pasatiempo, camino, lavavajillas.",
+          "camino",
+          "Camino es una palabra simple; las otras son compuestas.",
+        ],
+        [
+          64,
+          "Palabras simples y compuestas",
+          "Escribe la palabra formada por «para» y «aguas».",
+          "paraguas",
+          "Para + aguas forma paraguas.",
+          null,
+          ["paraguas"],
+        ],
+        [
+          65,
+          "Palabras simples y compuestas",
+          "¿Cuál de estas palabras se forma con dos verbos?",
+          ["pararrayos", "vaivén", "agridulce", "baloncesto"],
+          1,
+          "Vaivén se forma con las formas verbales va y ven.",
+        ],
+        [
+          66,
+          "Palabras simples y compuestas",
+          "¿Cuál es la palabra simple de la que se forma «florero»?",
+          "flor",
+          "Florero se forma a partir de flor con el sufijo -ero.",
+          null,
+          ["flor."],
+        ],
+        [
+          67,
+          "Palabras simples y compuestas",
+          "Escribe la palabra compuesta que nombra un utensilio para abrir botellas.",
+          "abrebotellas",
+          "Abrebotellas une abre y botellas y nombra ese utensilio.",
+        ],
+        [
+          68,
+          "Palabras simples y compuestas",
+          "Escribe las dos palabras que forman «mediodía», separadas por un espacio.",
+          "medio día",
+          "Mediodía une medio y día.",
+          null,
+          ["medio y día"],
+        ],
+        [
+          69,
+          "Palabras simples y compuestas",
+          "¿Cuál es un sustantivo simple?",
+          ["pararrayos", "baloncesto", "reloj", "abrelatas"],
+          2,
+          "Reloj es simple; las otras palabras están formadas por dos palabras.",
+        ],
+        [
+          70,
+          "Palabras simples y compuestas",
+          "Escribe correctamente la palabra formada por «cien» y «pies».",
+          "ciempiés",
+          "La forma correcta es ciempiés, con m antes de p y tilde en la é.",
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh, eighth]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh);
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth, seventh);
+        }
+      });
+
+      [
+        [
+          71,
+          "Diptongos y triptongos",
+          "Escribe «cancion» con la tilde que le falta.",
+          "canción",
+          "Canción es aguda, termina en n y lleva tilde en la vocal abierta del diptongo ió.",
+          accentImage,
+        ],
+        [
+          72,
+          "Diptongos y triptongos",
+          "Escribe «averiguais» con la tilde que le falta.",
+          "averiguáis",
+          "Averiguáis contiene el triptongo uái; la tilde va sobre la vocal abierta a.",
+        ],
+        [
+          73,
+          "Diptongos y triptongos",
+          "¿Cuál es la forma correctamente acentuada?",
+          ["estudiéis", "estudieis", "estudieís", "estudiéís"],
+          0,
+          "Estudiéis es una forma aguda terminada en s; el triptongo mantiene las vocales juntas.",
+        ],
+        [
+          74,
+          "Diptongos y triptongos",
+          "Escribe el nombre de un país que contenga un triptongo: «Paraguay».",
+          "Paraguay",
+          "Paraguay contiene el triptongo uay en la última sílaba.",
+        ],
+        [
+          75,
+          "Diptongos y triptongos",
+          "Escribe «despues» correctamente.",
+          "después",
+          "Después es aguda y termina en s; lleva tilde en la vocal abierta del diptongo ué.",
+        ],
+        [
+          76,
+          "Diptongos y triptongos",
+          "¿Cuál de estas palabras contiene un diptongo?",
+          ["peine", "poeta", "caoba", "teatro"],
+          0,
+          "Peine contiene el diptongo ei.",
+        ],
+        [
+          77,
+          "Diptongos y triptongos",
+          "¿Cómo se llama la unión de tres vocales en una misma sílaba?",
+          "triptongo",
+          "La unión de tres vocales en una sílaba se llama triptongo.",
+        ],
+        [
+          78,
+          "Diptongos y triptongos",
+          "En «después», ¿qué vocal lleva la tilde?",
+          ["La e", "La u", "La s", "No lleva tilde"],
+          0,
+          "La tilde se coloca en la vocal abierta e.",
+        ],
+        [
+          79,
+          "Diptongos y triptongos",
+          "¿Qué palabra lleva correctamente la tilde en un triptongo?",
+          ["limpiáis", "limpiais", "limpíaís", "limpiáís"],
+          0,
+          "Limpiáis lleva la tilde en la vocal abierta a del triptongo iái.",
+        ],
+        [
+          80,
+          "Diptongos y triptongos",
+          "Escribe correctamente la forma verbal «actuais».",
+          "actuáis",
+          "Actuáis lleva tilde en la vocal abierta a del triptongo uái.",
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh);
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth);
+        }
+      });
+
+      [
+        [
+          81,
+          "Sustantivos y adjetivos",
+          "En «La mochila roja pesa poco», escribe el sustantivo.",
+          "mochila",
+          "Mochila nombra un objeto; es el sustantivo.",
+          grammarImage,
+        ],
+        [
+          82,
+          "Sustantivos y adjetivos",
+          "¿Cuál es el sustantivo colectivo de «abeja»?",
+          "enjambre",
+          "Enjambre nombra un conjunto de abejas.",
+        ],
+        [
+          83,
+          "Sustantivos y adjetivos",
+          "En «El juez amable escuchó a todos», escribe el adjetivo.",
+          "amable",
+          "Amable expresa una cualidad del sustantivo juez.",
+        ],
+        [
+          84,
+          "Sustantivos y adjetivos",
+          "Escribe el femenino singular del adjetivo «pequeño».",
+          "pequeña",
+          "El femenino singular de pequeño es pequeña.",
+          null,
+          ["pequeña"],
+        ],
+        [
+          85,
+          "Sustantivos y adjetivos",
+          "¿Qué sustantivo es abstracto?",
+          ["ventana", "justicia", "campesina", "bolsa"],
+          1,
+          "Justicia es una idea o valor, por eso es un sustantivo abstracto.",
+        ],
+        [
+          86,
+          "Sustantivos y adjetivos",
+          "¿Cuál es el adjetivo en «una decisión acertada»?",
+          ["una", "decisión", "acertada", "el"],
+          2,
+          "Acertada expresa una cualidad de la decisión.",
+        ],
+        [
+          87,
+          "Sustantivos y adjetivos",
+          "Escribe el plural femenino de «pequeño».",
+          "pequeñas",
+          "El plural femenino se forma como pequeñas.",
+        ],
+        [
+          88,
+          "Sustantivos y adjetivos",
+          "¿Qué tipo de comparación expresa «más alto que»?",
+          "superioridad",
+          "Más... que expresa comparación de superioridad.",
+        ],
+        [
+          89,
+          "Sustantivos y adjetivos",
+          "¿Qué forma expresa el comparativo de inferioridad?",
+          ["menos rápido que", "tan rápido como", "rapidísimo", "rápido"],
+          0,
+          "Menos... que expresa una cualidad en grado inferior al elemento comparado.",
+        ],
+        [
+          90,
+          "Sustantivos y adjetivos",
+          "¿Qué regla siguen los adjetivos respecto al sustantivo al que acompañan?",
+          [
+            "Concuerdan con él en género y número",
+            "Siempre van en plural",
+            "Siempre son femeninos",
+            "No tienen relación con el sustantivo",
+          ],
+          0,
+          "El adjetivo concuerda normalmente con el sustantivo en género y número.",
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh);
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth);
+        }
+      });
+
+      [
+        [
+          91,
+          "Lírica y escritura",
+          "Una composición poética expresa sentimientos y está organizada en versos. ¿A qué género pertenece?",
+          ["Lírica", "Teatro", "Noticia", "Instrucciones"],
+          0,
+          "La lírica es el género literario que expresa pensamientos y sentimientos.",
+          poemImage,
+        ],
+        [
+          92,
+          "Lírica y escritura",
+          "¿Cómo se llama un grupo de versos?",
+          "estrofa",
+          "Una estrofa es un conjunto de versos dentro de un poema.",
+        ],
+        [
+          93,
+          "Lírica y escritura",
+          "¿Cuál es el propósito de una reclamación?",
+          [
+            "Comunicar una queja y solicitar una solución",
+            "Contar una leyenda",
+            "Describir un animal",
+            "Explicar cómo se juega",
+          ],
+          0,
+          "La reclamación explica un problema y propone o solicita una solución.",
+          writingImage,
+        ],
+        [
+          94,
+          "Lírica y escritura",
+          "¿Qué fórmula sirve para iniciar una carta formal?",
+          ["Estimado señor / Estimada señora", "¡Hola, colega!", "Qué pasa", "Oye tú"],
+          0,
+          "Una fórmula de tratamiento respetuosa es adecuada para iniciar un escrito formal.",
+        ],
+        [
+          95,
+          "Lírica y escritura",
+          "¿Qué se debe revisar antes de entregar una reclamación?",
+          [
+            "Que se entiendan los hechos y la solución solicitada",
+            "Que tenga muchas exclamaciones",
+            "Que no incluya el motivo",
+            "Que use palabras ofensivas",
+          ],
+          0,
+          "Conviene revisar que el texto sea claro, correcto y explique qué se pide.",
+        ],
+        [
+          96,
+          "Lírica y escritura",
+          "¿Qué conviene preparar antes de pasar a limpio un escrito?",
+          "borrador",
+          "Un borrador permite ordenar y revisar las ideas antes de escribir la versión final.",
+        ],
+        [
+          97,
+          "Lírica y escritura",
+          "¿Qué dato ayuda a identificar una reclamación formal?",
+          [
+            "La fecha y los datos de quien reclama",
+            "El color favorito de quien escribe",
+            "Una lista de personajes imaginarios",
+            "El número de estrofas",
+          ],
+          0,
+          "La fecha y los datos de contacto permiten identificar la reclamación y responderla.",
+        ],
+        [
+          98,
+          "Lírica y escritura",
+          "¿Qué se explica en el cuerpo de una reclamación?",
+          [
+            "El problema y las circunstancias principales",
+            "Solo la despedida",
+            "La biografía de un poeta",
+            "Una lista de palabras compuestas",
+          ],
+          0,
+          "El cuerpo presenta con claridad qué ocurrió y por qué se reclama.",
+        ],
+        [
+          99,
+          "Lírica y escritura",
+          "En un club de lectura, ¿qué se puede hacer después de leer un libro?",
+          [
+            "Comentar la historia y compartir opiniones",
+            "Cambiar todas las palabras del libro",
+            "Escribir una factura",
+            "Medir la longitud de cada página",
+          ],
+          0,
+          "Los integrantes conversan sobre lo leído y comparten sus opiniones.",
+          unitReviewImage,
+        ],
+        [
+          100,
+          "Lírica y escritura",
+          "¿Qué actitud ayuda a que una conversación de un club de lectura sea provechosa?",
+          [
+            "Escuchar y respetar las opiniones de los demás",
+            "Hablar sin dejar participar a nadie",
+            "Burlarse de las ideas diferentes",
+            "Interrumpir cada comentario",
+          ],
+          0,
+          "Escuchar y respetar a los demás ayuda a compartir ideas y aprender en grupo.",
+          progressImage,
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh);
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth, seventh);
+        }
+      });
+
+      if (questionBank.length !== 100) {
+        throw new Error(`El banco debe tener 100 preguntas; contiene ${questionBank.length}.`);
+      }
+
+      let questionsData = [];
+      let startTime = 0;
+      let timerInterval = null;
+      let examGraded = false;
+
+      function shuffle(items) {
+        const result = [...items];
+        for (let index = result.length - 1; index > 0; index--) {
+          const randomIndex = Math.floor(Math.random() * (index + 1));
+          [result[index], result[randomIndex]] = [result[randomIndex], result[index]];
+        }
+        return result;
+      }
+
+      function selectExamQuestions() {
+        const basicQuestions = shuffle(
+          questionBank.filter((question) => question.id <= 50),
+        ).slice(0, 25);
+        const advancedQuestions = shuffle(
+          questionBank.filter((question) => question.id > 50),
+        ).slice(0, 25);
+
+        return [...basicQuestions, ...advancedQuestions].map((question, index) => ({
+          ...question,
+          displayId: index + 1,
+        }));
+      }
+
+      function updateTimer() {
+        const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+        const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+        const seconds = String(elapsedSeconds % 60).padStart(2, "0");
+        document.getElementById("timer").textContent = `⏱️ ${minutes}:${seconds}`;
+      }
+
+      function startTimer() {
+        clearInterval(timerInterval);
+        startTime = Date.now();
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 1000);
+      }
+
+      function createQuestionCard(question) {
+        const card = document.createElement("article");
+        card.className = "question-card";
+
+        const title = document.createElement("div");
+        title.className = "question-title";
+        const number = document.createElement("span");
+        number.className = "q-num";
+        number.textContent = `P${question.displayId}`;
+        title.append(number, document.createTextNode(question.question));
+        card.append(title);
+
+        if (question.paper) {
+          const notice = document.createElement("div");
+          notice.className = "paper-notice";
+          notice.textContent = "✍️ Piensa y prepara la respuesta en papel";
+          card.append(notice);
+        }
+
+        if (question.image) {
+          const figure = document.createElement("figure");
+          figure.className = "question-image";
+          const image = document.createElement("img");
+          image.src = question.image.src;
+          image.alt = question.image.alt;
+          image.loading = "lazy";
+          const caption = document.createElement("figcaption");
+          caption.textContent = "Imagen de apoyo de la Unidad 3.";
+          figure.append(image, caption);
+          card.append(figure);
+        }
+
+        if (question.type === "mc") {
+          const group = document.createElement("div");
+          group.className = "options-group";
+          const shuffledOptions = shuffle(
+            question.options.map((text, originalIndex) => ({
+              text,
+              originalIndex,
+            })),
+          );
+          shuffledOptions.forEach((option) => {
+            const label = document.createElement("label");
+            label.className = "option-label";
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q_${question.displayId}`;
+            input.value = String(option.originalIndex);
+            const text = document.createElement("span");
+            text.textContent = option.text;
+            label.append(input, text);
+            group.append(label);
+          });
+          card.append(group);
+        } else {
+          const label = document.createElement("label");
+          label.className = "answer-label";
+          label.htmlFor = `answer_${question.displayId}`;
+          label.textContent = "Escribe tu respuesta:";
+          const input = document.createElement("input");
+          input.className = "answer-input";
+          input.type = "text";
+          input.id = label.htmlFor;
+          input.name = `q_${question.displayId}`;
+          input.autocomplete = "off";
+          input.spellcheck = false;
+          input.placeholder = "Escribe una palabra o respuesta breve";
+          card.append(label, input);
+        }
+
+        return card;
+      }
+
+      function renderQuestions() {
+        const block1 = document.getElementById("block1");
+        const block2 = document.getElementById("block2");
+        block1.replaceChildren();
+        block2.replaceChildren();
+        questionsData.forEach((question) => {
+          const destination = question.displayId <= 25 ? block1 : block2;
+          destination.append(createQuestionCard(question));
+        });
+      }
+
+      function normalizeAnswer(value) {
+        return value.normalize("NFC").trim().toLocaleLowerCase("es").replace(/\s+/g, " ");
+      }
+
+      function isCorrectAnswer(question, response) {
+        if (question.type === "mc") return Number(response) === question.answer;
+        const acceptedAnswers = [question.answer, ...question.accepted].map(normalizeAnswer);
+        return acceptedAnswers.includes(normalizeAnswer(response));
+      }
+
+      function expectedAnswer(question) {
+        return question.type === "mc"
+          ? question.options[question.answer]
+          : [question.answer, ...question.accepted].join(" / ");
+      }
+
+      function displayResponse(question, response) {
+        if (!response) return "Sin responder";
+        if (question.type === "mc") {
+          return question.options[Number(response)] ?? "Sin responder";
+        }
+        return response.trim();
+      }
+
+      function appendResult(question, response, correct) {
+        const result = document.createElement("article");
+        result.className = `result-item ${correct ? "correct" : "incorrect"}`;
+        const heading = document.createElement("p");
+        heading.className = `result-status ${correct ? "correct-text" : "incorrect-text"}`;
+        heading.textContent = `Pregunta ${question.displayId} · ${question.category}: ${correct ? "¡Correcto!" : "Revisa la respuesta"}`;
+        const questionText = document.createElement("p");
+        questionText.textContent = question.question;
+        const userResponse = document.createElement("p");
+        userResponse.textContent = `Tu respuesta: ${displayResponse(question, response)}.`;
+        const expected = document.createElement("p");
+        expected.textContent = `Respuesta correcta: ${expectedAnswer(question)}.`;
+        const explanation = document.createElement("p");
+        explanation.className = "steps";
+        explanation.textContent = `Explicación: ${question.explanation}`;
+        result.append(heading, questionText, userResponse, expected, explanation);
+        document.getElementById("resultDetails").append(result);
+      }
+
+      function showCategoryResults() {
+        const categoryResults = document.getElementById("categoryResults");
+        categoryResults.replaceChildren();
+        const categories = [...new Set(questionsData.map((question) => question.category))];
+        categories.forEach((category) => {
+          const categoryQuestions = questionsData.filter(
+            (question) => question.category === category,
+          );
+          const correct = categoryQuestions.filter((question) => {
+            const selected = document.querySelector(
+              `input[name="q_${question.displayId}"]:checked`,
+            );
+            const textInput = document.querySelector(
+              `input[name="q_${question.displayId}"][type="text"]`,
+            );
+            return isCorrectAnswer(question, selected?.value ?? textInput?.value ?? "");
+          }).length;
+          const result = document.createElement("p");
+          result.textContent = `${category}: ${correct}/${categoryQuestions.length}`;
+          categoryResults.append(result);
+        });
+      }
+
+      function gradeExam() {
+        if (examGraded) return;
+        examGraded = true;
+        clearInterval(timerInterval);
+        updateTimer();
+
+        let score = 0;
+        document.getElementById("resultDetails").replaceChildren();
+        questionsData.forEach((question) => {
+          const selected = document.querySelector(
+            `input[name="q_${question.displayId}"]:checked`,
+          );
+          const textInput = document.querySelector(
+            `input[name="q_${question.displayId}"][type="text"]`,
+          );
+          const response = selected?.value ?? textInput?.value ?? "";
+          const correct = isCorrectAnswer(question, response);
+          if (correct) score++;
+          appendResult(question, response, correct);
+        });
+
+        showCategoryResults();
+        document.getElementById("finalScore").textContent =
+          `${((score / questionsData.length) * 10).toFixed(2).replace(".", ",")} / 10`;
+        document.getElementById("detailScoreText").textContent =
+          `Has acertado ${score} de ${questionsData.length} preguntas.`;
+        document.getElementById("timeTakenText").textContent =
+          `Tiempo empleado: ${document.getElementById("timer").textContent.replace("⏱️ ", "")}`;
+        document.getElementById("resultsSummary").style.display = "block";
+        document.querySelectorAll("#examForm input").forEach((input) => {
+          input.disabled = true;
+        });
+        document.getElementById("submitButton").hidden = true;
+        document.getElementById("resetButton").hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetExam() {
+        clearInterval(timerInterval);
+        examGraded = false;
+        questionsData = selectExamQuestions();
+        renderQuestions();
+        document.getElementById("resultsSummary").style.display = "none";
+        document.getElementById("resultDetails").replaceChildren();
+        document.getElementById("categoryResults").replaceChildren();
+        document.getElementById("submitButton").hidden = false;
+        document.getElementById("resetButton").hidden = true;
+        startTimer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("examForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        gradeExam();
+      });
+      document.getElementById("resetButton").addEventListener("click", resetExam);
+
+      questionsData = selectExamQuestions();
+      renderQuestions();
+      startTimer();
+    </script>
+  </body>
+</html>
