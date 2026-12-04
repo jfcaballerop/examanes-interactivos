@@ -1,0 +1,1838 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Grade 5 English Unit 3 exam: reading, grammar and writing."
+    />
+    <title>English Unit 3 · Reading, Grammar and Writing</title>
+    <style>
+      :root {
+        --primary: #087e8b;
+        --primary-dark: #075e68;
+        --success: #15803d;
+        --danger: #b91c1c;
+        --bg-body: #f1f5f9;
+        --card-bg: #ffffff;
+        --text-main: #0f172a;
+        --text-muted: #475569;
+        --border: #cbd5e1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-bottom: 48px;
+        background: var(--bg-body);
+        color: var(--text-main);
+        font-family:
+          Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px max(20px, calc((100vw - 980px) / 2));
+        background: #164e63;
+        color: #fff;
+        box-shadow: 0 4px 12px rgb(15 23 42 / 18%);
+      }
+
+      .timer-badge {
+        flex: 0 0 auto;
+        padding: 5px 14px;
+        border: 1px solid #475569;
+        border-radius: 999px;
+        background: #0f172a;
+        color: #a5f3fc;
+        font-family: ui-monospace, monospace;
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .container {
+        width: min(940px, calc(100% - 32px));
+        margin: 28px auto;
+      }
+
+      .exam-info {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 22px;
+        padding: 24px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #155e75, #0e7490);
+        color: #fff;
+      }
+
+      .exam-info h1 {
+        margin: 4px 0 8px;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+      }
+
+      .exam-info p {
+        margin: 6px 0;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 6px 10px;
+        border: 1px solid rgb(255 255 255 / 75%);
+        border-radius: 6px;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .back-link:hover,
+      .back-link:focus-visible {
+        background: rgb(255 255 255 / 15%);
+      }
+
+      .hero-image,
+      .question-image {
+        margin: 0;
+      }
+
+      .hero-image img {
+        display: block;
+        width: 100%;
+        max-height: 190px;
+        border: 2px solid rgb(255 255 255 / 65%);
+        border-radius: 9px;
+        object-fit: cover;
+        object-position: center 32%;
+      }
+
+      .hero-image figcaption,
+      .question-image figcaption {
+        margin-top: 5px;
+        font-size: 0.78rem;
+      }
+
+      .instructions,
+      .writing-workshop {
+        margin: 18px 0;
+        padding: 16px;
+        border-left: 4px solid #f59e0b;
+        border-radius: 6px;
+        background: #fffbeb;
+      }
+
+      .section-header {
+        margin: 32px 0 14px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--primary);
+        color: var(--primary-dark);
+        font-size: 1.3rem;
+      }
+
+      .question-card {
+        margin-bottom: 16px;
+        padding: 19px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card-bg);
+        box-shadow: 0 2px 4px rgb(15 23 42 / 3%);
+      }
+
+      .question-title {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+        font-weight: 650;
+      }
+
+      .q-num {
+        flex: 0 0 auto;
+        padding: 1px 8px;
+        border-radius: 5px;
+        background: #cffafe;
+        color: #155e75;
+        font-size: 0.9rem;
+      }
+
+      blockquote {
+        margin: 12px 0;
+        padding: 13px 15px;
+        border-left: 4px solid #06b6d4;
+        border-radius: 6px;
+        background: #ecfeff;
+        white-space: pre-line;
+      }
+
+      .question-image {
+        max-width: 470px;
+        margin: 12px 0;
+      }
+
+      .question-image img {
+        display: block;
+        width: 100%;
+        max-height: 250px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        object-fit: contain;
+        background: #f8fafc;
+      }
+
+      .question-image figcaption {
+        color: var(--text-muted);
+      }
+
+      .paper-notice {
+        display: inline-block;
+        margin: 2px 0 10px;
+        padding: 3px 9px;
+        border-radius: 5px;
+        background: #fef3c7;
+        color: #854d0e;
+        font-size: 0.83rem;
+        font-weight: 600;
+      }
+
+      .options-group {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .option-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 9px 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+
+      .option-label:hover {
+        background: #f8fafc;
+      }
+
+      .option-label input {
+        width: 18px;
+        height: 18px;
+        margin-top: 3px;
+        accent-color: var(--primary);
+      }
+
+      .answer-label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: 600;
+      }
+
+      .answer-input {
+        width: min(100%, 360px);
+        padding: 10px 12px;
+        border: 1px solid #94a3b8;
+        border-radius: 7px;
+        background: #fff;
+      }
+
+      .answer-input:focus {
+        border-color: var(--primary);
+        outline: 3px solid rgb(8 126 139 / 17%);
+      }
+
+      .writing-workshop ul {
+        margin-bottom: 0;
+      }
+
+      .submit-section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 28px;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      .button {
+        min-height: 46px;
+        padding: 10px 20px;
+        border: 0;
+        border-radius: 8px;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .button:focus-visible {
+        outline: 3px solid #67e8f9;
+        outline-offset: 3px;
+      }
+
+      .button-submit {
+        background: var(--primary);
+      }
+
+      .button-submit:hover {
+        background: var(--primary-dark);
+      }
+
+      .button-reset {
+        background: #334155;
+      }
+
+      .results-summary {
+        display: none;
+        margin: 24px 0;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      .score-box {
+        margin: 8px 0;
+        color: var(--primary-dark);
+        font-size: 2rem;
+        font-weight: 800;
+      }
+
+      .category-results {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 8px;
+      }
+
+      .category-result {
+        margin: 0;
+        padding: 8px 10px;
+        border-radius: 6px;
+        background: #ecfeff;
+      }
+
+      .result-item {
+        margin-top: 12px;
+        padding: 13px;
+        border-left: 5px solid;
+        border-radius: 6px;
+        background: #f8fafc;
+      }
+
+      .result-item.correct {
+        border-color: var(--success);
+      }
+
+      .result-item.incorrect {
+        border-color: var(--danger);
+      }
+
+      .result-item p {
+        margin: 4px 0;
+      }
+
+      .result-item .result-status.correct-text {
+        color: var(--success);
+      }
+
+      .result-item .result-status.incorrect-text {
+        color: var(--danger);
+      }
+
+      .steps {
+        margin-top: 7px !important;
+        color: #334155;
+      }
+
+      @media (max-width: 620px) {
+        .sticky-header {
+          padding: 10px 14px;
+          font-size: 0.9rem;
+        }
+
+        .timer-badge {
+          padding: 5px 9px;
+          font-size: 1rem;
+        }
+
+        .exam-info {
+          grid-template-columns: 1fr;
+          padding: 19px;
+        }
+
+        .hero-image img {
+          max-height: 160px;
+        }
+
+        .question-card {
+          padding: 15px;
+        }
+
+        .submit-section .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sticky-header">
+      <strong>English · Unit 3: Time to Eat!</strong>
+      <div class="timer-badge" id="timer" aria-live="off">⏱️ 00:00</div>
+    </header>
+
+    <main class="container">
+      <section class="exam-info" aria-labelledby="exam-title">
+        <div>
+          <a class="back-link" href="../index.html">⬅️ Back to the index</a>
+          <h1 id="exam-title">Unit 3 · Reading, Grammar and Writing</h1>
+          <p>5th Grade · English · 50 questions per attempt</p>
+          <p>
+            Read each passage carefully. For short answers, write the missing
+            word or phrase in English.
+          </p>
+        </div>
+        <figure class="hero-image">
+          <img
+            src="img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png"
+            alt="Unit 3 opening page, Time to Eat, with food vocabulary and a shopping basket"
+          />
+          <figcaption>Unit 3: food, recipes and eating out.</figcaption>
+        </figure>
+      </section>
+
+      <p class="instructions">
+        <strong>Instructions:</strong> The question bank contains 100 questions.
+        Each attempt selects 25 questions from each level. Your result, answers
+        and explanations appear only after you submit. Errors do not subtract
+        points.
+      </p>
+
+      <section id="resultsSummary" class="results-summary" aria-live="polite">
+        <h2>Exam results</h2>
+        <div class="score-box" id="finalScore"></div>
+        <p id="detailScoreText"></p>
+        <p id="timeTakenText"></p>
+        <h3>Results by skill</h3>
+        <div id="categoryResults" class="category-results"></div>
+        <h3>Answers and explanations</h3>
+        <div id="resultDetails"></div>
+      </section>
+
+      <form id="examForm">
+        <h2 class="section-header">
+          Part 1 · Vocabulary and core skills (Questions 1–25)
+        </h2>
+        <div id="block1"></div>
+
+        <h2 class="section-header">
+          Part 2 · Reading and language in context (Questions 26–50)
+        </h2>
+        <div id="block2"></div>
+
+        <section class="writing-workshop">
+          <h2>Writing workshop · practice on paper (not scored)</h2>
+          <p>Choose one task and write a draft before checking your work:</p>
+          <ul>
+            <li>
+              Write an email of at least 25 words inviting a friend to a food
+              fair. Include the place, time and food.
+            </li>
+            <li>
+              Write a short restaurant review. Use <em>First</em>,
+              <em>Next</em> and <em>Finally</em>, and give your opinion.
+            </li>
+            <li>
+              Write a four-step recipe. Use imperative verbs and at least two
+              quantity phrases, such as <em>a little</em> or <em>a few</em>.
+            </li>
+          </ul>
+          <p>
+            <strong>Self-check:</strong> Did you use a greeting or title, clear
+            sentences, sequence words, correct punctuation and a suitable
+            ending?
+          </p>
+        </section>
+
+        <div class="submit-section">
+          <button type="submit" class="button button-submit" id="submitButton">
+            📄 Submit and mark the exam
+          </button>
+          <button
+            type="button"
+            class="button button-reset"
+            id="resetButton"
+            hidden
+          >
+            🔄 Restart exam (new questions)
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      const questionBank = [];
+
+      function image(filename, alt) {
+        return {
+          src: `img/ingles/unit3/${filename}`,
+          alt,
+        };
+      }
+
+      function addMultipleChoice(id, category, question, options, answer, explanation, extra = {}) {
+        questionBank.push({
+          id,
+          category,
+          type: "mc",
+          question,
+          options,
+          answer,
+          explanation,
+          ...extra,
+        });
+      }
+
+      function addWritten(
+        id,
+        category,
+        question,
+        answer,
+        explanation,
+        extra = {},
+        accepted = [],
+      ) {
+        if (!extra || typeof extra !== "object" || Array.isArray(extra)) {
+          extra = {};
+        }
+        if (!Array.isArray(accepted)) accepted = [];
+        questionBank.push({
+          id,
+          category,
+          type: "text",
+          question,
+          answer,
+          accepted,
+          explanation,
+          paper: true,
+          ...extra,
+        });
+      }
+
+      const recipeImage = image(
+        "Captura de pantalla 2026-12-04 181019.png",
+        "Unit page showing recipe ingredients, cooking actions and food quantifiers",
+      );
+      const restaurantImage = image(
+        "Captura de pantalla 2026-12-04 181004.png",
+        "Unit page showing polite phrases for ordering food in a restaurant",
+      );
+      const checkpointImage = image(
+        "Captura de pantalla 2026-12-04 181103.png",
+        "Unit checkpoint page with short reading texts and writing prompts",
+      );
+      const usedToImage = image(
+        "Captura de pantalla 2026-12-04 181035.png",
+        "Unit grammar page practising used to and didn't use to",
+      );
+      const reviewImage = image(
+        "Captura de pantalla 2026-12-04 181049.png",
+        "Unit page about food, the senses and writing a restaurant review",
+      );
+      const usaFoodImage = image(
+        "Captura de pantalla 2026-12-04 181120.png",
+        "Unit project page about food in the USA and preparing a presentation",
+      );
+
+      const schoolPassage =
+        "Last Friday, our class opened a small food stand for the school community. Zoe made fruit salad with apples and grapes. Amir prepared cheese sandwiches. They had a lot of water and a few cups left at the end. At 1:00 p.m. the children cleaned the tables. Zoe wrote a note: “The fruit was fresh and the helpers were kind. I would visit again.”";
+      const clubEmail =
+        "Hi Ella,\nThe Food Explorers Club meets at the library on Wednesday at 4:00. We are going to taste fruit from different countries. Please bring a notebook and a bottle of water. There are a few places left. Email me by Monday if you want to come.\nBest,\nMax";
+      const smoothiePassage =
+        "To make a berry smoothie, put one banana, a few strawberries and a little yoghurt in a blender. Add some milk. Mix everything for thirty seconds. Pour it into two glasses. Finally, wash the blender with help from an adult.";
+      const benPassage =
+        "Before he joined the cooking club, Ben didn't use to eat vegetables. He used to choose plain pasta every day. Last month, his friend showed him how to roast carrots with a little oil. Ben tried one and liked the sweet taste. Now he asks for carrots at dinner. He didn't use to know vegetables could taste so good.";
+      const reviewPassage =
+        "Last Sunday, I visited Sunny Spoon with my cousins. The café is beside the park. First, we ordered vegetable soup and toasted sandwiches. The soup was warm, and the staff were friendly. Next, we shared a fruit cake. The service was quick, but the tables were a little small. I recommend Sunny Spoon for a relaxed lunch.";
+      const sensesPassage =
+        "At a class tasting, Lin closed her eyes and tried a slice of orange. She first noticed its sweet smell, then its soft, juicy texture. A lemon tasted sour. The teacher reminded everyone that we use more than our tongue to enjoy food: we can see, smell, touch and taste it. Lin used to dislike strong smells, but now she enjoys fresh herbs.";
+
+      [
+        [
+          1,
+          "Food vocabulary",
+          "Which food is countable?",
+          ["apples", "flour", "salt", "milk"],
+          0,
+          "We can count apples: one apple, two apples. Flour, salt and milk are usually uncountable.",
+        ],
+        [
+          2,
+          "Food vocabulary",
+          "Write the uncountable ingredient: eggs, flour, tomatoes.",
+          "flour",
+          "Flour is an uncountable noun in this sentence.",
+        ],
+        [
+          3,
+          "Food vocabulary",
+          "Which phrase means a very small amount of salt?",
+          ["a pinch of salt", "a bowl of salt", "a slice of salt", "a bottle of salt"],
+          0,
+          "A pinch is a very small amount held between your fingers.",
+          { image: recipeImage },
+        ],
+        [
+          4,
+          "Food vocabulary",
+          "Which phrase is correct for one serving of ice cream?",
+          ["a scoop of ice cream", "a pinch of ice cream", "a loaf of ice cream", "a slice of ice cream"],
+          0,
+          "A scoop is a rounded portion of ice cream.",
+        ],
+        [
+          5,
+          "Food vocabulary",
+          "Write the cooking verb that means “measure how heavy something is”.",
+          "weigh",
+          "Weigh means to find how heavy something is.",
+        ],
+        [
+          6,
+          "Food vocabulary",
+          "Which word is countable?",
+          ["pancake", "honey", "cereal", "water"],
+          0,
+          "A pancake is countable: one pancake, two pancakes.",
+        ],
+        [
+          7,
+          "Food vocabulary",
+          "Choose the best verb: ______ the mixture into the glass.",
+          ["Pour", "Weigh", "Slice", "Peel"],
+          0,
+          "Pour means to make a liquid flow from one container into another.",
+        ],
+        [
+          8,
+          "Food vocabulary",
+          "Write the phrase for a small amount of honey: “_____ honey”.",
+          "a little",
+          "Use a little with an uncountable noun such as honey.",
+          null,
+          ["little"],
+        ],
+        [
+          9,
+          "Food vocabulary",
+          "Complete with a quantity phrase: “_____ strawberries”.",
+          "a few",
+          "Use a few with plural countable nouns.",
+          null,
+          ["few"],
+        ],
+        [
+          10,
+          "Food vocabulary",
+          "Which ingredient is usually uncountable?",
+          ["butter", "carrot", "sandwich", "grape"],
+          0,
+          "Butter is usually uncountable; the other options can be counted.",
+        ],
+        [
+          11,
+          "Quantifiers",
+          "Choose the correct word: “There are _____ bananas in the bowl.”",
+          ["some", "any", "much", "a little"],
+          0,
+          "Some is common in affirmative sentences with plural countable nouns.",
+        ],
+        [
+          12,
+          "Quantifiers",
+          "Complete the question: “_____ apples are there?”",
+          "how many",
+          "Use How many to ask about a number of countable things.",
+          null,
+          ["how many"],
+        ],
+        [
+          13,
+          "Quantifiers",
+          "Complete the question: “_____ milk do we need?”",
+          "how much",
+          "Use How much with an uncountable noun such as milk.",
+          null,
+          ["how much"],
+        ],
+        [
+          14,
+          "Quantifiers",
+          "Choose the correct sentence.",
+          [
+            "There is some yoghurt in the fridge.",
+            "There are some yoghurt in the fridge.",
+            "There is any yoghurt in the fridge.",
+            "There are a yoghurt in the fridge.",
+          ],
+          0,
+          "Yoghurt is uncountable here, so use There is.",
+        ],
+        [
+          15,
+          "Quantifiers",
+          "Write the missing word: “There aren't _____ oranges left.”",
+          "any",
+          "Any is used in negative sentences and questions.",
+          null,
+          ["any"],
+        ],
+        [
+          16,
+          "Quantifiers",
+          "Choose the correct sentence.",
+          [
+            "There are a few tomatoes on the plate.",
+            "There is a few tomatoes on the plate.",
+            "There are a little tomatoes on the plate.",
+            "There is much tomatoes on the plate.",
+          ],
+          0,
+          "Tomatoes are plural and countable; a few describes a small number.",
+        ],
+        [
+          17,
+          "Quantifiers",
+          "Which phrase goes with the uncountable noun “water”?",
+          ["a little water", "a few water", "many water", "an water"],
+          0,
+          "A little is used with uncountable nouns.",
+        ],
+        [
+          18,
+          "Quantifiers",
+          "Write the phrase that can describe a large amount or number: “_____ of”.",
+          "a lot",
+          "A lot of can be used with countable and uncountable nouns.",
+          null,
+          ["lots"],
+        ],
+        [
+          19,
+          "Quantifiers",
+          "Choose the best phrase: “We have _____ eggs, so we can make an omelette.”",
+          ["a few", "a little", "much", "any"],
+          0,
+          "Eggs are countable, so a few is correct.",
+        ],
+        [
+          20,
+          "Quantifiers",
+          "Choose the best phrase: “Add _____ sugar to the tea.”",
+          ["a little", "a few", "many", "an"],
+          0,
+          "Sugar is uncountable, so use a little.",
+        ],
+        [
+          21,
+          "Eating out",
+          "You want to see the menu. What is the most polite request?",
+          [
+            "Could I see the menu, please?",
+            "Give menu now.",
+            "I see menu.",
+            "Menu, quick!",
+          ],
+          0,
+          "Could I… please? is a polite way to make a request.",
+          { image: restaurantImage },
+        ],
+        [
+          22,
+          "Eating out",
+          "What can a waiter ask before taking your order?",
+          [
+            "Are you ready to order?",
+            "Where is your homework?",
+            "How many books do you have?",
+            "Do you want to wash the menu?",
+          ],
+          0,
+          "A waiter can ask if the customers are ready to order.",
+        ],
+        [
+          23,
+          "Eating out",
+          "Write the word you ask for at the end of a meal: “Could we have the _____, please?”",
+          "bill",
+          "The bill shows how much you need to pay.",
+        ],
+        [
+          24,
+          "Eating out",
+          "Complete the question: “What do you _____?”",
+          "recommend",
+          "What do you recommend? asks someone for advice about what to choose.",
+        ],
+        [
+          25,
+          "Eating out",
+          "You cannot eat peanuts. What should you tell the waiter?",
+          [
+            "I'm allergic to peanuts.",
+            "I recommend peanuts.",
+            "There are peanuts.",
+            "Could I have a peanut menu?",
+          ],
+          0,
+          "Tell the waiter clearly about an allergy.",
+        ],
+        [
+          26,
+          "Eating out",
+          "A waiter gives you your food. What can the waiter say?",
+          ["Here you are.", "How much is it?", "I'm the menu.", "See you yesterday."],
+          0,
+          "Here you are is a natural phrase when giving something to someone.",
+        ],
+        [
+          27,
+          "Eating out",
+          "Write the polite word: “_____ I have a glass of water, please?”",
+          "could",
+          "Could I have… please? is a polite request.",
+          null,
+          ["can"],
+        ],
+        [
+          28,
+          "Eating out",
+          "Which sentence orders food politely?",
+          [
+            "I'd like a salad, please.",
+            "You give salad.",
+            "Salad now!",
+            "I am salad.",
+          ],
+          0,
+          "I'd like… please is a polite way to order.",
+        ],
+        [
+          29,
+          "Eating out",
+          "Complete the restaurant question: “_____ would you recommend?”",
+          "what",
+          "What would you recommend? asks for a suggestion.",
+        ],
+        [
+          30,
+          "Eating out",
+          "Which sentence asks for the bill politely?",
+          [
+            "Could we have the bill, please?",
+            "Give the bill, you!",
+            "We are the bill.",
+            "Where do you cook the bill?",
+          ],
+          0,
+          "Could we have… please? is polite and clear.",
+        ],
+        [
+          31,
+          "Grammar: used to",
+          "What does “I used to eat cereal” mean?",
+          [
+            "I ate cereal regularly in the past, but I may not now.",
+            "I am eating cereal at this moment.",
+            "I will eat cereal tomorrow.",
+            "I never ate cereal.",
+          ],
+          0,
+          "Used to describes a past habit or situation that is different now.",
+        ],
+        [
+          32,
+          "Grammar: used to",
+          "Write the missing phrase: “We _____ play outside after school when we were younger.”",
+          "used to",
+          "Use used to + the base form of a verb for a past habit.",
+        ],
+        [
+          33,
+          "Grammar: used to",
+          "Complete the negative: “I _____ like olives, but now I do.”",
+          "didn't use to",
+          "The negative form is didn't use to + base verb.",
+          null,
+          ["did not use to"],
+        ],
+        [
+          34,
+          "Grammar: used to",
+          "Choose the correct negative sentence.",
+          [
+            "She didn't use to eat spicy food.",
+            "She didn't used to eat spicy food.",
+            "She don't used to eat spicy food.",
+            "She wasn't use to eat spicy food.",
+          ],
+          0,
+          "After didn't, use the base form use to, not used to.",
+        ],
+        [
+          35,
+          "Grammar: used to",
+          "Choose the correct question.",
+          [
+            "Did you use to cook with your family?",
+            "Did you used to cook with your family?",
+            "Do you used to cook with your family?",
+            "Were you use to cook with your family?",
+          ],
+          0,
+          "In questions with did, use the base form use to.",
+        ],
+        [
+          36,
+          "Grammar: used to",
+          "Complete the sentence with the base verb: “I used to _____ vegetables.”",
+          "eat",
+          "After used to, use the base form eat.",
+        ],
+        [
+          37,
+          "Grammar: used to",
+          "Which sentence describes a past habit that has changed?",
+          [
+            "He used to drink tea, but now he drinks water.",
+            "He is drinking tea now.",
+            "He will drink tea tomorrow.",
+            "He drinks tea every morning now.",
+          ],
+          0,
+          "Used to contrasts a past habit with the present situation.",
+        ],
+        [
+          38,
+          "Grammar: used to",
+          "Choose the correct sentence.",
+          [
+            "They used to make pancakes on Sundays.",
+            "They use to made pancakes on Sundays.",
+            "They used make to pancakes on Sundays.",
+            "They did used to make pancakes on Sundays.",
+          ],
+          0,
+          "The affirmative past-habit form is used to + base verb.",
+        ],
+        [
+          39,
+          "Grammar: used to",
+          "Write the two-word phrase for a past habit: “My aunt _____ bake bread.”",
+          "used to",
+          "Used to introduces a habit in the past.",
+        ],
+        [
+          40,
+          "Grammar: used to",
+          "Which sentence means “I didn't like vegetables in the past”?",
+          [
+            "I didn't use to like vegetables.",
+            "I don't used to like vegetables.",
+            "I wasn't use to like vegetables.",
+            "I didn't used to liked vegetables.",
+          ],
+          0,
+          "Didn't use to + base verb describes a past habit that was absent.",
+          { image: usedToImage },
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh);
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth, seventh);
+        }
+      });
+
+      [
+        [
+          41,
+          "Reading",
+          "Where did the class food stand take place?",
+          ["At school", "At a beach", "At a train station", "At a cinema"],
+          0,
+          "The passage says the class opened the stand for the school community.",
+        ],
+        [
+          42,
+          "Reading",
+          "What day did the class open the food stand?",
+          ["Friday", "Monday", "Wednesday", "Sunday"],
+          0,
+          "The first sentence says it happened last Friday.",
+        ],
+        [
+          43,
+          "Reading",
+          "Who made the fruit salad?",
+          ["Zoe", "Amir", "The teacher", "The visitors"],
+          0,
+          "Zoe made fruit salad with apples and grapes.",
+        ],
+        [
+          44,
+          "Reading",
+          "What did Amir prepare?",
+          ["Cheese sandwiches", "A lemon cake", "Tomato soup", "A fruit smoothie"],
+          0,
+          "The passage says Amir prepared cheese sandwiches.",
+        ],
+        [
+          45,
+          "Reading",
+          "Complete from the passage: They had _____ of water.",
+          "a lot",
+          "The passage says they had a lot of water.",
+          { passage: schoolPassage, image: checkpointImage },
+          ["lots"],
+        ],
+        [
+          46,
+          "Reading",
+          "How many cups were left at the end?",
+          ["A few", "A hundred", "None", "A lot"],
+          0,
+          "The passage says a few cups were left.",
+          { passage: schoolPassage },
+        ],
+        [
+          47,
+          "Reading",
+          "What time did the children clean the tables?",
+          ["At 1:00 p.m.", "At 4:00 p.m.", "At 8:00 a.m.", "At noon"],
+          0,
+          "The passage gives the time as 1:00 p.m.",
+          { passage: schoolPassage },
+        ],
+        [
+          48,
+          "Reading",
+          "What did Zoe write after the food stand?",
+          ["A short note about the food stand", "A shopping list", "A recipe for soup", "A letter to the mayor"],
+          0,
+          "She wrote a note describing the fruit and the helpers.",
+          { passage: schoolPassage },
+        ],
+        [
+          49,
+          "Reading",
+          "Which word in Zoe's note describes the fruit?",
+          ["fresh", "salty", "spicy", "frozen"],
+          0,
+          "Zoe says the fruit was fresh.",
+          { passage: schoolPassage },
+        ],
+        [
+          50,
+          "Reading",
+          "Would Zoe visit the food stand again?",
+          ["Yes", "No", "The passage does not say", "Only on Monday"],
+          0,
+          "Zoe says, “I would visit again.”",
+          { passage: schoolPassage },
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh, eighth]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        }
+      });
+
+      [
+        [
+          51,
+          "Reading",
+          "Where does the Food Explorers Club meet?",
+          ["At the library", "At a restaurant", "At the sports centre", "At Max's house"],
+          0,
+          "The email says the club meets at the library.",
+          { passage: clubEmail, image: checkpointImage },
+        ],
+        [
+          52,
+          "Reading",
+          "When does the club meet?",
+          ["On Wednesday at 4:00", "On Monday at 9:00", "On Friday at 2:00", "On Sunday at 4:00"],
+          0,
+          "The email gives the meeting time as Wednesday at 4:00.",
+          { passage: clubEmail },
+        ],
+        [
+          53,
+          "Reading",
+          "What should Ella bring?",
+          ["A notebook and a bottle of water", "A football and a sandwich", "A camera and a cake", "A menu and a spoon"],
+          0,
+          "Max asks Ella to bring a notebook and a bottle of water.",
+          { passage: clubEmail },
+        ],
+        [
+          54,
+          "Reading",
+          "How many places are left?",
+          ["A few", "A lot", "None", "One hundred"],
+          0,
+          "The email says there are a few places left.",
+          { passage: clubEmail },
+        ],
+        [
+          55,
+          "Reading",
+          "By what day should Ella email Max?",
+          ["Monday", "Wednesday", "Thursday", "Saturday"],
+          0,
+          "Max asks her to email by Monday.",
+          { passage: clubEmail },
+        ],
+        [
+          56,
+          "Reading",
+          "Who wrote the email?",
+          "Max",
+          "The name after “Best” shows that Max wrote the email.",
+          { passage: clubEmail },
+        ],
+        [
+          57,
+          "Reading",
+          "What is the main purpose of the email?",
+          ["To invite Ella to a club meeting", "To complain about a restaurant", "To sell a notebook", "To cancel a picnic"],
+          0,
+          "Max gives the meeting details and invites Ella to come.",
+          { passage: clubEmail },
+        ],
+        [
+          58,
+          "Reading",
+          "Which words are the greeting?",
+          ["Hi Ella", "Best", "Wednesday at 4:00", "Food Explorers Club"],
+          0,
+          "Hi Ella is the greeting at the beginning of the email.",
+          { passage: clubEmail },
+        ],
+        [
+          59,
+          "Reading",
+          "Which word is the sign-off?",
+          "Best",
+          "Best comes before the sender's name at the end of the email.",
+          { passage: clubEmail },
+        ],
+        [
+          60,
+          "Reading",
+          "What does “a few places left” tell Ella?",
+          ["There are some places, but not many", "The club is full", "There are no club meetings", "The library is closed"],
+          0,
+          "A few means a small number of countable things.",
+          { passage: clubEmail },
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        }
+      });
+
+      [
+        [
+          61,
+          "Reading",
+          "How many bananas are in the smoothie recipe?",
+          ["One", "Two", "A few", "A lot"],
+          0,
+          "The recipe says to use one banana.",
+          { passage: smoothiePassage, image: recipeImage },
+        ],
+        [
+          62,
+          "Reading",
+          "How many strawberries does the recipe need?",
+          "a few",
+          "The recipe asks for a few strawberries.",
+          { passage: smoothiePassage },
+        ],
+        [
+          63,
+          "Reading",
+          "How much yoghurt does the recipe need?",
+          ["A little", "A few", "Many", "A number"],
+          0,
+          "The recipe uses a little yoghurt.",
+          { passage: smoothiePassage },
+        ],
+        [
+          64,
+          "Reading",
+          "Which machine do you use to make the smoothie?",
+          ["A blender", "A toaster", "A kettle", "An oven"],
+          0,
+          "The ingredients go into a blender.",
+          { passage: smoothiePassage },
+        ],
+        [
+          65,
+          "Reading",
+          "Which ingredient is added after the yoghurt?",
+          ["Milk", "Salt", "Cheese", "Flour"],
+          0,
+          "The recipe says to add some milk after the yoghurt.",
+          { passage: smoothiePassage },
+        ],
+        [
+          66,
+          "Reading",
+          "How long do you mix the ingredients?",
+          ["Thirty seconds", "Ten minutes", "One hour", "Two seconds"],
+          0,
+          "The recipe says to mix everything for thirty seconds.",
+          { passage: smoothiePassage },
+        ],
+        [
+          67,
+          "Reading",
+          "How many glasses does the recipe make?",
+          ["Two", "One", "Four", "Six"],
+          0,
+          "Pour the smoothie into two glasses.",
+          { passage: smoothiePassage },
+        ],
+        [
+          68,
+          "Reading",
+          "What does the recipe tell you to do at the end?",
+          ["Wash the blender with an adult's help", "Buy more fruit", "Heat the glasses", "Add salt"],
+          0,
+          "The last instruction is to wash the blender with help from an adult.",
+          { passage: smoothiePassage },
+        ],
+        [
+          69,
+          "Reading",
+          "Write the sequence word used for the last instruction.",
+          "finally",
+          "Finally signals the last step.",
+          { passage: smoothiePassage },
+        ],
+        [
+          70,
+          "Reading",
+          "Which type of text is the smoothie passage?",
+          ["A recipe", "A restaurant review", "An invitation", "A story"],
+          0,
+          "It lists ingredients and gives instructions for making a drink.",
+          { passage: smoothiePassage },
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        }
+      });
+
+      [
+        [
+          71,
+          "Grammar: used to",
+          "What didn't Ben use to eat?",
+          ["Vegetables", "Pancakes", "Apples", "Bread"],
+          0,
+          "The passage says Ben didn't use to eat vegetables.",
+          { passage: benPassage, image: usedToImage },
+        ],
+        [
+          72,
+          "Grammar: used to",
+          "What did Ben use to choose?",
+          ["Plain pasta", "Carrots", "Fruit salad", "Soup"],
+          0,
+          "He used to choose plain pasta every day.",
+          { passage: benPassage },
+        ],
+        [
+          73,
+          "Grammar: used to",
+          "Complete: “Ben _____ choose plain pasta every day.”",
+          "used to",
+          "Used to + base verb describes Ben's past habit.",
+          { passage: benPassage },
+        ],
+        [
+          74,
+          "Grammar: used to",
+          "Complete the negative: “He _____ eat vegetables.”",
+          "didn't use to",
+          "The negative form is didn't use to + base verb.",
+          { passage: benPassage },
+          ["did not use to"],
+        ],
+        [
+          75,
+          "Grammar: used to",
+          "What does “Now he asks for carrots” tell us?",
+          ["His habit has changed", "He still refuses all vegetables", "He has stopped eating dinner", "He is cooking at that moment"],
+          0,
+          "Now shows that Ben's present habit is different from his past habit.",
+          { passage: benPassage },
+        ],
+        [
+          76,
+          "Grammar: used to",
+          "Choose the correct form: “Ben didn't use to _____ vegetables.”",
+          ["eat", "ate", "eats", "eating"],
+          0,
+          "After didn't use to, use the base form eat.",
+          { passage: benPassage },
+        ],
+        [
+          77,
+          "Grammar: used to",
+          "Which word describes the taste Ben liked?",
+          ["Sweet", "Bitter", "Salty", "Sour"],
+          0,
+          "The passage says he liked the sweet taste of the carrots.",
+          { passage: benPassage },
+        ],
+        [
+          78,
+          "Grammar: quantifiers",
+          "Complete the phrase from the passage: “_____ oil”.",
+          "a little",
+          "Oil is uncountable here, so a little is correct.",
+          { passage: benPassage },
+        ],
+        [
+          79,
+          "Grammar: used to",
+          "Which sentence is correct?",
+          [
+            "He used to choose plain pasta.",
+            "He use to chose plain pasta.",
+            "He used choose to plain pasta.",
+            "He did used to choose plain pasta.",
+          ],
+          0,
+          "The affirmative form is used to + base verb.",
+          { passage: benPassage },
+        ],
+        [
+          80,
+          "Grammar: used to",
+          "Which sentence describes something that was not a past habit?",
+          [
+            "She didn't use to eat fruit.",
+            "She used to eat fruit.",
+            "She used to cook with her dad.",
+            "She used to make soup.",
+          ],
+          0,
+          "Didn't use to describes an action that was not a past habit.",
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh, eighth]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        }
+      });
+
+      [
+        [
+          81,
+          "Reading",
+          "Where is Sunny Spoon?",
+          ["Beside the park", "Inside a school", "Next to a museum", "On a farm"],
+          0,
+          "The review says the café is beside the park.",
+          { passage: reviewPassage, image: reviewImage },
+        ],
+        [
+          82,
+          "Reading",
+          "What did the writer order first?",
+          ["Vegetable soup and toasted sandwiches", "A fruit cake", "Ice cream and tea", "A smoothie"],
+          0,
+          "First, they ordered vegetable soup and toasted sandwiches.",
+          { passage: reviewPassage },
+        ],
+        [
+          83,
+          "Reading",
+          "What did they share next?",
+          ["A fruit cake", "A salad", "A bowl of cereal", "A pancake"],
+          0,
+          "Next, they shared a fruit cake.",
+          { passage: reviewPassage },
+        ],
+        [
+          84,
+          "Reading",
+          "How does the writer describe the staff?",
+          ["Friendly", "Angry", "Bored", "Noisy"],
+          0,
+          "The writer says the staff were friendly.",
+          { passage: reviewPassage },
+        ],
+        [
+          85,
+          "Reading",
+          "Write one word describing the service.",
+          "quick",
+          "The review says the service was quick.",
+          { passage: reviewPassage },
+        ],
+        [
+          86,
+          "Reading",
+          "Which word signals the next event in the review?",
+          ["Next", "Because", "Although", "Yesterday"],
+          0,
+          "Next shows the order of events.",
+          { passage: reviewPassage },
+        ],
+        [
+          87,
+          "Reading",
+          "Why does the writer recommend Sunny Spoon?",
+          ["For a relaxed lunch", "Because it is beside the cinema", "Because it serves breakfast only", "Because the tables are very large"],
+          0,
+          "The final sentence recommends the café for a relaxed lunch.",
+          { passage: reviewPassage },
+        ],
+        [
+          88,
+          "Reading",
+          "What is the writer's overall opinion?",
+          ["Mostly positive", "Completely negative", "The writer has no opinion", "The café is closed"],
+          0,
+          "The writer likes the food and staff and recommends the café.",
+          { passage: reviewPassage },
+        ],
+        [
+          89,
+          "Reading",
+          "Which small problem does the writer mention?",
+          ["The tables were a little small", "The food was cold", "The staff were unfriendly", "The café was far away"],
+          0,
+          "The only drawback mentioned is that the tables were a little small.",
+          { passage: reviewPassage },
+        ],
+        [
+          90,
+          "Reading",
+          "What type of text is the Sunny Spoon passage?",
+          ["A restaurant review", "A recipe", "A shopping list", "A formal invitation"],
+          0,
+          "It describes an experience and gives an opinion about a café.",
+          { passage: reviewPassage },
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        }
+      });
+
+      [
+        [
+          91,
+          "Reading",
+          "Which sense did Lin notice first in the tasting passage?",
+          ["Smell", "Hearing", "Touch", "Sight"],
+          0,
+          "She first noticed the orange's sweet smell.",
+          { passage: sensesPassage, image: reviewImage },
+        ],
+        [
+          92,
+          "Reading",
+          "How did the orange feel?",
+          ["Soft and juicy", "Hard and dry", "Cold and salty", "Rough and bitter"],
+          0,
+          "The passage describes its texture as soft and juicy.",
+          { passage: sensesPassage },
+        ],
+        [
+          93,
+          "Reading",
+          "Which food tasted sour?",
+          ["A lemon", "An orange", "A carrot", "A strawberry"],
+          0,
+          "The passage says the lemon tasted sour.",
+          { passage: sensesPassage },
+        ],
+        [
+          94,
+          "Reading",
+          "Which senses does the passage say we use to enjoy food?",
+          ["Sight, smell, touch and taste", "Hearing only", "Sight and hearing only", "Touch only"],
+          0,
+          "The passage lists seeing, smelling, touching and tasting.",
+          { passage: sensesPassage },
+        ],
+        [
+          95,
+          "Reading",
+          "What does “used to dislike” mean in the passage?",
+          ["Lin disliked it in the past, but not now", "Lin dislikes it now and always did", "Lin has never smelled herbs", "Lin will dislike it tomorrow"],
+          0,
+          "Used to refers to a past habit or state that has changed.",
+          { passage: sensesPassage, image: usedToImage },
+        ],
+        [
+          96,
+          "Writing",
+          "What should the first sentence of a restaurant review usually tell the reader?",
+          ["Which place is being reviewed and the writer's first opinion", "A list of unrelated ingredients", "The writer's phone number", "The ending of a recipe"],
+          0,
+          "A clear opening names the place and introduces the review.",
+        ],
+        [
+          97,
+          "Writing",
+          "Write a sequence word that can introduce the last step in a recipe.",
+          "finally",
+          "Finally signals the last step.",
+          null,
+          ["last"],
+        ],
+        [
+          98,
+          "Writing",
+          "Which information belongs in an invitation email?",
+          ["The event, place, time and what to bring", "Only a food rating", "A list of past habits", "The writer's favourite adjective"],
+          0,
+          "An invitation needs practical details so the reader knows where and when to go.",
+          { image: checkpointImage },
+        ],
+        [
+          99,
+          "Writing",
+          "Which verb form is best for a recipe instruction?",
+          ["Mix the ingredients.", "You mixed the ingredients yesterday.", "The ingredients are mixed by us.", "I am mixing yesterday."],
+          0,
+          "Recipe steps commonly use the imperative: Mix, pour, add, wash.",
+          { image: recipeImage },
+        ],
+        [
+          100,
+          "Writing",
+          "What makes a short presentation easy to follow?",
+          ["Clear notes and ideas in a sensible order", "Speaking as fast as possible", "Using no examples", "Changing topic in every sentence"],
+          0,
+          "Planning clear notes and a logical order helps the audience follow a presentation.",
+          { image: usaFoodImage },
+        ],
+      ].forEach(([id, category, question, fourth, fifth, sixth, seventh, eighth]) => {
+        if (Array.isArray(fourth)) {
+          addMultipleChoice(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        } else {
+          addWritten(id, category, question, fourth, fifth, sixth, seventh ?? {});
+        }
+      });
+
+      if (questionBank.length !== 100) {
+        throw new Error(`The question bank must contain 100 questions; found ${questionBank.length}.`);
+      }
+
+      let questionsData = [];
+      let startTime = 0;
+      let timerInterval = null;
+      let examGraded = false;
+
+      function shuffle(items) {
+        const result = [...items];
+        for (let index = result.length - 1; index > 0; index--) {
+          const randomIndex = Math.floor(Math.random() * (index + 1));
+          [result[index], result[randomIndex]] = [result[randomIndex], result[index]];
+        }
+        return result;
+      }
+
+      function selectExamQuestions() {
+        const basicQuestions = shuffle(
+          questionBank.filter((question) => question.id <= 50),
+        ).slice(0, 25);
+        const advancedQuestions = shuffle(
+          questionBank.filter((question) => question.id > 50),
+        ).slice(0, 25);
+        return [...basicQuestions, ...advancedQuestions].map((question, index) => ({
+          ...question,
+          displayId: index + 1,
+        }));
+      }
+
+      function updateTimer() {
+        const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+        const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+        const seconds = String(elapsedSeconds % 60).padStart(2, "0");
+        document.getElementById("timer").textContent = `⏱️ ${minutes}:${seconds}`;
+      }
+
+      function startTimer() {
+        clearInterval(timerInterval);
+        startTime = Date.now();
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 1000);
+      }
+
+      function createQuestionCard(question) {
+        const card = document.createElement("article");
+        card.className = "question-card";
+
+        const title = document.createElement("div");
+        title.className = "question-title";
+        const number = document.createElement("span");
+        number.className = "q-num";
+        number.textContent = `Q${question.displayId}`;
+        title.append(number, document.createTextNode(question.question));
+        card.append(title);
+
+        if (question.passage) {
+          const passage = document.createElement("blockquote");
+          passage.textContent = question.passage;
+          card.append(passage);
+        }
+
+        if (question.paper) {
+          const notice = document.createElement("div");
+          notice.className = "paper-notice";
+          notice.textContent = "✍️ Think first, then write a short answer";
+          card.append(notice);
+        }
+
+        if (question.image) {
+          const figure = document.createElement("figure");
+          figure.className = "question-image";
+          const imageElement = document.createElement("img");
+          imageElement.src = question.image.src;
+          imageElement.alt = question.image.alt;
+          imageElement.loading = "lazy";
+          const caption = document.createElement("figcaption");
+          caption.textContent = "Unit 3 visual support.";
+          figure.append(imageElement, caption);
+          card.append(figure);
+        }
+
+        if (question.type === "mc") {
+          const group = document.createElement("div");
+          group.className = "options-group";
+          const options = shuffle(
+            question.options.map((text, originalIndex) => ({
+              text,
+              originalIndex,
+            })),
+          );
+          options.forEach((option) => {
+            const label = document.createElement("label");
+            label.className = "option-label";
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q_${question.displayId}`;
+            input.value = String(option.originalIndex);
+            const text = document.createElement("span");
+            text.textContent = option.text;
+            label.append(input, text);
+            group.append(label);
+          });
+          card.append(group);
+        } else {
+          const label = document.createElement("label");
+          label.className = "answer-label";
+          label.htmlFor = `answer_${question.displayId}`;
+          label.textContent = "Short answer:";
+          const input = document.createElement("input");
+          input.className = "answer-input";
+          input.type = "text";
+          input.id = label.htmlFor;
+          input.name = `q_${question.displayId}`;
+          input.autocomplete = "off";
+          input.spellcheck = false;
+          input.placeholder = "Type the missing word or phrase";
+          card.append(label, input);
+        }
+
+        return card;
+      }
+
+      function renderQuestions() {
+        const block1 = document.getElementById("block1");
+        const block2 = document.getElementById("block2");
+        block1.replaceChildren();
+        block2.replaceChildren();
+        questionsData.forEach((question) => {
+          const destination = question.displayId <= 25 ? block1 : block2;
+          destination.append(createQuestionCard(question));
+        });
+      }
+
+      function normalizeAnswer(value) {
+        return value
+          .normalize("NFC")
+          .replace(/[’‘]/g, "'")
+          .trim()
+          .toLocaleLowerCase("en")
+          .replace(/\s+/g, " ")
+          .replace(/^[,.;:!?]+|[,.;:!?]+$/g, "");
+      }
+
+      function isCorrectAnswer(question, response) {
+        if (question.type === "mc") return Number(response) === question.answer;
+        return [question.answer, ...question.accepted]
+          .map(normalizeAnswer)
+          .includes(normalizeAnswer(response));
+      }
+
+      function expectedAnswer(question) {
+        return question.type === "mc"
+          ? question.options[question.answer]
+          : [question.answer, ...question.accepted].join(" / ");
+      }
+
+      function displayResponse(question, response) {
+        if (!response) return "No answer";
+        if (question.type === "mc") {
+          return question.options[Number(response)] ?? "No answer";
+        }
+        return response.trim();
+      }
+
+      function appendResult(question, response, correct) {
+        const result = document.createElement("article");
+        result.className = `result-item ${correct ? "correct" : "incorrect"}`;
+        const heading = document.createElement("p");
+        heading.className = `result-status ${correct ? "correct-text" : "incorrect-text"}`;
+        heading.textContent = `Question ${question.displayId} · ${question.category}: ${correct ? "Correct!" : "Check your answer"}`;
+        const questionText = document.createElement("p");
+        questionText.textContent = question.question;
+        const userResponse = document.createElement("p");
+        userResponse.textContent = `Your answer: ${displayResponse(question, response)}.`;
+        const expected = document.createElement("p");
+        expected.textContent = `Correct answer: ${expectedAnswer(question)}.`;
+        const explanation = document.createElement("p");
+        explanation.className = "steps";
+        explanation.textContent = `Explanation: ${question.explanation}`;
+        result.append(heading, questionText, userResponse, expected, explanation);
+        document.getElementById("resultDetails").append(result);
+      }
+
+      function showCategoryResults() {
+        const categoryResults = document.getElementById("categoryResults");
+        categoryResults.replaceChildren();
+        const categories = [...new Set(questionsData.map((question) => question.category))];
+        categories.forEach((category) => {
+          const categoryQuestions = questionsData.filter(
+            (question) => question.category === category,
+          );
+          const correct = categoryQuestions.filter((question) => {
+            const selected = document.querySelector(
+              `input[name="q_${question.displayId}"]:checked`,
+            );
+            const textInput = document.querySelector(
+              `input[name="q_${question.displayId}"][type="text"]`,
+            );
+            return isCorrectAnswer(question, selected?.value ?? textInput?.value ?? "");
+          }).length;
+          const result = document.createElement("p");
+          result.className = "category-result";
+          result.textContent = `${category}: ${correct}/${categoryQuestions.length}`;
+          categoryResults.append(result);
+        });
+      }
+
+      function gradeExam() {
+        if (examGraded) return;
+        examGraded = true;
+        clearInterval(timerInterval);
+        updateTimer();
+        let score = 0;
+        document.getElementById("resultDetails").replaceChildren();
+
+        questionsData.forEach((question) => {
+          const selected = document.querySelector(
+            `input[name="q_${question.displayId}"]:checked`,
+          );
+          const textInput = document.querySelector(
+            `input[name="q_${question.displayId}"][type="text"]`,
+          );
+          const response = selected?.value ?? textInput?.value ?? "";
+          const correct = isCorrectAnswer(question, response);
+          if (correct) score++;
+          appendResult(question, response, correct);
+        });
+
+        showCategoryResults();
+        document.getElementById("finalScore").textContent =
+          `${((score / questionsData.length) * 10).toFixed(2)} / 10`;
+        document.getElementById("detailScoreText").textContent =
+          `You got ${score} out of ${questionsData.length} questions correct.`;
+        document.getElementById("timeTakenText").textContent =
+          `Time: ${document.getElementById("timer").textContent.replace("⏱️ ", "")}`;
+        document.getElementById("resultsSummary").style.display = "block";
+        document.querySelectorAll("#examForm input").forEach((input) => {
+          input.disabled = true;
+        });
+        document.getElementById("submitButton").hidden = true;
+        document.getElementById("resetButton").hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetExam() {
+        clearInterval(timerInterval);
+        examGraded = false;
+        questionsData = selectExamQuestions();
+        renderQuestions();
+        document.getElementById("resultsSummary").style.display = "none";
+        document.getElementById("resultDetails").replaceChildren();
+        document.getElementById("categoryResults").replaceChildren();
+        document.getElementById("submitButton").hidden = false;
+        document.getElementById("resetButton").hidden = true;
+        startTimer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("examForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        gradeExam();
+      });
+      document.getElementById("resetButton").addEventListener("click", resetExam);
+
+      questionsData = selectExamQuestions();
+      renderQuestions();
+      startTimer();
+    </script>
+  </body>
+</html>
