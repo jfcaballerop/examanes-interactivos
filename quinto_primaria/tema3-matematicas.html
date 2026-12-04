@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Examen interactivo de Matemáticas de 5.º de Primaria: divisiones, múltiplos y divisores."
+    />
+    <title>Examen Matemáticas Tema 3 - 5.º Primaria</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --success: #15803d;
+        --danger: #b91c1c;
+        --bg-body: #f1f5f9;
+        --card-bg: #ffffff;
+        --text-main: #0f172a;
+        --text-muted: #475569;
+        --border: #cbd5e1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-bottom: 48px;
+        background: var(--bg-body);
+        color: var(--text-main);
+        font-family:
+          Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px max(20px, calc((100vw - 980px) / 2));
+        background: #1e293b;
+        color: #fff;
+        box-shadow: 0 4px 12px rgb(15 23 42 / 18%);
+      }
+
+      .timer-badge {
+        flex: 0 0 auto;
+        padding: 5px 14px;
+        border: 1px solid #475569;
+        border-radius: 999px;
+        background: #0f172a;
+        color: #7dd3fc;
+        font-family: ui-monospace, monospace;
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .container {
+        width: min(940px, calc(100% - 32px));
+        margin: 28px auto;
+      }
+
+      .exam-info {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 28px;
+        padding: 24px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #1e3a8a, #2563eb);
+        color: #fff;
+      }
+
+      .exam-info h1 {
+        margin: 4px 0 8px;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+      }
+
+      .exam-info p {
+        margin: 6px 0;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 6px 10px;
+        border: 1px solid rgb(255 255 255 / 75%);
+        border-radius: 6px;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .back-link:hover,
+      .back-link:focus-visible {
+        background: rgb(255 255 255 / 15%);
+      }
+
+      .hero-image,
+      .question-image {
+        margin: 0;
+      }
+
+      .hero-image img {
+        display: block;
+        width: 100%;
+        max-height: 190px;
+        border: 2px solid rgb(255 255 255 / 65%);
+        border-radius: 9px;
+        object-fit: cover;
+        object-position: center 32%;
+      }
+
+      .hero-image figcaption,
+      .question-image figcaption {
+        margin-top: 5px;
+        font-size: 0.78rem;
+        opacity: 0.9;
+      }
+
+      .section-header {
+        margin: 32px 0 14px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--primary);
+        color: var(--primary-dark);
+        font-size: 1.3rem;
+      }
+
+      .question-card {
+        margin-bottom: 16px;
+        padding: 19px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card-bg);
+        box-shadow: 0 2px 4px rgb(15 23 42 / 3%);
+      }
+
+      .question-title {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+        font-weight: 650;
+      }
+
+      .q-num {
+        flex: 0 0 auto;
+        padding: 1px 8px;
+        border-radius: 5px;
+        background: #dbeafe;
+        color: #1e40af;
+        font-size: 0.9rem;
+      }
+
+      .question-prompt {
+        margin: 0 0 10px;
+      }
+
+      .paper-notice {
+        display: inline-block;
+        margin: 2px 0 10px;
+        padding: 3px 9px;
+        border-radius: 5px;
+        background: #fef3c7;
+        color: #854d0e;
+        font-size: 0.83rem;
+        font-weight: 600;
+      }
+
+      .question-image {
+        max-width: 470px;
+        margin: 12px 0;
+      }
+
+      .question-image img {
+        display: block;
+        width: 100%;
+        max-height: 250px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        object-fit: contain;
+        background: #f8fafc;
+      }
+
+      .question-image figcaption {
+        color: var(--text-muted);
+      }
+
+      .options-group {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .option-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+
+      .option-label:hover {
+        background: #f8fafc;
+      }
+
+      .option-label input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary);
+      }
+
+      .answer-label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: 600;
+      }
+
+      .answer-input {
+        width: min(100%, 310px);
+        padding: 10px 12px;
+        border: 1px solid #94a3b8;
+        border-radius: 7px;
+        background: #fff;
+      }
+
+      .answer-input:focus {
+        border-color: var(--primary);
+        outline: 3px solid rgb(37 99 235 / 17%);
+      }
+
+      .exam-instructions {
+        margin: 20px 0;
+        padding: 13px 16px;
+        border-left: 4px solid #f59e0b;
+        border-radius: 6px;
+        background: #fffbeb;
+      }
+
+      .submit-section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 28px;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      .button {
+        min-height: 46px;
+        padding: 10px 20px;
+        border: 0;
+        border-radius: 8px;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 3px;
+      }
+
+      .button-submit {
+        background: var(--primary);
+      }
+
+      .button-submit:hover {
+        background: var(--primary-dark);
+      }
+
+      .button-reset {
+        background: #334155;
+      }
+
+      .results-summary {
+        display: none;
+        margin: 24px 0;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      .score-box {
+        margin: 8px 0;
+        color: var(--primary-dark);
+        font-size: 2rem;
+        font-weight: 800;
+      }
+
+      .result-item {
+        margin-top: 12px;
+        padding: 13px;
+        border-left: 5px solid;
+        border-radius: 6px;
+        background: #f8fafc;
+      }
+
+      .result-item.correct {
+        border-color: var(--success);
+      }
+
+      .result-item.incorrect {
+        border-color: var(--danger);
+      }
+
+      .result-item p {
+        margin: 4px 0;
+      }
+
+      .result-item .result-status.correct-text {
+        color: var(--success);
+      }
+
+      .result-item .result-status.incorrect-text {
+        color: var(--danger);
+      }
+
+      .steps {
+        margin-top: 7px !important;
+        color: #334155;
+      }
+
+      @media (max-width: 620px) {
+        .sticky-header {
+          padding: 10px 14px;
+          font-size: 0.9rem;
+        }
+
+        .timer-badge {
+          padding: 5px 9px;
+          font-size: 1rem;
+        }
+
+        .exam-info {
+          grid-template-columns: 1fr;
+          padding: 19px;
+        }
+
+        .hero-image img {
+          max-height: 160px;
+        }
+
+        .question-card {
+          padding: 15px;
+        }
+
+        .submit-section .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sticky-header">
+      <strong>Matemáticas · Tema 3: División, múltiplos y divisores</strong>
+      <div class="timer-badge" id="timer" aria-live="off">⏱️ 00:00</div>
+    </header>
+
+    <main class="container">
+      <section class="exam-info" aria-labelledby="exam-title">
+        <div>
+          <a class="back-link" href="../index.html">⬅️ Volver al índice</a>
+          <h1 id="exam-title">Prueba de evaluación: Unidad 3</h1>
+          <p>5.º de Primaria · Matemáticas · 50 preguntas por intento</p>
+          <p>
+            📝 Ten preparado papel y lápiz: resuelve allí las operaciones y
+            escribe en el examen solo el resultado que se pide.
+          </p>
+        </div>
+        <figure class="hero-image">
+          <img
+            src="img/mates/Captura de pantalla 2026-12-04 173617.png"
+            alt="Portada de la unidad 3 sobre la división, los múltiplos y los divisores"
+          />
+          <figcaption>Unidad 3: la división, los múltiplos y los divisores.</figcaption>
+        </figure>
+      </section>
+
+      <p class="exam-instructions">
+        En las preguntas con la etiqueta 📄, haz las cuentas en papel y copia
+        únicamente la respuesta final. En las de opción múltiple, marca una
+        respuesta. No se mostrarán resultados hasta entregar el examen.
+      </p>
+
+      <section id="resultsSummary" class="results-summary" aria-live="polite">
+        <h2>Resultados del examen</h2>
+        <div class="score-box" id="finalScore"></div>
+        <p id="detailScoreText"></p>
+        <p id="timeTakenText"></p>
+        <div id="resultDetails"></div>
+      </section>
+
+      <form id="examForm">
+        <h2 class="section-header">
+          Bloque 1 · Cálculo y conceptos (preguntas 1–25)
+        </h2>
+        <div id="block1"></div>
+
+        <h2 class="section-header">
+          Bloque 2 · Retos y problemas (preguntas 26–50)
+        </h2>
+        <div id="block2"></div>
+
+        <div class="submit-section">
+          <button type="submit" class="button button-submit" id="submitButton">
+            📄 Entregar y corregir examen
+          </button>
+          <button
+            type="button"
+            class="button button-reset"
+            id="resetButton"
+            hidden
+          >
+            🔄 Reiniciar examen (nuevas preguntas)
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      const questionBank = [];
+
+      function addMultipleChoice(id, question, options, answer, explanation, image) {
+        questionBank.push({
+          id,
+          type: "mc",
+          question,
+          options,
+          answer,
+          explanation,
+          paper: false,
+          ...(image ? { image } : {}),
+        });
+      }
+
+      function addWritten(id, question, answer, explanation, image, mode = "number") {
+        questionBank.push({
+          id,
+          type: "input",
+          mode,
+          question,
+          answer,
+          explanation,
+          paper: true,
+          ...(image ? { image } : {}),
+        });
+      }
+
+      function formatInteger(value) {
+        return new Intl.NumberFormat("es-ES", {
+          maximumFractionDigits: 0,
+        }).format(value);
+      }
+
+      const divisionQuestion = (
+        id,
+        dividend,
+        divisor,
+        image,
+        advanced = false,
+      ) => {
+        const quotient = Math.floor(dividend / divisor);
+        const remainder = dividend % divisor;
+        addWritten(
+          id,
+          `Resuelve ${formatInteger(dividend)} : ${formatInteger(divisor)}. Escribe el cociente y el resto separados por una coma (por ejemplo: 24, 3).`,
+          { quotient, remainder },
+          `${formatInteger(divisor)} × ${formatInteger(quotient)} = ${formatInteger(divisor * quotient)}. Al restarlo de ${formatInteger(dividend)}, queda ${formatInteger(remainder)}. Por tanto, cociente ${formatInteger(quotient)} y resto ${formatInteger(remainder)}; el resto es menor que el divisor.`,
+          image,
+          "pair",
+        );
+      };
+
+      [
+        [
+          1,
+          "En la división 5.436 : 24, ¿qué número es el divisor?",
+          ["5.436", "24", "226", "12"],
+          1,
+          "El divisor es el número por el que se divide: 24.",
+        ],
+        [
+          2,
+          "¿Qué igualdad permite comprobar una división?",
+          [
+            "Dividendo = divisor × cociente + resto",
+            "Divisor = dividendo + cociente",
+            "Dividendo = divisor + resto",
+            "Cociente = dividendo × resto",
+          ],
+          0,
+          "En toda división se cumple: dividendo = divisor × cociente + resto.",
+        ],
+        [
+          3,
+          "¿Qué condición debe cumplir el resto de una división entera?",
+          [
+            "Ser mayor que el divisor",
+            "Ser igual al cociente",
+            "Ser menor que el divisor",
+            "Ser siempre cero",
+          ],
+          2,
+          "El resto siempre es menor que el divisor; si no, se podría seguir dividiendo.",
+        ],
+        [
+          4,
+          "¿Cuándo es exacta una división?",
+          [
+            "Cuando el dividendo es menor que el divisor",
+            "Cuando el resto es cero",
+            "Cuando el cociente tiene dos cifras",
+            "Cuando el divisor es impar",
+          ],
+          1,
+          "Una división es exacta cuando no sobra nada: el resto vale cero.",
+        ],
+        [
+          5,
+          "Si 68 : 9 da cociente 7 y resto 5, ¿qué comprobación es correcta?",
+          ["9 × 7 + 5 = 68", "9 + 7 + 5 = 68", "68 × 9 = 7 + 5", "9 × 5 + 7 = 68"],
+          0,
+          "Se comprueba con divisor × cociente + resto: 9 × 7 + 5 = 63 + 5 = 68.",
+        ],
+        [
+          6,
+          "¿Cuál de estas afirmaciones sobre el número 1 es correcta?",
+          [
+            "Es divisor de todos los números naturales",
+            "Es múltiplo de todos los números",
+            "No es divisor de ningún número",
+            "Solo es divisor de los números pares",
+          ],
+          0,
+          "Cualquier número natural dividido entre 1 da una división exacta.",
+        ],
+        [
+          7,
+          "¿Cuál es el resultado de dividir 45 entre 0?",
+          [
+            "0",
+            "45",
+            "No se puede dividir entre cero",
+            "45 con resto 0",
+          ],
+          2,
+          "La división entre cero no está definida.",
+        ],
+        [
+          8,
+          "¿Cuál de estos números es múltiplo de 8?",
+          ["42", "48", "54", "62"],
+          1,
+          "48 = 8 × 6, por tanto es múltiplo de 8.",
+        ],
+        [
+          9,
+          "¿Cuál de estos números es divisor de 36?",
+          ["5", "7", "9", "11"],
+          2,
+          "36 : 9 = 4, una división exacta; 9 es divisor de 36.",
+        ],
+        [
+          10,
+          "En una división, el resto es 4 y el divisor es 7. ¿Qué afirmación es correcta?",
+          [
+            "La división puede ser válida porque 4 < 7",
+            "La división es imposible porque el resto no es cero",
+            "El divisor debe ser 4",
+            "El resto tiene que ser mayor que 7",
+          ],
+          0,
+          "El resto puede ser distinto de cero, pero siempre debe ser menor que el divisor.",
+        ],
+      ].forEach(([id, question, options, answer, explanation]) =>
+        addMultipleChoice(id, question, options, answer, explanation),
+      );
+
+      [
+        [735, 21],
+        [864, 24],
+        [975, 32],
+        [1488, 24],
+        [2156, 34],
+        [1305, 45],
+        [1904, 28],
+        [1485, 32],
+        [2520, 35],
+        [1664, 26],
+        [2016, 42],
+        [1739, 48],
+        [1024, 16],
+        [2367, 39],
+        [1881, 27],
+      ].forEach(([dividend, divisor], index) =>
+        divisionQuestion(
+          11 + index,
+          dividend,
+          divisor,
+          index === 0
+            ? {
+                src: "img/mates/Captura de pantalla 2026-12-04 173719.png",
+                alt: "Ejemplos y ejercicios de divisiones con divisor de dos cifras",
+              }
+            : null,
+        ),
+      );
+
+      [
+        [
+          26,
+          "¿Qué regla permite saber si un número es divisible por 2?",
+          [
+            "Su última cifra es par",
+            "La suma de sus cifras es 2",
+            "Termina en 5",
+            "Tiene dos cifras",
+          ],
+          0,
+          "Un número es divisible por 2 si termina en 0, 2, 4, 6 u 8.",
+          "img/mates/Captura de pantalla 2026-12-04 173803.png",
+        ],
+        [
+          27,
+          "¿Cuál es divisible por 5?",
+          ["342", "615", "728", "931"],
+          1,
+          "Los números divisibles por 5 terminan en 0 o en 5; 615 termina en 5.",
+        ],
+        [
+          28,
+          "¿Cuál de estos números es divisible por 3?",
+          ["421", "512", "624", "701"],
+          2,
+          "En 624, 6 + 2 + 4 = 12 y 12 es divisible por 3.",
+        ],
+        [
+          29,
+          "¿Cuál de estos números es divisible por 9?",
+          ["315", "427", "526", "703"],
+          0,
+          "En 315, 3 + 1 + 5 = 9; por eso 315 es divisible por 9.",
+        ],
+        [
+          30,
+          "¿Qué número es divisible por 10?",
+          ["1.205", "2.340", "3.421", "4.555"],
+          1,
+          "Un número es divisible por 10 si acaba en cero.",
+        ],
+        [
+          31,
+          "¿Cuál es divisor de 72?",
+          ["5", "8", "10", "14"],
+          1,
+          "72 : 8 = 9, así que 8 es divisor de 72.",
+          "img/mates/Captura de pantalla 2026-12-04 173816.png",
+        ],
+        [
+          32,
+          "¿Cuál es el menor múltiplo positivo común de 4 y 6?",
+          ["8", "12", "18", "24"],
+          1,
+          "12 es múltiplo de 4 (4 × 3) y de 6 (6 × 2).",
+        ],
+        [
+          33,
+          "¿Cuál de estas divisiones es exacta?",
+          ["31 : 4", "42 : 6", "53 : 8", "65 : 9"],
+          1,
+          "42 : 6 = 7 y el resto es cero.",
+        ],
+        [
+          34,
+          "Si 7 es divisor de 56, ¿qué otra afirmación es cierta?",
+          [
+            "56 es múltiplo de 7",
+            "7 es múltiplo de 56",
+            "56 : 7 deja resto 7",
+            "56 no se puede dividir entre 7",
+          ],
+          0,
+          "Si un número es divisor de otro, el segundo es múltiplo del primero.",
+        ],
+        [
+          35,
+          "¿Cuál es divisible a la vez por 2 y por 3?",
+          ["25", "32", "42", "55"],
+          2,
+          "42 es par y 4 + 2 = 6, que es divisible por 3.",
+        ],
+      ].forEach(([id, question, options, answer, explanation, image]) =>
+        addMultipleChoice(
+          id,
+          question,
+          options,
+          answer,
+          explanation,
+          image
+            ? {
+                src: image,
+                alt: "Página ilustrada de la unidad sobre múltiplos o divisores",
+              }
+            : null,
+        ),
+      );
+
+      [
+        [
+          "¿Cuál es el octavo múltiplo positivo de 7?",
+          56,
+          "Los múltiplos se obtienen multiplicando por 1, 2, 3... El octavo es 7 × 8 = 56.",
+        ],
+        [
+          "¿Cuántos grupos completos de 9 se pueden formar con 63 objetos?",
+          7,
+          "63 : 9 = 7; se forman siete grupos completos.",
+        ],
+        [
+          "¿Cuál es el duodécimo múltiplo positivo de 8?",
+          96,
+          "8 × 12 = 96.",
+        ],
+        [
+          "¿Cuántos divisores positivos tiene 20?",
+          6,
+          "Los divisores de 20 son 1, 2, 4, 5, 10 y 20: hay seis.",
+        ],
+        [
+          "¿Cuántos múltiplos positivos de 6 hay desde 1 hasta 50?",
+          8,
+          "Son 6, 12, 18, 24, 30, 36, 42 y 48: ocho múltiplos.",
+        ],
+        [
+          "¿Cuántos grupos de 13 se pueden hacer con 91 fichas?",
+          7,
+          "91 : 13 = 7.",
+        ],
+        [
+          "¿Cuál es el quinto múltiplo positivo común de 2 y 3?",
+          30,
+          "Los múltiplos comunes son múltiplos de 6; el quinto es 6 × 5 = 30.",
+        ],
+        [
+          "¿Cuál es el menor múltiplo común de 4 y 6 que es mayor que 50?",
+          60,
+          "Los múltiplos comunes son 12, 24, 36, 48, 60... El primero mayor que 50 es 60.",
+        ],
+        [
+          "¿Cuál es el mayor divisor de 48 que es menor que 10?",
+          8,
+          "Los divisores de 48 menores que 10 incluyen 1, 2, 3, 4, 6 y 8; el mayor es 8.",
+        ],
+        [
+          "¿Cuántos grupos completos de 15 se pueden formar con 210 elementos?",
+          14,
+          "210 : 15 = 14.",
+        ],
+      ].forEach(([question, answer, explanation], index) =>
+        addWritten(36 + index, question, answer, explanation),
+      );
+
+      [
+        [
+          "En una excursión viajan 217 alumnos. Cada autobús tiene 36 plazas. ¿Cuántos autobuses como mínimo hacen falta?",
+          7,
+          "217 : 36 = 6 y sobran 1. Seis autobuses no bastan, así que hace falta uno más: 7.",
+          "img/mates/Captura de pantalla 2026-12-04 173748.png",
+        ],
+        [
+          "Se reparten 156 lápices en paquetes de 12. ¿Cuántos paquetes completos se preparan?",
+          13,
+          "156 : 12 = 13; se preparan 13 paquetes.",
+        ],
+        [
+          "Una alumna lee 35 páginas al día. ¿Cuántos días necesita para leer un libro de 245 páginas?",
+          7,
+          "245 : 35 = 7 días.",
+        ],
+        [
+          "Hay 125 estudiantes y cada mesa tiene 8 sitios. ¿Cuántas mesas se necesitan para que todos tengan sitio?",
+          16,
+          "125 : 8 = 15 y sobran 5 estudiantes. Se necesitan 15 mesas completas y una más: 16.",
+        ],
+        [
+          "Una tienda guarda 379 botellas en cajas de 24. ¿Cuántas cajas quedan completas?",
+          15,
+          "379 : 24 = 15 y sobran 19 botellas; quedan completas 15 cajas.",
+        ],
+      ].forEach(([question, answer, explanation, image], index) =>
+        addWritten(
+          46 + index,
+          question,
+          answer,
+          explanation,
+          image
+            ? {
+                src: image,
+                alt: "Página de la unidad con problemas de varias operaciones y situaciones de reparto",
+              }
+            : null,
+        ),
+      );
+
+      [
+        [8356, 215],
+        [46872, 372],
+        [39124, 673],
+        [33839, 163],
+        [165045, 287],
+        [390156, 492],
+        [740020, 815],
+        [137940, 246],
+        [484876, 652],
+        [543789, 275],
+        [600512, 853],
+        [1456828, 364],
+        [239416, 275],
+        [812467, 518],
+        [987654, 789],
+      ].forEach(([dividend, divisor], index) =>
+        divisionQuestion(
+          51 + index,
+          dividend,
+          divisor,
+          index === 0
+            ? {
+                src: "img/mates/Captura de pantalla 2026-12-04 173732.png",
+                alt: "Ejemplos y ejercicios de divisiones con divisor de tres cifras",
+              }
+            : null,
+          true,
+        ),
+      );
+
+      [
+        [
+          66,
+          "Para comprobar una división entera, ¿qué expresión debe ser igual al dividendo?",
+          [
+            "Divisor × cociente + resto",
+            "Divisor + cociente + resto",
+            "Divisor × resto",
+            "Cociente - resto",
+          ],
+          0,
+          "La prueba de la división es dividendo = divisor × cociente + resto.",
+        ],
+        [
+          67,
+          "Al revisar una división, el resto es igual al divisor. ¿Qué significa?",
+          [
+            "La división es correcta",
+            "Se puede aumentar el cociente en 1 y el resto será 0",
+            "El divisor se debe cambiar por el resto",
+            "El cociente debe ser 0",
+          ],
+          1,
+          "Si el resto alcanza al divisor, se puede formar un grupo más: aumenta el cociente en uno.",
+        ],
+        [
+          68,
+          "En una división exacta, si multiplicamos dividendo y divisor por el mismo número distinto de cero, ¿qué sucede con el cociente?",
+          [
+            "No cambia",
+            "Se multiplica por ese número",
+            "Se divide por ese número",
+            "Siempre se hace cero",
+          ],
+          0,
+          "Al multiplicar ambos términos por el mismo número, el cociente de una división exacta se conserva.",
+        ],
+        [
+          69,
+          "Hay que repartir 143 personas en grupos de 12. ¿Qué interpretación tiene el resto?",
+          [
+            "Faltan 11 personas",
+            "Quedan 11 personas sin grupo completo",
+            "Hay que hacer 11 grupos",
+            "La división no se puede resolver",
+          ],
+          1,
+          "143 : 12 = 11 y resto 11; 11 personas quedan fuera de los grupos completos.",
+        ],
+        [
+          70,
+          "¿Qué pareja de números tiene como múltiplo común a 42?",
+          ["5 y 6", "6 y 7", "4 y 9", "8 y 10"],
+          1,
+          "42 = 6 × 7, por lo que es múltiplo de 6 y de 7.",
+          "img/mates/Captura de pantalla 2026-12-04 173803.png",
+        ],
+      ].forEach(([id, question, options, answer, explanation, image]) =>
+        addMultipleChoice(
+          id,
+          question,
+          options,
+          answer,
+          explanation,
+          image
+            ? {
+                src: image,
+                alt: "Página de repaso de múltiplos y divisores",
+              }
+            : null,
+        ),
+      );
+
+      [
+        [
+          "Calcula el máximo común divisor de 48 y 72.",
+          24,
+          "Los divisores comunes mayores son 1, 2, 3, 4, 6, 8, 12 y 24. El mayor es 24.",
+        ],
+        [
+          "Calcula el mínimo común múltiplo de 12 y 18.",
+          36,
+          "Múltiplos de 12: 12, 24, 36... Múltiplos de 18: 18, 36... El menor común es 36.",
+        ],
+        [
+          "¿Cuántos divisores positivos tiene 36?",
+          9,
+          "Los divisores son 1, 2, 3, 4, 6, 9, 12, 18 y 36: nueve.",
+        ],
+        [
+          "Calcula el mínimo común múltiplo de 8 y 14.",
+          56,
+          "56 es el menor número que aparece en las dos listas de múltiplos: 8 × 7 = 56 y 14 × 4 = 56.",
+        ],
+        [
+          "Calcula el máximo común divisor de 72 y 90.",
+          18,
+          "Los divisores comunes mayores incluyen 1, 2, 3, 6, 9 y 18. El mayor es 18.",
+        ],
+      ].forEach(([question, answer, explanation], index) =>
+        addWritten(71 + index, question, answer, explanation),
+      );
+
+      [
+        [
+          "Un almacén tiene 1.248 botellas y las guarda en cajas de 24. ¿Cuántas cajas completas llena?",
+          52,
+          "1.248 : 24 = 52 cajas exactas.",
+        ],
+        [
+          "En una carrera participan 965 personas. Se forman equipos de 32. ¿Cuántos equipos como mínimo se necesitan para que nadie quede fuera?",
+          31,
+          "965 : 32 = 30 y sobran 5. Hace falta un equipo más: 31.",
+        ],
+        [
+          "Un teatro coloca 1.968 asientos en filas de 48. ¿Cuántas filas completas obtiene?",
+          41,
+          "1.968 : 48 = 41 filas.",
+          "img/mates/Captura de pantalla 2026-12-04 173748.png",
+        ],
+        [
+          "Una colección tiene 2.345 tarjetas. Se guardan 36 por caja. ¿Cuántas cajas quedan llenas?",
+          65,
+          "2.345 : 36 = 65 y resto 5; quedan completas 65 cajas.",
+        ],
+        [
+          "En un centro hay 2.520 alumnos. Si se hacen grupos de 42, ¿cuántos grupos completos salen?",
+          60,
+          "2.520 : 42 = 60.",
+        ],
+        [
+          "Una ruta de 720 km se divide en tramos iguales de 45 km. ¿Cuántos tramos hay?",
+          16,
+          "720 : 45 = 16 tramos.",
+        ],
+        [
+          "Se tienen 828 piezas para construir kits de 27 piezas. ¿Cuántos kits completos se forman?",
+          30,
+          "828 : 27 = 30 y sobran 18 piezas; se forman 30 kits completos.",
+        ],
+        [
+          "Hay 1.086 sillas y cada fila debe tener 28. ¿Cuántas filas como mínimo hacen falta?",
+          39,
+          "1.086 : 28 = 38 y resto 22; hace falta una fila más: 39.",
+        ],
+        [
+          "Se reparten 4.860 litros de agua por igual entre 135 depósitos. ¿Cuántos litros recibe cada depósito?",
+          36,
+          "4.860 : 135 = 36 litros por depósito.",
+        ],
+        [
+          "Una pastelería prepara 3.456 galletas y las envasa en bolsas de 48. ¿Cuántas bolsas llena?",
+          72,
+          "3.456 : 48 = 72 bolsas.",
+        ],
+      ].forEach(([question, answer, explanation, image], index) =>
+        addWritten(
+          76 + index,
+          question,
+          answer,
+          explanation,
+          image
+            ? {
+                src: image,
+                alt: "Página de apoyo con problemas de reparto y varias operaciones",
+              }
+            : null,
+        ),
+      );
+
+      [
+        [
+          "Para una salida van 125 alumnos en autobuses de 48 plazas. ¿Cuántos autobuses se necesitan como mínimo?",
+          3,
+          "125 : 48 = 2 y resto 29. Dos autobuses no bastan; se necesitan 3.",
+        ],
+        [
+          "Se preparan 5 aulas con 36 sillas cada una. Si asisten 145 alumnos, ¿cuántas sillas quedan libres?",
+          35,
+          "Hay 5 × 36 = 180 sillas. Quedan libres 180 - 145 = 35.",
+        ],
+        [
+          "Una biblioteca reparte 864 libros en estanterías con 24 libros por balda. ¿Cuántas baldas completas necesita?",
+          36,
+          "864 : 24 = 36 baldas.",
+        ],
+        [
+          "Un recorrido de 1.920 metros se divide en 12 partes iguales. ¿Cuántos metros mide cada parte?",
+          160,
+          "1.920 : 12 = 160 metros.",
+        ],
+        [
+          "Se reparten 2.376 cuentas por igual entre 18 collares. ¿Cuántas cuentas lleva cada collar?",
+          132,
+          "2.376 : 18 = 132 cuentas.",
+        ],
+        [
+          "Dos autobuses salen a la vez. Uno pasa por una parada cada 18 minutos y el otro cada 24 minutos. ¿Dentro de cuántos minutos volverán a coincidir?",
+          72,
+          "Buscamos el mínimo común múltiplo de 18 y 24: 72. Coinciden de nuevo en 72 minutos.",
+        ],
+        [
+          "Para una fiesta hay 1.275 invitados. En cada mesa se sientan 8. ¿Cuántas mesas como mínimo se necesitan?",
+          160,
+          "1.275 : 8 = 159 y resto 3. Se necesitan 159 mesas completas y una más: 160.",
+        ],
+        [
+          "Hay 8 bolsas. Cada bolsa contiene 6 paquetes de 4 botellas. ¿Cuántas botellas hay en total?",
+          192,
+          "Primero 6 × 4 = 24 botellas por bolsa. Después 8 × 24 = 192 botellas.",
+          "img/mates/Captura de pantalla 2026-12-04 173748.png",
+        ],
+        [
+          "Una imprenta agrupa 2.850 páginas en paquetes de 75. ¿Cuántos paquetes completos obtiene?",
+          38,
+          "2.850 : 75 = 38 paquetes.",
+        ],
+        [
+          "Calcula 4.760 : 35 y 3.840 : 30. ¿Cuánto mayor es el primer cociente que el segundo?",
+          8,
+          "4.760 : 35 = 136 y 3.840 : 30 = 128. La diferencia es 136 - 128 = 8.",
+          "img/mates/Captura de pantalla 2026-12-04 173900.png",
+        ],
+        [
+          "Una tienda recibió 2.400 pegatinas. Vendió 875 y empaquetó el resto en sobres de 25. ¿Cuántos sobres completos preparó?",
+          61,
+          "Quedan 2.400 - 875 = 1.525 pegatinas. 1.525 : 25 = 61 sobres.",
+        ],
+        [
+          "Se colocan 1.440 plantas en 24 invernaderos por igual. Después, cada invernadero reparte sus plantas en 5 filas iguales. ¿Cuántas plantas hay en cada fila?",
+          12,
+          "1.440 : 24 = 60 plantas por invernadero. Después, 60 : 5 = 12 plantas por fila.",
+        ],
+        [
+          "Un club tiene 1.008 cromos y entrega 12 a cada participante. ¿Cuántos participantes reciben cromos? Si luego se incorporan 9 más, ¿cuántos participantes son en total?",
+          93,
+          "1.008 : 12 = 84 participantes. Al añadir 9: 84 + 9 = 93.",
+        ],
+        [
+          "Un depósito contiene 3.600 litros. Se llenan garrafas de 15 litros y cada caja guarda 8 garrafas. ¿Cuántas cajas completas se llenan?",
+          30,
+          "3.600 : 15 = 240 garrafas. 240 : 8 = 30 cajas.",
+        ],
+        [
+          "Una granja recoge 2.184 huevos y los coloca en bandejas de 12. ¿Cuántas bandejas completas prepara?",
+          182,
+          "2.184 : 12 = 182 bandejas.",
+          "img/mates/Captura de pantalla 2026-12-04 173830.png",
+        ],
+      ].forEach(([question, answer, explanation, image], index) =>
+        addWritten(
+          86 + index,
+          question,
+          answer,
+          explanation,
+          image
+            ? {
+                src: image,
+                alt: "Imagen de apoyo del libro para relacionar datos con problemas matemáticos",
+              }
+            : null,
+        ),
+      );
+
+      if (questionBank.length !== 100) {
+        throw new Error(`El banco debe tener 100 preguntas; contiene ${questionBank.length}.`);
+      }
+
+      let questionsData = [];
+      let startTime = 0;
+      let timerInterval = null;
+      let examGraded = false;
+
+      function shuffle(items) {
+        const result = [...items];
+        for (let index = result.length - 1; index > 0; index--) {
+          const randomIndex = Math.floor(Math.random() * (index + 1));
+          [result[index], result[randomIndex]] = [result[randomIndex], result[index]];
+        }
+        return result;
+      }
+
+      function selectExamQuestions() {
+        const firstBlock = shuffle(
+          questionBank.filter((question) => question.id <= 50),
+        ).slice(0, 25);
+        const secondBlock = shuffle(
+          questionBank.filter((question) => question.id > 50),
+        ).slice(0, 25);
+
+        return [...firstBlock, ...secondBlock].map((question, index) => ({
+          ...question,
+          displayId: index + 1,
+        }));
+      }
+
+      function updateTimer() {
+        const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+        const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+        const seconds = String(elapsedSeconds % 60).padStart(2, "0");
+        document.getElementById("timer").textContent = `⏱️ ${minutes}:${seconds}`;
+      }
+
+      function startTimer() {
+        clearInterval(timerInterval);
+        startTime = Date.now();
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 1000);
+      }
+
+      function createQuestionCard(question) {
+        const card = document.createElement("article");
+        card.className = "question-card";
+
+        const title = document.createElement("div");
+        title.className = "question-title";
+        const number = document.createElement("span");
+        number.className = "q-num";
+        number.textContent = `P${question.displayId}`;
+        title.append(number, document.createTextNode(question.question));
+        card.append(title);
+
+        if (question.paper) {
+          const notice = document.createElement("div");
+          notice.className = "paper-notice";
+          notice.textContent = "📄 Resuelve en papel y escribe el resultado";
+          card.append(notice);
+        }
+
+        if (question.image) {
+          const figure = document.createElement("figure");
+          figure.className = "question-image";
+          const image = document.createElement("img");
+          image.src = question.image.src;
+          image.alt = question.image.alt;
+          image.loading = "lazy";
+          const caption = document.createElement("figcaption");
+          caption.textContent = "Imagen de apoyo de la unidad.";
+          figure.append(image, caption);
+          card.append(figure);
+        }
+
+        const prompt = document.createElement("p");
+        prompt.className = "question-prompt";
+        prompt.textContent = question.type === "input"
+          ? "Haz el procedimiento en tu papel y escribe aquí solo la respuesta final."
+          : "";
+        if (prompt.textContent) card.append(prompt);
+
+        if (question.type === "mc") {
+          const group = document.createElement("div");
+          group.className = "options-group";
+          const shuffledOptions = shuffle(
+            question.options.map((text, originalIndex) => ({
+              text,
+              originalIndex,
+            })),
+          );
+          shuffledOptions.forEach((option) => {
+            const label = document.createElement("label");
+            label.className = "option-label";
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q_${question.displayId}`;
+            input.value = String(option.originalIndex);
+            const text = document.createElement("span");
+            text.textContent = option.text;
+            label.append(input, text);
+            group.append(label);
+          });
+          card.append(group);
+        } else {
+          const label = document.createElement("label");
+          label.className = "answer-label";
+          label.htmlFor = `answer_${question.displayId}`;
+          label.textContent = question.mode === "pair"
+            ? "Cociente, resto:"
+            : "Resultado:";
+          const input = document.createElement("input");
+          input.className = "answer-input";
+          input.type = "text";
+          input.id = label.htmlFor;
+          input.name = `q_${question.displayId}`;
+          input.inputMode = "decimal";
+          input.autocomplete = "off";
+          input.spellcheck = false;
+          input.placeholder = question.mode === "pair" ? "Ejemplo: 24, 3" : "Escribe tu resultado";
+          card.append(label, input);
+        }
+
+        return card;
+      }
+
+      function renderQuestions() {
+        const block1 = document.getElementById("block1");
+        const block2 = document.getElementById("block2");
+        block1.replaceChildren();
+        block2.replaceChildren();
+        questionsData.forEach((question) => {
+          const destination = question.displayId <= 25 ? block1 : block2;
+          destination.append(createQuestionCard(question));
+        });
+      }
+
+      function parseSpanishNumber(value) {
+        let normalized = value.trim().replace(/\s+/g, "");
+        if (!normalized) return null;
+
+        if (/^-?\d{1,3}(?:\.\d{3})+$/.test(normalized)) {
+          normalized = normalized.replace(/\./g, "");
+        } else if (/^-?\d{1,3}(?:,\d{3})+$/.test(normalized)) {
+          normalized = normalized.replace(/,/g, "");
+        } else if (normalized.includes(",") && normalized.includes(".")) {
+          const commaIndex = normalized.lastIndexOf(",");
+          const dotIndex = normalized.lastIndexOf(".");
+          const decimalSeparator = commaIndex > dotIndex ? "," : ".";
+          const thousandsSeparator = decimalSeparator === "," ? /\./g : /,/g;
+          normalized = normalized.replace(thousandsSeparator, "");
+          if (decimalSeparator === ",") normalized = normalized.replace(",", ".");
+        } else if (normalized.includes(",")) {
+          normalized = normalized.replace(",", ".");
+        }
+
+        const number = Number(normalized);
+        return Number.isFinite(number) ? number : null;
+      }
+
+      function isCorrectAnswer(question, value) {
+        if (question.type === "mc") {
+          return Number(value) === question.answer;
+        }
+
+        if (question.mode === "pair") {
+          const match = value.match(/^\s*(-?\d+)\s*(?:[,;/]|\s)\s*(-?\d+)\s*$/);
+          return Boolean(
+            match &&
+              Number(match[1]) === question.answer.quotient &&
+              Number(match[2]) === question.answer.remainder,
+          );
+        }
+
+        return parseSpanishNumber(value) === question.answer;
+      }
+
+      function expectedAnswer(question) {
+        if (question.type === "mc") return question.options[question.answer];
+        if (question.mode === "pair") {
+          return `Cociente ${formatInteger(question.answer.quotient)}; resto ${formatInteger(question.answer.remainder)}`;
+        }
+        return formatInteger(question.answer);
+      }
+
+      function displayResponse(question, value) {
+        if (!value) return "Sin responder";
+        if (question.type === "mc") {
+          const selected = question.options[Number(value)];
+          return selected ?? "Sin responder";
+        }
+        return value.trim();
+      }
+
+      function appendResult(question, value, correct) {
+        const result = document.createElement("article");
+        result.className = `result-item ${correct ? "correct" : "incorrect"}`;
+        const heading = document.createElement("p");
+        heading.className = `result-status ${correct ? "correct-text" : "incorrect-text"}`;
+        heading.textContent = `Pregunta ${question.displayId}: ${correct ? "¡Correcto!" : "Revisa la respuesta"}`;
+        const response = document.createElement("p");
+        response.textContent = `Tu respuesta: ${displayResponse(question, value)}.`;
+        const expected = document.createElement("p");
+        expected.textContent = `Resultado correcto: ${expectedAnswer(question)}.`;
+        const explanation = document.createElement("p");
+        explanation.className = "steps";
+        explanation.textContent = `Procedimiento: ${question.explanation}`;
+        result.append(heading, response, expected, explanation);
+        document.getElementById("resultDetails").append(result);
+      }
+
+      function gradeExam() {
+        if (examGraded) return;
+        examGraded = true;
+        clearInterval(timerInterval);
+        updateTimer();
+
+        let score = 0;
+        const resultDetails = document.getElementById("resultDetails");
+        resultDetails.replaceChildren();
+
+        questionsData.forEach((question) => {
+          const selected = document.querySelector(
+            `input[name="q_${question.displayId}"]:checked`,
+          );
+          const textInput = document.querySelector(
+            `input[name="q_${question.displayId}"][type="text"]`,
+          );
+          const response = selected ? selected.value : textInput?.value ?? "";
+          const correct = isCorrectAnswer(question, response);
+          if (correct) score++;
+          appendResult(question, response, correct);
+        });
+
+        document.getElementById("finalScore").textContent =
+          `${((score / questionsData.length) * 10).toFixed(2)} / 10`;
+        document.getElementById("detailScoreText").textContent =
+          `Has acertado ${score} de ${questionsData.length} preguntas.`;
+        document.getElementById("timeTakenText").textContent =
+          `Tiempo empleado: ${document.getElementById("timer").textContent.replace("⏱️ ", "")}`;
+        document.getElementById("resultsSummary").style.display = "block";
+        document.querySelectorAll("#examForm input").forEach((input) => {
+          input.disabled = true;
+        });
+        document.getElementById("submitButton").hidden = true;
+        document.getElementById("resetButton").hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetExam() {
+        clearInterval(timerInterval);
+        examGraded = false;
+        questionsData = selectExamQuestions();
+        renderQuestions();
+        document.getElementById("resultsSummary").style.display = "none";
+        document.getElementById("resultDetails").replaceChildren();
+        document.getElementById("submitButton").hidden = false;
+        document.getElementById("resetButton").hidden = true;
+        startTimer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("examForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        gradeExam();
+      });
+      document.getElementById("resetButton").addEventListener("click", resetExam);
+
+      questionsData = selectExamQuestions();
+      renderQuestions();
+      startTimer();
+    </script>
+  </body>
+</html>
