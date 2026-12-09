@@ -3,9 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Examen 2: Grammar, Vocabulary & Reading - Unit 2 (Richmond 5º Primaria)
-    </title>
+    <title>Examen 1: Writing & Listening - Unit 2 (Richmond 5º Primaria)</title>
     <style>
       :root {
         --primary: #2b5797;
@@ -58,16 +56,6 @@
         padding: 15px;
         border-radius: 4px;
         margin-bottom: 25px;
-      }
-      .reading-box {
-        background: white;
-        border: 2px solid var(--secondary);
-        padding: 20px;
-        border-radius: 8px;
-        margin-bottom: 25px;
-      }
-      .reading-box h2 {
-        margin-top: 0;
       }
       .back-link {
         display: inline-block;
@@ -177,17 +165,17 @@
   </head>
   <body>
     <header>
-      <h1>Examen 2: Grammar, Vocabulary & Reading (Richmond - Unit 2)</h1>
+      <h1>Examen 1: Writing & Listening (Richmond - Unit 2)</h1>
       <div class="timer" id="timer">⏱️ 00:00</div>
     </header>
     <div class="container">
       <div class="instructions">
-        <a class="back-link" href="../index.html">← Volver al índice</a><br />
+        <a class="back-link" href="../../index.html#quinto">← Volver al índice</a><br />
         <strong>📌 Instrucciones para Álvaro:</strong>
         <ul>
           <li>
             Examen de preparación para la prueba del
-            <strong>18 de Noviembre</strong>.
+            <strong>17 de Noviembre</strong>.
           </li>
           <li>
             El banco tiene 100 preguntas; en cada intento se muestran 50 al azar
@@ -203,19 +191,6 @@
             sobre 10 y ver las explicaciones.
           </li>
         </ul>
-      </div>
-      <div class="reading-box">
-        <h2>Reading: A Visit to the Art Gallery</h2>
-        <p>
-          On Saturday, Leo visited the Art Gallery in Madrid with his family. He
-          liked a painting called <em>The Starry Night</em>. In the foreground,
-          there was a tall, dark tree. In the background, the sky was bright,
-          with yellow stars and a crescent moon. Leo thought the colors were
-          brighter and more creative than in traditional portraits. His sister
-          Clara preferred a marble lion because it was more impressive than the
-          paintings. She also thought it was expensive to make. Leo found some
-          modern abstract statues weird and silly.
-        </p>
       </div>
       <form id="quizForm">
         <div class="section-header">
@@ -742,184 +717,225 @@
       questionsBlock1.push(
         {
           id: 51,
-          q: "Where did Leo go on Saturday?",
+          q: "What is the foreground in a picture?",
           type: "radio",
           options: [
-            "To the Art Gallery in Madrid",
-            "To a sports stadium",
-            "To the cinema",
-            "To a school",
+            "The part at the front",
+            "The frame",
+            "The artist's name",
+            "The part far away",
           ],
-          answer: "To the Art Gallery in Madrid",
-          explain: "El texto dice que Leo visitó la Art Gallery in Madrid.",
+          answer: "The part at the front",
+          explain: "The foreground is the part that seems closest to us.",
         },
         {
           id: 52,
-          q: "Who went to the gallery with Leo?",
-          type: "radio",
-          options: [
-            "His family",
-            "His football team",
-            "His teacher",
-            "His neighbors",
-          ],
-          answer: "His family",
-          explain: "Leo visitó la galería con su familia.",
+          q: "Escribe en inglés la palabra para 'lienzo'.",
+          type: "text",
+          answer: "canvas",
+          explain: "La superficie donde se pinta un cuadro se llama canvas.",
         },
         {
           id: 53,
-          q: "What was the name of the painting Leo liked?",
+          q: "What is a sculpture?",
           type: "radio",
           options: [
-            "The Starry Night",
-            "The Dark Forest",
-            "The Marble Lion",
-            "The Bright Gallery",
+            "A three-dimensional work of art",
+            "A frame",
+            "A color",
+            "A ticket",
           ],
-          answer: "The Starry Night",
-          explain: "El cuadro se llamaba The Starry Night.",
+          answer: "A three-dimensional work of art",
+          explain:
+            "A sculpture is an artwork you can see from different sides.",
         },
         {
           id: 54,
-          q: "What could Leo see in the foreground?",
+          q: "Which word means the opposite of 'light' when describing a color?",
           type: "radio",
-          options: [
-            "A tall, dark tree",
-            "A marble lion",
-            "A crescent moon",
-            "A small boat",
-          ],
-          answer: "A tall, dark tree",
-          explain: "El árbol alto y oscuro estaba en primer plano.",
+          options: ["Bright", "Dark", "Creative", "Modern"],
+          answer: "Dark",
+          explain: "Light means claro; dark means oscuro.",
         },
         {
           id: 55,
-          q: "What was in the background of the painting?",
-          type: "radio",
-          options: [
-            "Yellow stars and a crescent moon",
-            "A dark tree",
-            "A marble lion",
-            "A museum ticket",
-          ],
-          answer: "Yellow stars and a crescent moon",
-          explain:
-            "El fondo mostraba estrellas amarillas y una luna creciente.",
+          q: "Escribe en inglés la palabra para 'barato'.",
+          type: "text",
+          answer: "cheap",
+          explain: "Cheap significa barato.",
         },
         {
           id: 56,
-          q: "Which adjective describes the sky in the painting?",
+          q: "Which sentence gives an opinion?",
           type: "radio",
-          options: ["Bright", "Expensive", "Silly", "Traditional"],
+          options: [
+            "The painting is in the gallery.",
+            "I think this painting is beautiful.",
+            "The ticket costs ten pounds.",
+            "The picture has a frame.",
+          ],
+          answer: "I think this painting is beautiful.",
+          explain: "I think... introduce una opinión personal.",
+        },
+        {
+          id: 57,
+          q: "What does 'I prefer the sculpture' mean?",
+          type: "radio",
+          options: [
+            "I like the sculpture more",
+            "I painted it",
+            "I want to sell it",
+            "I cannot see it",
+          ],
+          answer: "I like the sculpture more",
+          explain: "Prefer significa que te gusta una opción más que otra.",
+        },
+        {
+          id: 58,
+          q: "If a house is in the background, where is it?",
+          type: "radio",
+          options: [
+            "At the front",
+            "Farther back in the picture",
+            "Outside the picture",
+            "On the frame",
+          ],
+          answer: "Farther back in the picture",
+          explain: "The background is the part that appears farther away.",
+        },
+        {
+          id: 59,
+          q: "Complete: 'The painting has many colors. It is very ______.'",
+          type: "text",
+          answer: "colorful",
+          explain: "Colorful significa colorido, con muchos colores.",
+        },
+        {
+          id: 60,
+          q: "What is a portrait?",
+          type: "radio",
+          options: [
+            "A picture of a person",
+            "A picture of a road",
+            "A sculpture",
+            "A museum room",
+          ],
+          answer: "A picture of a person",
+          explain: "A portrait is a painting or picture of a person.",
+        },
+        {
+          id: 61,
+          q: "Choose the phrase that describes the foreground.",
+          type: "radio",
+          options: [
+            "In the front part of the picture",
+            "In the far distance",
+            "Behind the frame",
+            "Outside the museum",
+          ],
+          answer: "In the front part of the picture",
+          explain: "Foreground significa primer plano, la zona delantera.",
+        },
+        {
+          id: 62,
+          q: "A painting made in a new style is often described as...",
+          type: "radio",
+          options: ["Modern", "Traditional", "Cheap", "Silly"],
+          answer: "Modern",
+          explain: "Modern describe algo actual o de un estilo nuevo.",
+        },
+        {
+          id: 63,
+          q: "Which adjective means 'bright and full of light'?",
+          type: "radio",
+          options: ["Dark", "Bright", "Weird", "Traditional"],
           answer: "Bright",
           explain: "Bright significa brillante o luminoso.",
         },
         {
-          id: 57,
-          q: "What is the opposite of 'dark'?",
-          type: "radio",
-          options: ["Bright", "Weird", "Cheap", "Old"],
-          answer: "Bright",
-          explain:
-            "Bright es el opuesto de dark cuando hablamos de luz o colores.",
-        },
-        {
-          id: 58,
-          q: "What does 'foreground' mean?",
-          type: "radio",
-          options: [
-            "The front part of a picture",
-            "The back part of a picture",
-            "The picture's frame",
-            "The artist's name",
-          ],
-          answer: "The front part of a picture",
-          explain: "Foreground significa primer plano, la parte delantera.",
-        },
-        {
-          id: 59,
-          q: "What does 'background' mean?",
-          type: "radio",
-          options: [
-            "The part farther back",
-            "The front part",
-            "The frame",
-            "The title",
-          ],
-          answer: "The part farther back",
-          explain: "Background es el fondo, la parte que parece más alejada.",
-        },
-        {
-          id: 60,
-          q: "Which artwork did Clara prefer?",
-          type: "radio",
-          options: [
-            "A marble lion",
-            "The tree",
-            "The yellow stars",
-            "A traditional portrait",
-          ],
-          answer: "A marble lion",
-          explain: "Clara prefería una escultura de un león de mármol.",
-        },
-        {
-          id: 61,
-          q: "Why did Clara like the lion sculpture?",
-          type: "radio",
-          options: [
-            "It was more impressive",
-            "It was very cheap",
-            "It was in the background",
-            "It was a painting",
-          ],
-          answer: "It was more impressive",
-          explain: "El texto dice que era more impressive than the paintings.",
-        },
-        {
-          id: 62,
-          q: "If something is expensive, it...",
-          type: "radio",
-          options: [
-            "Costs a lot of money",
-            "Costs nothing",
-            "Is very bright",
-            "Is easy to draw",
-          ],
-          answer: "Costs a lot of money",
-          explain: "Expensive significa caro: cuesta mucho dinero.",
-        },
-        {
-          id: 63,
+          id: 64,
           q: "What is the opposite of 'expensive'?",
           type: "radio",
-          options: ["Cheap", "Bright", "Creative", "Weird"],
+          options: ["Cheap", "Weird", "Dark", "Modern"],
           answer: "Cheap",
-          explain: "Cheap significa barato.",
-        },
-        {
-          id: 64,
-          q: "What does 'traditional' describe in the passage?",
-          type: "radio",
-          options: [
-            "An older or usual style",
-            "Something very expensive",
-            "A bright color",
-            "A funny statue",
-          ],
-          answer: "An older or usual style",
-          explain: "Traditional describe un estilo tradicional o de antes.",
+          explain: "Expensive significa caro; cheap significa barato.",
         },
         {
           id: 65,
-          q: "What does 'weird' mean?",
+          q: "A person asks, 'What do you think of this picture?' They want to know...",
           type: "radio",
-          options: ["Strange", "Cheap", "Bright", "Traditional"],
-          answer: "Strange",
-          explain: "Weird significa extraño o raro.",
+          options: [
+            "Your opinion",
+            "The picture's price",
+            "The artist's age",
+            "The museum's address",
+          ],
+          answer: "Your opinion",
+          explain: "What do you think of...? sirve para pedir una opinión.",
         },
         {
           id: 66,
-          q: "What does 'silly' mean?",
+          q: "In 'There is a small dog in the picture', how many dogs are mentioned?",
+          type: "radio",
+          options: ["One", "Two", "Three", "None"],
+          answer: "One",
+          explain: "There is se usa aquí para hablar de un solo perro.",
+        },
+        {
+          id: 67,
+          q: "Escribe en inglés el opuesto de 'traditional'.",
+          type: "text",
+          answer: "modern",
+          explain: "Modern es el opuesto de traditional.",
+        },
+        {
+          id: 68,
+          q: "Which connector shows a contrast?",
+          type: "radio",
+          options: ["But", "Because", "Then", "And"],
+          answer: "But",
+          explain: "But significa pero y presenta ideas que contrastan.",
+        },
+        {
+          id: 69,
+          q: "Which connector introduces a reason?",
+          type: "radio",
+          options: ["Because", "But", "Then", "Or"],
+          answer: "Because",
+          explain: "Because significa porque e introduce una razón.",
+        },
+        {
+          id: 70,
+          q: "If a sculpture is 'on the left', where is it?",
+          type: "radio",
+          options: ["A la izquierda", "A la derecha", "En el centro", "Detrás"],
+          answer: "A la izquierda",
+          explain: "On the left significa a la izquierda.",
+        },
+        {
+          id: 71,
+          q: "Art that uses shapes and colors instead of showing things realistically is...",
+          type: "radio",
+          options: [
+            "Abstract art",
+            "Traditional art",
+            "A portrait",
+            "A photograph",
+          ],
+          answer: "Abstract art",
+          explain:
+            "El arte abstracto usa formas y colores de manera no realista.",
+        },
+        {
+          id: 72,
+          q: "Escribe una palabra inglesa que signifique 'extraño' o 'raro'.",
+          type: "text",
+          answer: "weird",
+          explain: "Weird significa extraño o raro.",
+        },
+        {
+          id: 73,
+          q: "If a statue looks 'silly', it looks...",
           type: "radio",
           options: [
             "Funny or a little ridiculous",
@@ -928,31 +944,69 @@
             "Full of light",
           ],
           answer: "Funny or a little ridiculous",
-          explain: "Silly significa tonto o un poco absurdo.",
+          explain: "Silly significa tonto, gracioso o un poco absurdo.",
         },
         {
-          id: 67,
-          q: "Choose the correct comparative of 'bright'.",
-          type: "radio",
-          options: ["Brighter", "Brightest", "More bright", "Brightter"],
-          answer: "Brighter",
-          explain: "Bright es corto y forma el comparativo añadiendo -er.",
-        },
-        {
-          id: 68,
-          q: "Choose the correct comparative of 'creative'.",
+          id: 74,
+          q: "You want to know the price of museum tickets. What can you ask?",
           type: "radio",
           options: [
-            "More creative",
-            "Creativer",
-            "Creativeest",
-            "Most creative than",
+            "How much are the tickets?",
+            "Where is the painting?",
+            "Who is the artist?",
+            "What color is the frame?",
           ],
-          answer: "More creative",
-          explain: "Creative es largo y forma el comparativo con more.",
+          answer: "How much are the tickets?",
+          explain:
+            "How much are the tickets? pregunta cuánto cuestan las entradas.",
         },
         {
-          id: 69,
+          id: 75,
+          q: "What does 'talented' mean when describing an artist?",
+          type: "radio",
+          options: ["Con talento", "Barato", "Oscuro", "Tímido"],
+          answer: "Con talento",
+          explain: "Talented significa que alguien tiene talento o habilidad.",
+        },
+      );
+
+      questionsBlock2.push(
+        {
+          id: 76,
+          q: "Complete: 'This sculpture is ______ than that one.' (bright)",
+          type: "text",
+          answer: "brighter",
+          explain: "Bright es corto y forma el comparativo con -er: brighter.",
+        },
+        {
+          id: 77,
+          q: "Choose the correct comparison.",
+          type: "radio",
+          options: [
+            "This painting is more colorful than that one.",
+            "This painting is colorfuler that one.",
+            "This painting more colorful that one.",
+            "This painting is most colorful than that one.",
+          ],
+          answer: "This painting is more colorful than that one.",
+          explain: "Colorful usa more y las comparaciones llevan than.",
+        },
+        {
+          id: 78,
+          q: "Write the comparative form of 'weird'.",
+          type: "text",
+          answer: "weirder",
+          explain: "Weird forma el comparativo añadiendo -er: weirder.",
+        },
+        {
+          id: 79,
+          q: "Complete: 'This ticket is ______ than the other one.' (expensive)",
+          type: "text",
+          answer: "more expensive",
+          explain: "Expensive es largo y forma el comparativo con more.",
+        },
+        {
+          id: 80,
           q: "What is the comparative form of 'good'?",
           type: "radio",
           options: ["Better", "Gooder", "Best", "More good"],
@@ -960,321 +1014,203 @@
           explain: "Good es irregular: su comparativo es better.",
         },
         {
-          id: 70,
-          q: "What is the comparative form of 'bad'?",
-          type: "radio",
-          options: ["Worse", "Badder", "Worst", "More bad"],
-          answer: "Worse",
+          id: 81,
+          q: "Complete: 'The second painting is ______ than the first.' (bad)",
+          type: "text",
+          answer: "worse",
           explain: "Bad es irregular: su comparativo es worse.",
         },
         {
-          id: 71,
-          q: "Choose the correct sentence.",
-          type: "radio",
-          options: [
-            "The stars are bright.",
-            "The stars is bright.",
-            "The stars am bright.",
-            "The stars be bright.",
-          ],
-          answer: "The stars are bright.",
-          explain: "Stars es plural, así que usamos are.",
-        },
-        {
-          id: 72,
-          q: "Complete: 'There ______ a tree in the foreground.'",
-          type: "text",
-          answer: "is",
-          explain: "There is se usa con un solo elemento: a tree.",
-        },
-        {
-          id: 73,
-          q: "Which connector gives a reason? 'Clara liked the sculpture ______ it was impressive.'",
-          type: "radio",
-          options: ["because", "but", "than", "then"],
-          answer: "because",
-          explain: "Because introduce la razón por la que le gustó.",
-        },
-        {
-          id: 74,
-          q: "Which connector shows contrast? 'The statue was modern, ______ it looked traditional.'",
-          type: "radio",
-          options: ["but", "because", "then", "so"],
-          answer: "but",
-          explain: "But significa pero y muestra contraste.",
-        },
-        {
-          id: 75,
-          q: "True or False: Leo thought the colors were brighter than in traditional portraits.",
-          type: "radio",
-          options: ["True", "False"],
-          answer: "True",
-          explain:
-            "El texto indica que los colores eran brighter than in traditional portraits.",
-        },
-      );
-
-      questionsBlock2.push(
-        {
-          id: 76,
-          q: "According to the text, what was the shape of the moon?",
-          type: "radio",
-          options: ["A crescent", "A full circle", "A square", "A star"],
-          answer: "A crescent",
-          explain: "El texto dice crescent moon: luna creciente.",
-        },
-        {
-          id: 77,
-          q: "True or False: Clara preferred the marble lion to the paintings.",
-          type: "radio",
-          options: ["True", "False"],
-          answer: "True",
-          explain:
-            "Clara preferred the marble lion because it was more impressive.",
-        },
-        {
-          id: 78,
-          q: "True or False: Leo thought every abstract statue was beautiful.",
-          type: "radio",
-          options: ["True", "False"],
-          answer: "False",
-          explain: "Leo encontró algunas estatuas abstractas raras y tontas.",
-        },
-        {
-          id: 79,
-          q: "Complete: 'The lion was more ______ than the paintings.' (impressive)",
-          type: "text",
-          answer: "impressive",
-          explain: "La frase completa es more impressive than the paintings.",
-        },
-        {
-          id: 80,
-          q: "Choose the correct sentence.",
-          type: "radio",
-          options: [
-            "The sky is brighter than the tree.",
-            "The sky is brightter than the tree.",
-            "The sky brighter than the tree.",
-            "The sky is brightest than the tree.",
-          ],
-          answer: "The sky is brighter than the tree.",
-          explain: "Bright forma brighter; usamos is + comparativo + than.",
-        },
-        {
-          id: 81,
-          q: "Complete: 'This is the ______ painting in the gallery.' (creative)",
-          type: "text",
-          answer: "most creative",
-          explain: "Creative es largo y forma el superlativo con most.",
-        },
-        {
           id: 82,
-          q: "Choose the correctly spelled comparative of 'thin'.",
+          q: "Choose the correct sentence.",
           type: "radio",
-          options: ["Thinner", "Thiner", "Thinnier", "More thinner"],
-          answer: "Thinner",
-          explain: "Thin dobla la n antes de añadir -er: thinner.",
+          options: [
+            "The background is darker than the foreground.",
+            "The background is more darker than the foreground.",
+            "The background is darker that the foreground.",
+            "The background is darkest than the foreground.",
+          ],
+          answer: "The background is darker than the foreground.",
+          explain:
+            "Darker ya es comparativo; se combina con than, no con more.",
         },
         {
           id: 83,
-          q: "Choose the correctly spelled comparative of 'heavy'.",
-          type: "radio",
-          options: ["Heavier", "Heavyer", "Heav ier", "More heavier"],
-          answer: "Heavier",
-          explain: "Heavy termina en y; cambiamos y por i y añadimos -er.",
+          q: "Complete: 'The mountains ______ dark.'",
+          type: "text",
+          answer: "are",
+          explain: "Mountains es plural, por eso usamos are.",
         },
         {
           id: 84,
-          q: "Choose the correct superlative of 'bright'.",
+          q: "Choose the connector: 'I like the colors, ______ the picture is too dark.'",
           type: "radio",
-          options: [
-            "The brightest",
-            "The more bright",
-            "The brighter",
-            "The most brightest",
-          ],
-          answer: "The brightest",
-          explain: "Bright es corto y forma el superlativo con -est.",
+          options: ["but", "because", "than", "then"],
+          answer: "but",
+          explain: "But une dos ideas que contrastan.",
         },
         {
           id: 85,
-          q: "Choose the correct comparison.",
-          type: "radio",
-          options: [
-            "The lion is more impressive than the painting.",
-            "The lion is impressiver than the painting.",
-            "The lion more impressive the painting.",
-            "The lion is most impressive than the painting.",
-          ],
-          answer: "The lion is more impressive than the painting.",
-          explain: "Impressive es largo y usa more; la comparación lleva than.",
+          q: "Complete: 'I prefer this painting ______ it is creative.'",
+          type: "text",
+          answer: "because",
+          explain: "Because introduce la razón de la preferencia.",
         },
         {
           id: 86,
-          q: "Complete: 'In the background, there ______ yellow stars.'",
-          type: "text",
-          answer: "are",
-          explain: "Stars es plural, así que usamos there are.",
-        },
-        {
-          id: 87,
           q: "Choose the correctly punctuated sentence.",
           type: "radio",
           options: [
-            "In the background, there are yellow stars.",
-            "in the background there are yellow stars",
-            "In the background there is yellow stars.",
-            "In the background, there are yellow stars",
+            "In the foreground, I can see a dog.",
+            "in the foreground, i can see a dog.",
+            "In the foreground I can see a dog",
+            "In the foreground, i can see a dog.",
           ],
-          answer: "In the background, there are yellow stars.",
+          answer: "In the foreground, I can see a dog.",
           explain:
-            "Empieza con mayúscula y termina con punto; stars lleva are.",
+            "La oración empieza con mayúscula, I siempre va en mayúscula y termina en punto.",
+        },
+        {
+          id: 87,
+          q: "Complete: 'There ______ a small dog in the foreground.'",
+          type: "text",
+          answer: "is",
+          explain: "There is se usa con un solo elemento: a small dog.",
         },
         {
           id: 88,
-          q: "Choose the correct translation of 'El león era más impresionante que los cuadros.'",
-          type: "radio",
-          options: [
-            "The lion was more impressive than the paintings.",
-            "The lion was impressiver that the paintings.",
-            "The lion more impressive than paintings.",
-            "The lion was the most impressive than paintings.",
-          ],
-          answer: "The lion was more impressive than the paintings.",
-          explain: "Usamos was more impressive than para comparar en pasado.",
+          q: "Complete: 'There ______ two sculptures in the gallery.'",
+          type: "text",
+          answer: "are",
+          explain: "There are se usa con varios elementos: two sculptures.",
         },
         {
           id: 89,
-          q: "Complete: 'Leo ______ the painting because he liked its colors.'",
+          q: "What should an art review usually introduce first?",
           type: "radio",
-          options: ["preferred", "prefer", "preferring", "prefers"],
-          answer: "preferred",
+          options: [
+            "The artwork and its artist",
+            "The writer's lunch",
+            "The ticket price only",
+            "The ending first",
+          ],
+          answer: "The artwork and its artist",
           explain:
-            "El texto habla de una visita pasada, por eso usamos preferred.",
+            "La introducción presenta la obra y, si se conoce, a su artista.",
         },
         {
           id: 90,
-          q: "What is the best first sentence for an art review?",
+          q: "Which sentence best describes the background?",
           type: "radio",
           options: [
-            "I am going to describe a painting called The Starry Night.",
-            "Yesterday I ate a sandwich.",
-            "The bus is bigger than the car.",
-            "I forgot my pencil.",
+            "In the background, there are bright stars.",
+            "At the background has bright stars.",
+            "The background are bright stars.",
+            "In background, there is stars.",
           ],
-          answer: "I am going to describe a painting called The Starry Night.",
-          explain: "La introducción presenta la obra que se va a describir.",
+          answer: "In the background, there are bright stars.",
+          explain:
+            "Usamos In the background y there are para hablar de varias estrellas.",
         },
         {
           id: 91,
-          q: "Complete the comparative: 'A marble lion is ______ than a small picture.' (big)",
+          q: "Write the comparative form of 'pretty'.",
           type: "text",
-          answer: "bigger",
-          explain: "Big dobla la consonante final antes de añadir -er: bigger.",
+          answer: "prettier",
+          explain:
+            "Pretty termina en consonante + y; cambiamos y por i y añadimos -er.",
         },
         {
           id: 92,
-          q: "Choose the sentence without a double comparative.",
+          q: "Choose the correct comparative of 'big'.",
           type: "radio",
-          options: [
-            "The stars are brighter than the trees.",
-            "The stars are more brighter than the trees.",
-            "The stars are brightest than the trees.",
-            "The stars more bright than the trees.",
-          ],
-          answer: "The stars are brighter than the trees.",
-          explain: "No se combina more con el comparativo brighter.",
+          options: ["Bigger", "Biger", "More big", "Biggest than"],
+          answer: "Bigger",
+          explain: "Big dobla la consonante final antes de añadir -er: bigger.",
         },
         {
           id: 93,
-          q: "Which sentence gives an opinion and a reason?",
-          type: "radio",
-          options: [
-            "I prefer the painting because it is colorful.",
-            "The painting is in the room.",
-            "There are three stars.",
-            "The ticket is expensive.",
-          ],
-          answer: "I prefer the painting because it is colorful.",
-          explain: "I prefer expresa una opinión y because da la razón.",
+          q: "Complete: 'This is the ______ painting in the room.' (bright)",
+          type: "text",
+          answer: "brightest",
+          explain:
+            "Para el superlativo de bright añadimos -est: the brightest.",
         },
         {
           id: 94,
-          q: "Complete: 'The painting was ______ than the portrait.' (colorful)",
-          type: "text",
-          answer: "more colorful",
-          explain: "Colorful es largo y forma el comparativo con more.",
+          q: "Which sentence uses 'because' correctly?",
+          type: "radio",
+          options: [
+            "I prefer the sculpture because it is modern.",
+            "I prefer the sculpture because but it is modern.",
+            "Because I prefer the sculpture than modern.",
+            "I because prefer the sculpture modern.",
+          ],
+          answer: "I prefer the sculpture because it is modern.",
+          explain: "Because introduce una frase que explica el motivo.",
         },
         {
           id: 95,
-          q: "Choose the correct superlative of 'good'.",
+          q: "First, I looked at the painting. ______, I wrote my opinion.",
           type: "radio",
-          options: ["The best", "The goodest", "The better", "The most good"],
-          answer: "The best",
-          explain: "Good es irregular; su superlativo es the best.",
+          options: ["Then", "Than", "Because", "But"],
+          answer: "Then",
+          explain: "Then significa después y ordena acciones.",
         },
         {
           id: 96,
-          q: "Choose the correct sentence: the two paintings are equally colorful.",
+          q: "Translate: 'El cuadro es más moderno que la estatua.'",
           type: "radio",
           options: [
-            "This painting is as colorful as that one.",
-            "This painting is as colorful than that one.",
-            "This painting is more colorful as that one.",
-            "This painting is colorfulest as that one.",
+            "The painting is more modern than the statue.",
+            "The painting is modern than the statue.",
+            "The painting more modern that the statue.",
+            "The painting is most modern the statue.",
           ],
-          answer: "This painting is as colorful as that one.",
-          explain:
-            "Para decir que son igual de coloridos usamos as + adjetivo + as.",
+          answer: "The painting is more modern than the statue.",
+          explain: "La estructura es sujeto + is + comparativo + than.",
         },
         {
           id: 97,
-          q: "The first ticket costs €5 and the second costs €10. Choose the correct sentence.",
+          q: "Which phrase gives a personal recommendation?",
           type: "radio",
           options: [
-            "The first ticket isn't as expensive as the second.",
-            "The first ticket is as expensive as the second.",
-            "The first ticket is more expensive than the second.",
-            "The first ticket isn't cheaper than the second.",
+            "I recommend this exhibition.",
+            "The frame is brown.",
+            "The ticket is on the table.",
+            "The artist is in the room.",
           ],
-          answer: "The first ticket isn't as expensive as the second.",
-          explain:
-            "La primera entrada cuesta menos: isn't as expensive as significa que no es tan cara como la segunda.",
+          answer: "I recommend this exhibition.",
+          explain: "I recommend... expresa una recomendación personal.",
         },
         {
           id: 98,
-          q: "Which detail is in the reading passage?",
-          type: "radio",
-          options: [
-            "A crescent moon",
-            "A red bus",
-            "A beach",
-            "A football match",
-          ],
-          answer: "A crescent moon",
-          explain: "El texto menciona una luna creciente en el fondo.",
+          q: "Complete: 'I think abstract art is ______ than traditional art.' (creative)",
+          type: "text",
+          answer: "more creative",
+          explain: "Creative forma el comparativo con more: more creative.",
         },
         {
           id: 99,
-          q: "Complete: 'Leo found the abstract statues ______ and silly.'",
-          type: "text",
-          answer: "weird",
+          q: "Choose the sentence without a double comparative.",
+          type: "radio",
+          options: [
+            "The sculpture is weirder than the painting.",
+            "The sculpture is more weirder than the painting.",
+            "The sculpture is weirdest than the painting.",
+            "The sculpture is more weirdest.",
+          ],
+          answer: "The sculpture is weirder than the painting.",
           explain:
-            "El texto dice que algunas estatuas le parecieron weird and silly.",
+            "No usamos more junto con una palabra que ya termina en -er.",
         },
         {
           id: 100,
-          q: "Choose the best conclusion for a short art review.",
-          type: "radio",
-          options: [
-            "I recommend visiting this gallery.",
-            "The tree is in the foreground.",
-            "There are yellow stars.",
-            "The ticket is on Saturday.",
-          ],
-          answer: "I recommend visiting this gallery.",
+          q: "Complete: 'This painting is ______ than that one.' (colorful)",
+          type: "text",
+          answer: "more colorful",
           explain:
-            "La conclusión puede terminar con una opinión o recomendación.",
+            "Colorful es un adjetivo largo y forma el comparativo con more.",
         },
       );
 
