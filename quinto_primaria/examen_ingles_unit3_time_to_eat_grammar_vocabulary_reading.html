@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nueva serie Unit 3 Time to Eat! · Grammar, Vocabulary &amp; Reading · 5.º de Primaria · 100 preguntas, 50 por intento.">
+    <title>Unit 3 · Nueva serie · Grammar, Vocabulary &amp; Reading · Time to Eat!</title>
+    <style>
+      :root {
+        --primary: #087e8b;
+        --primary-dark: #075e68;
+        --success: #15803d;
+        --danger: #b91c1c;
+        --bg-body: #f1f5f9;
+        --card-bg: #ffffff;
+        --text-main: #0f172a;
+        --text-muted: #475569;
+        --border: #cbd5e1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-bottom: 48px;
+        background: var(--bg-body);
+        color: var(--text-main);
+        font-family:
+          Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px max(20px, calc((100vw - 980px) / 2));
+        background: #164e63;
+        color: #fff;
+        box-shadow: 0 4px 12px rgb(15 23 42 / 18%);
+      }
+
+      .timer-badge {
+        flex: 0 0 auto;
+        padding: 5px 14px;
+        border: 1px solid #475569;
+        border-radius: 999px;
+        background: #0f172a;
+        color: #a5f3fc;
+        font-family: ui-monospace, monospace;
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .container {
+        width: min(940px, calc(100% - 32px));
+        margin: 28px auto;
+      }
+
+      .exam-info {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 22px;
+        padding: 24px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #155e75, #0e7490);
+        color: #fff;
+      }
+
+      .exam-info h1 {
+        margin: 4px 0 8px;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+      }
+
+      .exam-info p {
+        margin: 6px 0;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 6px 10px;
+        border: 1px solid rgb(255 255 255 / 75%);
+        border-radius: 6px;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .back-link:hover,
+      .back-link:focus-visible {
+        background: rgb(255 255 255 / 15%);
+      }
+
+      .hero-image,
+      .question-image {
+        margin: 0;
+      }
+
+      .hero-image img {
+        display: block;
+        width: 100%;
+        max-height: 190px;
+        border: 2px solid rgb(255 255 255 / 65%);
+        border-radius: 9px;
+        object-fit: cover;
+        object-position: center 32%;
+      }
+
+      .hero-image figcaption,
+      .question-image figcaption {
+        margin-top: 5px;
+        font-size: 0.78rem;
+      }
+
+      .instructions,
+      .writing-workshop {
+        margin: 18px 0;
+        padding: 16px;
+        border-left: 4px solid #f59e0b;
+        border-radius: 6px;
+        background: #fffbeb;
+      }
+
+      .section-header {
+        margin: 32px 0 14px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--primary);
+        color: var(--primary-dark);
+        font-size: 1.3rem;
+      }
+
+      .question-card {
+        margin-bottom: 16px;
+        padding: 19px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card-bg);
+        box-shadow: 0 2px 4px rgb(15 23 42 / 3%);
+      }
+
+      .question-title {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+        font-weight: 650;
+      }
+
+      .q-num {
+        flex: 0 0 auto;
+        padding: 1px 8px;
+        border-radius: 5px;
+        background: #cffafe;
+        color: #155e75;
+        font-size: 0.9rem;
+      }
+
+      blockquote {
+        margin: 12px 0;
+        padding: 13px 15px;
+        border-left: 4px solid #06b6d4;
+        border-radius: 6px;
+        background: #ecfeff;
+        white-space: pre-line;
+      }
+
+      .question-image {
+        max-width: 470px;
+        margin: 12px 0;
+      }
+
+      .question-image img {
+        display: block;
+        width: 100%;
+        max-height: 250px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        object-fit: contain;
+        background: #f8fafc;
+      }
+
+      .question-image figcaption {
+        color: var(--text-muted);
+      }
+
+      .paper-notice {
+        display: inline-block;
+        margin: 2px 0 10px;
+        padding: 3px 9px;
+        border-radius: 5px;
+        background: #fef3c7;
+        color: #854d0e;
+        font-size: 0.83rem;
+        font-weight: 600;
+      }
+
+      .options-group {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .option-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 9px 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+
+      .option-label:hover {
+        background: #f8fafc;
+      }
+
+      .option-label input {
+        width: 18px;
+        height: 18px;
+        margin-top: 3px;
+        accent-color: var(--primary);
+      }
+
+      .answer-label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: 600;
+      }
+
+      .answer-input {
+        width: min(100%, 360px);
+        padding: 10px 12px;
+        border: 1px solid #94a3b8;
+        border-radius: 7px;
+        background: #fff;
+      }
+
+      .answer-input:focus {
+        border-color: var(--primary);
+        outline: 3px solid rgb(8 126 139 / 17%);
+      }
+
+      .writing-workshop ul {
+        margin-bottom: 0;
+      }
+
+      .submit-section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 28px;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      .button {
+        min-height: 46px;
+        padding: 10px 20px;
+        border: 0;
+        border-radius: 8px;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .button:focus-visible {
+        outline: 3px solid #67e8f9;
+        outline-offset: 3px;
+      }
+
+      .button-submit {
+        background: var(--primary);
+      }
+
+      .button-submit:hover {
+        background: var(--primary-dark);
+      }
+
+      .button-reset {
+        background: #334155;
+      }
+
+      .results-summary {
+        display: none;
+        margin: 24px 0;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      .score-box {
+        margin: 8px 0;
+        color: var(--primary-dark);
+        font-size: 2rem;
+        font-weight: 800;
+      }
+
+      .category-results {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 8px;
+      }
+
+      .category-result {
+        margin: 0;
+        padding: 8px 10px;
+        border-radius: 6px;
+        background: #ecfeff;
+      }
+
+      .result-item {
+        margin-top: 12px;
+        padding: 13px;
+        border-left: 5px solid;
+        border-radius: 6px;
+        background: #f8fafc;
+      }
+
+      .result-item.correct {
+        border-color: var(--success);
+      }
+
+      .result-item.incorrect {
+        border-color: var(--danger);
+      }
+
+      .result-item p {
+        margin: 4px 0;
+      }
+
+      .result-item .result-status.correct-text {
+        color: var(--success);
+      }
+
+      .result-item .result-status.incorrect-text {
+        color: var(--danger);
+      }
+
+      .steps {
+        margin-top: 7px !important;
+        color: #334155;
+      }
+
+      @media (max-width: 620px) {
+        .sticky-header {
+          padding: 10px 14px;
+          font-size: 0.9rem;
+        }
+
+        .timer-badge {
+          padding: 5px 9px;
+          font-size: 1rem;
+        }
+
+        .exam-info {
+          grid-template-columns: 1fr;
+          padding: 19px;
+        }
+
+        .hero-image img {
+          max-height: 160px;
+        }
+
+        .question-card {
+          padding: 15px;
+        }
+
+        .submit-section .button {
+          width: 100%;
+        }
+      }
+    
+      [hidden] { display: none !important; }
+      .sticky-header { flex-wrap: wrap; gap: 8px; }
+      .sticky-header strong { font-size: .95rem; }
+      .exam-info { display: block; }
+      .exam-info .back-link { margin: 0 0 10px; }
+      .series { font-weight: 700; color: #fef08a; }
+      .exam-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+      .exam-links a { color: #075e68; padding: 6px 10px; background: #cffafe; border-radius: 6px; }
+      .question-card { min-width: 0; }
+      .question-card legend { font-weight: 650; padding: 0 6px; max-width: 100%; }
+      .skill { color: #475569; font-size: .85rem; margin-bottom: 8px; }
+      .question-card input[type=radio] { flex: 0 0 auto; }
+      .audio-button, #stopAudio { font: inherit; padding: 8px 12px; cursor: pointer; margin: 8px 6px 8px 0; border: 1px solid #087e8b; border-radius: 6px; background: #ecfeff; color: #075e68; }
+      #audioStatus { white-space: pre-line; font-weight: 600; }
+      #audioRate { font: inherit; padding: 5px; max-width: 100%; }
+      .audio-warning { background: #fffbeb; padding: 12px; border-left: 4px solid #d97706; }
+      .question-image { max-width: 100%; }
+      .question-image img { max-height: 420px; }
+      .question-image a { display: block; color: #075e68; }
+      .reference-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; }
+      .reference-grid img { width: 100%; height: auto; }
+      .reference-grid figure { margin: 0; }
+      #writingDraft { width: 100%; min-height: 180px; padding: 12px; font: inherit; border: 1px solid #94a3b8; border-radius: 6px; }
+      button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #d97706; outline-offset: 3px; }
+      .answer-input:disabled, #writingDraft:disabled { opacity: 1; background: #e2e8f0; color: #334155; }
+      .result-item { overflow-wrap: anywhere; }
+      .result-item.correct h3 { color: var(--success); }
+      .result-item.incorrect h3 { color: var(--danger); }
+      @media (max-width: 600px) {
+        .sticky-header { position: sticky; padding: 8px 12px; }
+        .sticky-header strong { max-width: 65%; font-size: .8rem; }
+        .timer-badge { font-size: 1rem; }
+        .exam-info { padding: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sticky-header">
+      <strong>Unit 3 · Grammar, Vocabulary &amp; Reading</strong>
+      <div class="timer-badge" id="timer" aria-label="Tiempo transcurrido">⏱️ 00:00</div>
+    </header>
+    <main class="container">
+      <section class="exam-info" aria-labelledby="examTitle">
+        <a class="back-link" href="../index.html">⬅️ Volver al Índice Principal</a>
+        <p class="series">NUEVA SERIE · 5.º DE PRIMARIA · RICHMOND</p>
+        <h1 id="examTitle">Time to Eat! · Grammar, Vocabulary &amp; Reading</h1>
+        <p>Gramática, vocabulario visual y comprensión lectora</p>
+        <p>100 preguntas en el banco · 50 por intento · ejercicios originales de repaso, no examen oficial.</p>
+      </section>
+      <nav class="exam-links" aria-label="Otras pruebas de la nueva serie">
+        <a href="examen_ingles_unit3_time_to_eat_completo.html">Examen completo</a>
+          <a href="examen_ingles_unit3_time_to_eat_writing_listening.html">Writing &amp; Listening</a>
+      </nav>
+      <section class="instructions" aria-labelledby="instructionsTitle">
+        <h2 id="instructionsTitle">Instrucciones</h2>
+        <p>Álvaro, prepara papel y lápiz. Cada intento elige 25 preguntas de nivel fácil/medio y 25 de nivel medio/alto. Las áreas se mantienen equilibradas y las opciones cambian de orden.</p>
+        <p>Responde en inglés. En los huecos escribe solo lo que se pide. Se admiten mayúsculas, espacios repetidos, apóstrofos rectos o curvos, comas de separación opcionales y punto final opcional. En preguntas de frases completas, usa exactamente las palabras indicadas.</p>
+        <p>No se muestran aciertos, soluciones ni explicaciones hasta pulsar <strong>Entregar y Corregir Examen</strong>. Después se bloquean las respuestas y se detiene el reloj. Cada acierto vale 0,20 puntos, sin restar por fallos. Reiniciar borra el intento y selecciona nuevas preguntas.</p>
+        <p>Contenido: alimentos y recetas; how much/how many; some/any; a few/a little; a lot of/lots of; restaurante, sabores y used to/didn't use to.</p>
+      </section>
+      
+      <noscript><p class="audio-warning">Activa JavaScript para cargar las preguntas y corregir el examen.</p></noscript>
+      <section id="resultsSummary" class="results-summary" tabindex="-1" aria-labelledby="resultsTitle" hidden>
+        <h2 id="resultsTitle">Resultados</h2>
+        <div class="score-box" id="finalScore"></div>
+        <p id="detailScoreText"></p><p id="timeTakenText"></p>
+        <button type="button" class="button button-reset" id="resetButton" hidden>🔄 Reiniciar Examen (Nuevas Preguntas)</button>
+        <h3>Desglose por destreza</h3><div id="categoryResults" class="category-results"></div>
+        <h3>Respuestas y explicaciones</h3><div id="resultDetails"></div>
+      </section>
+      <form id="examForm">
+        <h2 class="section-header">Bloque 1 · Fácil a medio · Preguntas 1–25</h2>
+        <div id="block1"></div>
+        <h2 class="section-header">Bloque 2 · Medio a alto · Preguntas 26–50</h2>
+        <div id="block2"></div>
+        
+        <div class="submit-section">
+          <button type="button" class="button button-submit" id="submitButton">📄 Entregar y Corregir Examen</button>
+        </div>
+      </form>
+      <section id="references" class="instructions" hidden>
+        <h2>Material de la unidad para repasar después de entregar</h2>
+        <p>Abre cada imagen para ampliarla. Las preguntas y textos de esta prueba son originales y no reproducen los ejercicios del libro.</p>
+        <div class="reference-grid">
+          <figure><a href="img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png" target="_blank" rel="noopener"><img src="img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png" alt="Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía." loading="lazy"></a><figcaption>Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía.</figcaption></figure>
+          <figure><a href="img/ingles/unit3/Captura de pantalla 2026-12-04 181004.png" target="_blank" rel="noopener"><img src="img/ingles/unit3/Captura de pantalla 2026-12-04 181004.png" alt="Escenas de una celebración familiar y de clientes que piden comida en un restaurante." loading="lazy"></a><figcaption>Escenas de una celebración familiar y de clientes que piden comida en un restaurante.</figcaption></figure>
+          <figure><a href="img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png" target="_blank" rel="noopener"><img src="img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png" alt="Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha." loading="lazy"></a><figcaption>Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha.</figcaption></figure>
+          <figure><a href="img/ingles/unit3/Captura de pantalla 2026-12-04 181035.png" target="_blank" rel="noopener"><img src="img/ingles/unit3/Captura de pantalla 2026-12-04 181035.png" alt="Historia de orcas y ejemplos de hábitos del pasado con used to y didn't use to." loading="lazy"></a><figcaption>Historia de orcas y ejemplos de hábitos del pasado con used to y didn't use to.</figcaption></figure>
+          <figure><a href="img/ingles/unit3/Captura de pantalla 2026-12-04 181049.png" target="_blank" rel="noopener"><img src="img/ingles/unit3/Captura de pantalla 2026-12-04 181049.png" alt="Alimentos y cinco sabores en la página izquierda; comida canadiense y estructura de una reseña a la derecha." loading="lazy"></a><figcaption>Alimentos y cinco sabores en la página izquierda; comida canadiense y estructura de una reseña a la derecha.</figcaption></figure>
+          <figure><a href="img/ingles/unit3/Captura de pantalla 2026-12-04 181103.png" target="_blank" rel="noopener"><img src="img/ingles/unit3/Captura de pantalla 2026-12-04 181103.png" alt="Página de repaso con una actividad de picnic, un correo y diferentes avisos." loading="lazy"></a><figcaption>Página de repaso con una actividad de picnic, un correo y diferentes avisos.</figcaption></figure>
+          <figure><a href="img/ingles/unit3/Captura de pantalla 2026-12-04 181120.png" target="_blank" rel="noopener"><img src="img/ingles/unit3/Captura de pantalla 2026-12-04 181120.png" alt="Fotografías de platos de Estados Unidos: perritos calientes, jambalaya, tomates verdes fritos, crema de cacahuete, galletas y tarta." loading="lazy"></a><figcaption>Fotografías de platos de Estados Unidos: perritos calientes, jambalaya, tomates verdes fritos, crema de cacahuete, galletas y tarta.</figcaption></figure>
+        </div>
+      </section>
+    </main>
+    <script>
+      const config = {"title":"Grammar, Vocabulary & Reading","subtitle":"Gramática, vocabulario visual y comprensión lectora","quotas":[{"Grammar":10,"Vocabulary":10,"Reading":5},{"Grammar":10,"Vocabulary":5,"Reading":10}],"writing":false};
+      const questionBank = [
+        {"id":"gvr-1","level":1,"category":"Grammar","question":"«How ___ cucumbers are there?»","type":"mc","answer":"many","accepted":[],"explanation":"Cucumbers se puede contar y está en plural: How many.","options":["many","much","little"]},
+        {"id":"gvr-2","level":1,"category":"Grammar","question":"«How ___ honey is there?»","type":"mc","answer":"much","accepted":[],"explanation":"Honey es incontable: How much.","options":["much","many","few"]},
+        {"id":"gvr-3","level":1,"category":"Grammar","question":"Completa con is o are: «There ___ some cereal.»","type":"text","answer":"is","accepted":[],"explanation":"Cereal se usa como incontable: There is."},
+        {"id":"gvr-4","level":1,"category":"Grammar","question":"Completa con is o are: «There ___ two avocados.»","type":"text","answer":"are","accepted":[],"explanation":"Two avocados es plural: There are."},
+        {"id":"gvr-5","level":1,"category":"Grammar","question":"«There isn't ___ milk.»","type":"mc","answer":"any","accepted":[],"explanation":"En esta negación usamos any con el incontable milk.","options":["any","some","a"]},
+        {"id":"gvr-6","level":1,"category":"Grammar","question":"«There are ___ peaches in the basket.» (afirmativa: algunas).","type":"mc","answer":"some","accepted":[],"explanation":"Some expresa una cantidad no exacta en afirmativa.","options":["some","any","much"]},
+        {"id":"gvr-7","level":1,"category":"Grammar","question":"«Are there ___ peppers?»","type":"mc","answer":"any","accepted":[],"explanation":"En una pregunta neutra usamos any con peppers.","options":["any","much","a"]},
+        {"id":"gvr-8","level":1,"category":"Grammar","question":"«There is a ___ flour.» (un poco).","type":"text","answer":"little","accepted":[],"explanation":"A little indica una cantidad pequeña de un incontable."},
+        {"id":"gvr-9","level":1,"category":"Grammar","question":"«There are a ___ eggs.» (unos pocos).","type":"text","answer":"few","accepted":[],"explanation":"A few se combina con contables plurales como eggs."},
+        {"id":"gvr-10","level":1,"category":"Grammar","question":"«We have ___ of rice.» (mucha).","type":"text","answer":"lots","accepted":[],"explanation":"Lots of es una expresión completa para una cantidad grande."},
+        {"id":"gvr-11","level":1,"category":"Grammar","question":"Elige la frase correcta.","type":"mc","answer":"There is a lot of water.","accepted":[],"explanation":"Water es incontable, así que usamos is; a lot of sirve con incontables.","options":["There is a lot of water.","There are a lot of water.","There is a few water."]},
+        {"id":"gvr-12","level":1,"category":"Grammar","question":"«I ___ to eat toast every day when I was little.»","type":"text","answer":"used","accepted":[],"explanation":"Used to + verbo base describe un hábito pasado."},
+        {"id":"gvr-13","level":1,"category":"Grammar","question":"«He didn't ___ to like soup.»","type":"text","answer":"use","accepted":[],"explanation":"Después de didn't usamos use, sin -d."},
+        {"id":"gvr-14","level":1,"category":"Grammar","question":"«Did they use to ___ here?»","type":"mc","answer":"eat","accepted":[],"explanation":"Tras use to se mantiene la forma base eat.","options":["eat","ate","eating"]},
+        {"id":"gvr-15","level":1,"category":"Grammar","question":"«She used to ___ milk.»","type":"mc","answer":"drink","accepted":[],"explanation":"Used to va seguido de la forma base drink.","options":["drink","drank","drinks"]},
+        {"id":"gvr-16","level":1,"category":"Grammar","question":"¿Qué expresa «We used to live here»?","type":"mc","answer":"A past situation","accepted":[],"explanation":"Used to habla de una situación o hábito del pasado.","options":["A past situation","An order","A future plan"]},
+        {"id":"gvr-17","level":1,"category":"Grammar","question":"«___ we have the menu, please?» (petición educada).","type":"mc","answer":"Could","accepted":[],"explanation":"Could we have...? permite pedir con educación.","options":["Could","Used","Many"]},
+        {"id":"gvr-18","level":1,"category":"Grammar","question":"«I'm allergic ___ nuts.»","type":"text","answer":"to","accepted":[],"explanation":"La expresión fija es be allergic to."},
+        {"id":"gvr-19","level":1,"category":"Grammar","question":"«___ the flour before adding it.» (imperativo de weigh).","type":"text","answer":"Weigh","accepted":[],"explanation":"El imperativo usa el verbo base, sin sujeto."},
+        {"id":"gvr-20","level":1,"category":"Grammar","question":"«There aren't ___ strawberries.»","type":"mc","answer":"any","accepted":[],"explanation":"Negamos la existencia de fresas con aren't any.","options":["any","a little","a"]},
+        {"id":"gvr-21","level":1,"category":"Vocabulary","question":"Mira la foto 1 de la página izquierda. ¿Qué alimento es?","type":"mc","answer":"Coffee","accepted":[],"explanation":"Café se dice coffee. Relaciona el objeto de la foto 1 con su nombre.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png","alt":"Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía."},"options":["Coffee","Honey","Cereal"]},
+        {"id":"gvr-22","level":1,"category":"Vocabulary","question":"Mira la foto 2 de la página izquierda. Escribe su nombre en inglés, como en la imagen.","type":"text","answer":"peaches","accepted":[],"explanation":"Melocotones se dice peaches. Relaciona el objeto de la foto 2 con su nombre.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png","alt":"Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía."}},
+        {"id":"gvr-23","level":1,"category":"Vocabulary","question":"Mira la foto 3 de la página izquierda. ¿Qué alimento es?","type":"mc","answer":"Avocado","accepted":[],"explanation":"Aguacate se dice avocado. Relaciona el objeto de la foto 3 con su nombre.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png","alt":"Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía."},"options":["Avocado","Watermelon","Peach"]},
+        {"id":"gvr-24","level":1,"category":"Vocabulary","question":"Mira la foto 4 de la página izquierda. Escribe su nombre en inglés, como en la imagen.","type":"text","answer":"honey","accepted":[],"explanation":"Miel se dice honey. Relaciona el objeto de la foto 4 con su nombre.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png","alt":"Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía."}},
+        {"id":"gvr-25","level":1,"category":"Vocabulary","question":"Mira la foto 5 de la página izquierda. ¿Qué alimento es?","type":"mc","answer":"Cereal","accepted":[],"explanation":"Cereales se dice cereal. Relaciona el objeto de la foto 5 con su nombre.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png","alt":"Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía."},"options":["Cereal","Ice cream","Salt"]},
+        {"id":"gvr-26","level":1,"category":"Vocabulary","question":"Mira la foto 6 de la página izquierda. Escribe su nombre en inglés, como en la imagen.","type":"text","answer":"ice cream","accepted":[],"explanation":"Helado se dice ice cream. Relaciona el objeto de la foto 6 con su nombre.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png","alt":"Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía."}},
+        {"id":"gvr-27","level":1,"category":"Vocabulary","question":"Mira la foto 7 de la página izquierda. ¿Qué alimento es?","type":"mc","answer":"Chocolate sauce","accepted":[],"explanation":"Salsa de chocolate se dice chocolate sauce. Relaciona el objeto de la foto 7 con su nombre.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png","alt":"Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía."},"options":["Chocolate sauce","Honey","Cereal"]},
+        {"id":"gvr-28","level":1,"category":"Vocabulary","question":"Mira la foto 8 de la página izquierda. Escribe su nombre en inglés, como en la imagen.","type":"text","answer":"peppers","accepted":[],"explanation":"Pimientos se dice peppers. Relaciona el objeto de la foto 8 con su nombre.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png","alt":"Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía."}},
+        {"id":"gvr-29","level":1,"category":"Vocabulary","question":"Mira la foto 9 de la página izquierda. ¿Qué alimento es?","type":"mc","answer":"Cucumbers","accepted":[],"explanation":"Pepinos se dice cucumbers. Relaciona el objeto de la foto 9 con su nombre.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png","alt":"Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía."},"options":["Cucumbers","Peppers","Grapes"]},
+        {"id":"gvr-30","level":1,"category":"Vocabulary","question":"Mira la foto 10 de la página izquierda. Escribe su nombre en inglés, como en la imagen.","type":"text","answer":"watermelon","accepted":[],"explanation":"Sandía se dice watermelon. Relaciona el objeto de la foto 10 con su nombre.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 180935.png","alt":"Alimentos numerados en la página izquierda: café, melocotones, aguacate, miel, cereales, helado, salsa de chocolate, pimientos, pepinos y sandía."}},
+        {"id":"gvr-31","level":1,"category":"Vocabulary","question":"Mira el dibujo o foto 1 de la página izquierda de recetas. Elige la palabra o expresión que corresponde.","type":"mc","answer":"Flour","accepted":[],"explanation":"Harina: flour. Fíjate en el ingrediente, la medida o la acción de la foto 1.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png","alt":"Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha."},"options":["Flour","Salt","Sugar"]},
+        {"id":"gvr-32","level":1,"category":"Vocabulary","question":"Mira el dibujo o foto 2 de la página izquierda de recetas. Escribe la palabra o expresión inglesa del banco que corresponde.","type":"text","answer":"salt","accepted":[],"explanation":"Sal: salt. Fíjate en el ingrediente, la medida o la acción de la foto 2.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png","alt":"Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha."}},
+        {"id":"gvr-33","level":1,"category":"Vocabulary","question":"Mira el dibujo o foto 3 de la página izquierda de recetas. Elige la palabra o expresión que corresponde.","type":"mc","answer":"A pinch","accepted":[],"explanation":"Una pizca: a pinch. Fíjate en el ingrediente, la medida o la acción de la foto 3.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png","alt":"Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha."},"options":["A pinch","A scoop","A spoonful"]},
+        {"id":"gvr-34","level":1,"category":"Vocabulary","question":"Mira el dibujo o foto 4 de la página izquierda de recetas. Escribe la palabra o expresión inglesa del banco que corresponde.","type":"text","answer":"a scoop","accepted":[],"explanation":"Una bola: a scoop. Fíjate en el ingrediente, la medida o la acción de la foto 4.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png","alt":"Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha."}},
+        {"id":"gvr-35","level":1,"category":"Vocabulary","question":"Mira el dibujo o foto 5 de la página izquierda de recetas. Elige la palabra o expresión que corresponde.","type":"mc","answer":"A spoonful","accepted":[],"explanation":"Una cucharada: a spoonful. Fíjate en el ingrediente, la medida o la acción de la foto 5.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png","alt":"Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha."},"options":["A spoonful","A scoop","A pinch"]},
+        {"id":"gvr-36","level":1,"category":"Vocabulary","question":"Mira el dibujo o foto 6 de la página izquierda de recetas. Escribe la palabra o expresión inglesa del banco que corresponde.","type":"text","answer":"pour","accepted":[],"explanation":"Verter: pour. Fíjate en el ingrediente, la medida o la acción de la foto 6.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png","alt":"Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha."}},
+        {"id":"gvr-37","level":1,"category":"Vocabulary","question":"Mira el dibujo o foto 7 de la página izquierda de recetas. Elige la palabra o expresión que corresponde.","type":"mc","answer":"Weigh","accepted":[],"explanation":"Pesar: weigh. Fíjate en el ingrediente, la medida o la acción de la foto 7.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png","alt":"Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha."},"options":["Weigh","Mix","Pour"]},
+        {"id":"gvr-38","level":1,"category":"Vocabulary","question":"Mira el dibujo o foto 8 de la página izquierda de recetas. Escribe la palabra o expresión inglesa del banco que corresponde.","type":"text","answer":"mix","accepted":[],"explanation":"Mezclar: mix. Fíjate en el ingrediente, la medida o la acción de la foto 8.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png","alt":"Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha."}},
+        {"id":"gvr-39","level":1,"category":"Vocabulary","question":"Mira el dibujo o foto 9 de la página izquierda de recetas. Elige la palabra o expresión que corresponde.","type":"mc","answer":"Toss","accepted":[],"explanation":"Dar la vuelta lanzando la tortita: toss. Fíjate en el ingrediente, la medida o la acción de la foto 9.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png","alt":"Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha."},"options":["Toss","Pour","Mix"]},
+        {"id":"gvr-40","level":1,"category":"Vocabulary","question":"Mira el dibujo o foto 10 de la página izquierda de recetas. Escribe la palabra o expresión inglesa del banco que corresponde.","type":"text","answer":"pancakes","accepted":[],"explanation":"Tortitas: pancakes. Fíjate en el ingrediente, la medida o la acción de la foto 10.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181019.png","alt":"Ingredientes y acciones de cocina numerados a la izquierda; ideas para acompañar tortitas a la derecha."}},
+        {"id":"gvr-41","level":1,"category":"Reading","question":"Which food is NOT needed?","type":"mc","answer":"Honey","accepted":[],"explanation":"Don't buy honey lo excluye de la lista.","passage":"Shopping note: Please get two cucumbers and a bag of rice. Don't buy honey; there is a full jar at home.","options":["Honey","Rice","Cucumbers"]},
+        {"id":"gvr-42","level":1,"category":"Reading","question":"How many cucumbers are needed? Escribe el número.","type":"text","answer":"2","accepted":["two"],"explanation":"La nota pide two cucumbers.","passage":"Shopping note: Please get two cucumbers and a bag of rice. Don't buy honey; there is a full jar at home."},
+        {"id":"gvr-43","level":1,"category":"Reading","question":"On which day is the café closed? Escribe el día.","type":"text","answer":"Monday","accepted":[],"explanation":"Closed on Monday da el día de cierre.","passage":"Hill Café: Open Tuesday to Sunday, 10 a.m. to 6 p.m. Closed on Monday. Today, vegetable soup comes with free bread."},
+        {"id":"gvr-44","level":1,"category":"Reading","question":"What is free with today's soup?","type":"mc","answer":"Bread","accepted":[],"explanation":"Comes with free bread indica el acompañamiento gratuito.","passage":"Hill Café: Open Tuesday to Sunday, 10 a.m. to 6 p.m. Closed on Monday. Today, vegetable soup comes with free bread.","options":["Bread","Ice cream","Coffee"]},
+        {"id":"gvr-45","level":1,"category":"Reading","question":"Who writes the email? Escribe el nombre.","type":"text","answer":"Rosa","accepted":[],"explanation":"El nombre tras Best es el de quien escribe: Rosa.","passage":"Hi Max, Can we meet at the park café at one on Saturday? I'd like a cheese sandwich. Please tell me if you can come. Best, Rosa"},
+        {"id":"gvr-46","level":1,"category":"Reading","question":"What food would Rosa like?","type":"mc","answer":"A cheese sandwich","accepted":[],"explanation":"I'd like a cheese sandwich expresa lo que desea.","passage":"Hi Max, Can we meet at the park café at one on Saturday? I'd like a cheese sandwich. Please tell me if you can come. Best, Rosa","options":["A cheese sandwich","Tomato soup","A pancake"]},
+        {"id":"gvr-47","level":1,"category":"Reading","question":"What must you do first?","type":"mc","answer":"Wash the grapes.","accepted":[],"explanation":"La primera instrucción es Wash the grapes.","passage":"Fruit cups: Wash the grapes. Put them into four cups. Add a little yoghurt to each cup. Serve cold.","options":["Wash the grapes.","Add yoghurt.","Serve the cups."]},
+        {"id":"gvr-48","level":1,"category":"Reading","question":"How many cups are used? Escribe el número.","type":"text","answer":"4","accepted":["four"],"explanation":"El texto especifica four cups.","passage":"Fruit cups: Wash the grapes. Put them into four cups. Add a little yoghurt to each cup. Serve cold."},
+        {"id":"gvr-49","level":1,"category":"Reading","question":"Did Leo like cereal when he was six?","type":"mc","answer":"No","accepted":[],"explanation":"Didn't use to like niega ese gusto en el pasado.","passage":"When Leo was six, he used to drink milk for breakfast. He didn't use to like cereal. Now he enjoys cereal with milk.","options":["No","Yes","The text does not say"]},
+        {"id":"gvr-50","level":1,"category":"Reading","question":"What does Leo enjoy now?","type":"mc","answer":"Cereal with milk","accepted":[],"explanation":"Now introduce la preferencia actual.","passage":"When Leo was six, he used to drink milk for breakfast. He didn't use to like cereal. Now he enjoys cereal with milk.","options":["Cereal with milk","Coffee","Only toast"]},
+        {"id":"gvr-51","level":2,"category":"Grammar","question":"Corrige la pregunta completa: «How many flour do we need?»","type":"text","answer":"How much flour do we need?","accepted":[],"explanation":"1. Flour es incontable. 2. Sustituye many por much. 3. Mantén el resto.","paper":true},
+        {"id":"gvr-52","level":2,"category":"Grammar","question":"La jarra contiene poca leche. Elige la frase correcta.","type":"mc","answer":"There is a little milk.","accepted":[],"explanation":"Milk es incontable: is y a little.","options":["There is a little milk.","There are a few milk.","There is a few milk."]},
+        {"id":"gvr-53","level":2,"category":"Grammar","question":"Completa con la expresión negativa: «We ___ to eat salad, but now we do.» Usa didn't o did not.","type":"text","answer":"didn't use","accepted":["did not use"],"explanation":"La negativa es didn't use to. Se acepta did not use sin contraer."},
+        {"id":"gvr-54","level":2,"category":"Grammar","question":"Ordena y escribe: «you / use / Did / to / breakfast / cook» como pregunta.","type":"text","answer":"Did you use to cook breakfast?","accepted":[],"explanation":"Did + you + use to + cook breakfast. Use y cook van en forma base.","paper":true},
+        {"id":"gvr-55","level":2,"category":"Grammar","question":"No queda ningún pimiento. Elige la frase que coincide.","type":"mc","answer":"There aren't any peppers.","accepted":[],"explanation":"Aren't any + contable plural expresa cantidad cero.","options":["There aren't any peppers.","There are a few peppers.","There is a little pepper."]},
+        {"id":"gvr-56","level":2,"category":"Grammar","question":"«There is ___ rice, but only two carrots.» (mucho). Usa lot o lots.","type":"text","answer":"a lot of","accepted":["lots of"],"explanation":"A lot of y lots of pueden acompañar al incontable rice."},
+        {"id":"gvr-57","level":2,"category":"Grammar","question":"Corrige solo la palabra errónea: «Did Sam used to drink coffee?»","type":"text","answer":"use","accepted":[],"explanation":"El auxiliar Did ya marca pasado; escribimos use sin -d."},
+        {"id":"gvr-58","level":2,"category":"Grammar","question":"Antes no comían fruta y ahora sí. ¿Qué frase lo expresa?","type":"mc","answer":"They didn't use to eat fruit, but now they do.","accepted":[],"explanation":"Didn't use to indica el hábito negativo anterior y now el cambio.","options":["They didn't use to eat fruit, but now they do.","They used to eat fruit, but now they don't.","They never eat fruit."]},
+        {"id":"gvr-59","level":2,"category":"Grammar","question":"«How ___ eggs and how ___ milk do we need?» Escribe los dos vocablos en orden, separados por un espacio.","type":"text","answer":"many much","accepted":[],"explanation":"Eggs es contable plural: many. Milk es incontable: much."},
+        {"id":"gvr-60","level":2,"category":"Grammar","question":"Elige la frase correcta para una receta.","type":"mc","answer":"Add a pinch of salt and a spoonful of sugar.","accepted":[],"explanation":"Pinch y spoonful son medidas contables seguidas de of.","options":["Add a pinch of salt and a spoonful of sugar.","Add a salt and many sugar.","Add a few salt and a little eggs."]},
+        {"id":"gvr-61","level":2,"category":"Grammar","question":"Corrige la frase completa: «There are a little grapes.»","type":"text","answer":"There are a few grapes.","accepted":[],"explanation":"Grapes es contable plural: conserva are y cambia a little por a few.","paper":true},
+        {"id":"gvr-62","level":2,"category":"Grammar","question":"¿Qué pregunta es una oferta educada de comida?","type":"mc","answer":"Would you like some soup?","accepted":[],"explanation":"En ofertas usamos some aunque la frase sea interrogativa.","options":["Would you like some soup?","How many soup is there?","Did you used to soup?"]},
+        {"id":"gvr-63","level":2,"category":"Grammar","question":"«She used to ___ pancakes, but now she buys them.» (make).","type":"text","answer":"make","accepted":[],"explanation":"Used to necesita el verbo base make, no made ni makes."},
+        {"id":"gvr-64","level":2,"category":"Grammar","question":"¿Cuál es la forma negativa de «He used to order soup»?","type":"mc","answer":"He didn't use to order soup.","accepted":[],"explanation":"La negativa se construye con didn't + use to + order.","options":["He didn't use to order soup.","He didn't used to order soup.","He doesn't used to order soup."]},
+        {"id":"gvr-65","level":2,"category":"Grammar","question":"Reescribe en afirmativa de hábito pasado: «We / eat / peaches every summer». Usa used to.","type":"text","answer":"We used to eat peaches every summer.","accepted":[],"explanation":"We + used to + eat conserva el verbo base y señala una costumbre anterior.","paper":true},
+        {"id":"gvr-66","level":2,"category":"Grammar","question":"«There ___ a lot of honey and there ___ a few peaches.» Escribe is/are en orden, separados por un espacio.","type":"text","answer":"is are","accepted":[],"explanation":"Honey es incontable: is. Peaches es plural: are."},
+        {"id":"gvr-67","level":2,"category":"Grammar","question":"Elige la pregunta sobre cantidad de cereales, sin contar cajas.","type":"mc","answer":"How much cereal is there?","accepted":[],"explanation":"Cereal se trata como incontable; sin boxes usamos much e is.","options":["How much cereal is there?","How many cereal are there?","How few cereal is there?"]},
+        {"id":"gvr-68","level":2,"category":"Grammar","question":"Escribe la pregunta completa para saber cuántas sandías hay. Usa How many y there.","type":"text","answer":"How many watermelons are there?","accepted":[],"explanation":"How many + watermelons + are there porque contamos sandías enteras.","paper":true},
+        {"id":"gvr-69","level":2,"category":"Grammar","question":"«I didn't use to ___ spicy food.» (like).","type":"text","answer":"like","accepted":[],"explanation":"Después de didn't use to, el verbo también va en forma base."},
+        {"id":"gvr-70","level":2,"category":"Grammar","question":"¿Qué frase NO contiene un error?","type":"mc","answer":"We used to cook, but we didn't use to bake.","accepted":[],"explanation":"Afirmativa used to; negativa didn't use to, sin -d en use.","options":["We used to cook, but we didn't use to bake.","We use to cooked every week.","We didn't used to cooking."]},
+        {"id":"gvr-71","level":2,"category":"Vocabulary","question":"Mira el limón, número 4 de la página izquierda sobre los sentidos. ¿Qué sabor representa?","type":"mc","answer":"Sour","accepted":[],"explanation":"El limón representa sour, ácido, no sweet.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181049.png","alt":"Alimentos y cinco sabores en la página izquierda; comida canadiense y estructura de una reseña a la derecha."},"options":["Sour","Salty","Sweet"]},
+        {"id":"gvr-72","level":2,"category":"Vocabulary","question":"Mira las patatas fritas, número 1 de la página izquierda sobre los sentidos. Escribe su sabor en inglés (salado).","type":"text","answer":"salty","accepted":[],"explanation":"Salty significa salado y describe normalmente las patatas fritas.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181049.png","alt":"Alimentos y cinco sabores en la página izquierda; comida canadiense y estructura de una reseña a la derecha."}},
+        {"id":"gvr-73","level":2,"category":"Vocabulary","question":"Mira la guindilla, número 3 de la página izquierda sobre los sentidos. ¿Qué adjetivo describe su sabor picante?","type":"mc","answer":"Spicy","accepted":[],"explanation":"Spicy significa picante; sour significa ácido.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181049.png","alt":"Alimentos y cinco sabores en la página izquierda; comida canadiense y estructura de una reseña a la derecha."},"options":["Spicy","Sour","Sweet"]},
+        {"id":"gvr-74","level":2,"category":"Vocabulary","question":"Mira el café, número 5 de la página izquierda sobre los sentidos. Escribe su sabor sin azúcar (amargo).","type":"text","answer":"bitter","accepted":[],"explanation":"Bitter significa amargo, como el café sin azúcar.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181049.png","alt":"Alimentos y cinco sabores en la página izquierda; comida canadiense y estructura de una reseña a la derecha."}},
+        {"id":"gvr-75","level":2,"category":"Vocabulary","question":"Mira la rosquilla, número 2 de la página izquierda sobre los sentidos. ¿Qué sabor representa?","type":"mc","answer":"Sweet","accepted":[],"explanation":"Sweet es dulce, como una rosquilla azucarada.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181049.png","alt":"Alimentos y cinco sabores en la página izquierda; comida canadiense y estructura de una reseña a la derecha."},"options":["Sweet","Salty","Bitter"]},
+        {"id":"gvr-76","level":2,"category":"Vocabulary","question":"Necesitas medir la masa de la harina antes de cocinar. Escribe el verbo inglés: ¿mix, weigh o pour?","type":"text","answer":"weigh","accepted":[],"explanation":"Weigh mide la masa; mix mezcla y pour vierte."},
+        {"id":"gvr-77","level":2,"category":"Vocabulary","question":"Mira las fotografías de comida de EE. UU. ¿Qué plato aparece a la izquierda con salchichas en pan?","type":"mc","answer":"Hot dogs","accepted":[],"explanation":"La foto de la izquierda muestra hot dogs: salchichas servidas en pan.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181120.png","alt":"Fotografías de platos de Estados Unidos: perritos calientes, jambalaya, tomates verdes fritos, crema de cacahuete, galletas y tarta."},"options":["Hot dogs","Key lime pie","Peanut butter"]},
+        {"id":"gvr-78","level":2,"category":"Vocabulary","question":"Mira las fotografías de EE. UU. Escribe el nombre inglés del alimento de cacahuete en la parte superior (dos palabras).","type":"text","answer":"peanut butter","accepted":[],"explanation":"Peanut butter es la crema de cacahuete, no una galleta.","image":{"src":"img/ingles/unit3/Captura de pantalla 2026-12-04 181120.png","alt":"Fotografías de platos de Estados Unidos: perritos calientes, jambalaya, tomates verdes fritos, crema de cacahuete, galletas y tarta."}},
+        {"id":"gvr-79","level":2,"category":"Vocabulary","question":"Un camarero pregunta «Are you ready to order?». ¿Qué quiere saber?","type":"mc","answer":"Whether you have chosen your food","accepted":[],"explanation":"Ready to order pregunta si ya sabes qué vas a pedir.","options":["Whether you have chosen your food","Whether you can cook","Whether you have paid"]},
+        {"id":"gvr-80","level":2,"category":"Vocabulary","question":"Tras terminar de comer quieres pagar. Escribe la palabra inglesa que completa «Could we have the ___, please?»","type":"text","answer":"bill","accepted":["check"],"explanation":"Bill es la cuenta en inglés británico; check también se usa en EE. UU."},
+        {"id":"gvr-81","level":2,"category":"Reading","question":"How many peppers should you buy? Escribe el número.","type":"text","answer":"4","accepted":["four"],"explanation":"Se necesitan seis y ya hay dos: hay que comprar cuatro.","passage":"Message from Dad: We need six peppers for tonight's meal. There are two in the fridge. We also need a little rice, but the cupboard has a full bag, so don't buy any. Please get enough peppers and one cucumber."},
+        {"id":"gvr-82","level":2,"category":"Reading","question":"Why is rice not on the shopping list?","type":"mc","answer":"There is already a full bag.","accepted":[],"explanation":"Aunque hace falta arroz para cocinar, ya hay una bolsa llena.","passage":"Message from Dad: We need six peppers for tonight's meal. There are two in the fridge. We also need a little rice, but the cupboard has a full bag, so don't buy any. Please get enough peppers and one cucumber.","options":["There is already a full bag.","Nobody likes rice.","They need six bags."]},
+        {"id":"gvr-83","level":2,"category":"Reading","question":"Which list follows all Dad's instructions?","type":"mc","answer":"Four peppers and one cucumber","accepted":[],"explanation":"Completa los seis pimientos con cuatro nuevos y añade un pepino; no compres arroz.","passage":"Message from Dad: We need six peppers for tonight's meal. There are two in the fridge. We also need a little rice, but the cupboard has a full bag, so don't buy any. Please get enough peppers and one cucumber.","options":["Four peppers and one cucumber","Six peppers and rice","Two peppers and two cucumbers"]},
+        {"id":"gvr-84","level":2,"category":"Reading","question":"Write the English word in the message meaning «armario de cocina».","type":"text","answer":"cupboard","accepted":[],"explanation":"Cupboard es el armario donde se guarda la bolsa de arroz.","passage":"Message from Dad: We need six peppers for tonight's meal. There are two in the fridge. We also need a little rice, but the cupboard has a full bag, so don't buy any. Please get enough peppers and one cucumber."},
+        {"id":"gvr-85","level":2,"category":"Reading","question":"What went wrong with the first pancake?","type":"mc","answer":"It was cold.","accepted":[],"explanation":"La reseña distingue entre la sopa caliente y la tortita fría.","passage":"Meadow Café review: I visited on Saturday with my cousin. I had vegetable soup, then a pancake with peaches. The soup was hot and tasty, but the pancake was cold. The waiter apologised and brought a warm one. I recommend the café because the staff solved the problem kindly.","options":["It was cold.","It had no peaches.","It was too salty."]},
+        {"id":"gvr-86","level":2,"category":"Reading","question":"Who went with the writer? Copia las dos palabras después de «with».","type":"text","answer":"my cousin","accepted":[],"explanation":"La frase I visited ... with my cousin identifica al acompañante.","passage":"Meadow Café review: I visited on Saturday with my cousin. I had vegetable soup, then a pancake with peaches. The soup was hot and tasty, but the pancake was cold. The waiter apologised and brought a warm one. I recommend the café because the staff solved the problem kindly."},
+        {"id":"gvr-87","level":2,"category":"Reading","question":"Why does the writer still recommend the café?","type":"mc","answer":"The staff solved the problem kindly.","accepted":[],"explanation":"La recomendación se basa en cómo resolvieron el problema, no en que todo saliera perfecto.","passage":"Meadow Café review: I visited on Saturday with my cousin. I had vegetable soup, then a pancake with peaches. The soup was hot and tasty, but the pancake was cold. The waiter apologised and brought a warm one. I recommend the café because the staff solved the problem kindly.","options":["The staff solved the problem kindly.","Everything was free.","There were no problems."]},
+        {"id":"gvr-88","level":2,"category":"Reading","question":"What did the writer eat before the pancake?","type":"mc","answer":"Vegetable soup","accepted":[],"explanation":"I had vegetable soup, then a pancake marca el orden de los platos.","passage":"Meadow Café review: I visited on Saturday with my cousin. I had vegetable soup, then a pancake with peaches. The soup was hot and tasty, but the pancake was cold. The waiter apologised and brought a warm one. I recommend the café because the staff solved the problem kindly.","options":["Vegetable soup","Ice cream","A cheese sandwich"]},
+        {"id":"gvr-89","level":2,"category":"Reading","question":"Which habit belongs to Maya's past?","type":"mc","answer":"Choosing sweet snacks","accepted":[],"explanation":"Used to choose marca la costumbre anterior; la ensalada es actual.","passage":"When Maya was younger, she used to choose sweet snacks and she didn't use to help in the kitchen. Now she cooks a simple salad with her dad every Sunday. They use a few tomatoes, a cucumber and a little oil. An adult uses the sharp knife. Maya's favourite part is mixing everything.","options":["Choosing sweet snacks","Cooking salad every Sunday","Using the sharp knife"]},
+        {"id":"gvr-90","level":2,"category":"Reading","question":"On which day does Maya cook now? Escribe el día.","type":"text","answer":"Sunday","accepted":[],"explanation":"Every Sunday da el día de la costumbre actual.","passage":"When Maya was younger, she used to choose sweet snacks and she didn't use to help in the kitchen. Now she cooks a simple salad with her dad every Sunday. They use a few tomatoes, a cucumber and a little oil. An adult uses the sharp knife. Maya's favourite part is mixing everything."},
+        {"id":"gvr-91","level":2,"category":"Reading","question":"Who uses the sharp knife?","type":"mc","answer":"An adult","accepted":[],"explanation":"El texto reserva expresamente el cuchillo afilado a un adulto.","passage":"When Maya was younger, she used to choose sweet snacks and she didn't use to help in the kitchen. Now she cooks a simple salad with her dad every Sunday. They use a few tomatoes, a cucumber and a little oil. An adult uses the sharp knife. Maya's favourite part is mixing everything.","options":["An adult","Maya alone","Nobody"]},
+        {"id":"gvr-92","level":2,"category":"Reading","question":"Copy the English verb for Maya's favourite action (the -ing form).","type":"text","answer":"mixing","accepted":[],"explanation":"La última frase dice mixing everything. La forma solicitada es mixing.","passage":"When Maya was younger, she used to choose sweet snacks and she didn't use to help in the kitchen. Now she cooks a simple salad with her dad every Sunday. They use a few tomatoes, a cucumber and a little oil. An adult uses the sharp knife. Maya's favourite part is mixing everything."},
+        {"id":"gvr-93","level":2,"category":"Reading","question":"Can you watch a cooking demonstration at 3:30 p.m.?","type":"mc","answer":"No, demonstrations start at 4 p.m.","accepted":[],"explanation":"La feria ya está abierta a las 3:30, pero las demostraciones aún no.","passage":"Food fair notice: The school fair is on Wednesday from 3 p.m. to 6 p.m. Cooking demonstrations start at 4 p.m. Entry is free, but food costs £2 per plate. Bring your own cup for free water. Children must stay with an adult during demonstrations.","options":["No, demonstrations start at 4 p.m.","Yes, they start at 3 p.m.","No, the fair is closed all day."]},
+        {"id":"gvr-94","level":2,"category":"Reading","question":"How much do two plates cost? Escribe solo el número.","type":"text","answer":"4","accepted":["four"],"explanation":"Cada plato cuesta £2; dos platos cuestan £4. La entrada es gratuita.","passage":"Food fair notice: The school fair is on Wednesday from 3 p.m. to 6 p.m. Cooking demonstrations start at 4 p.m. Entry is free, but food costs £2 per plate. Bring your own cup for free water. Children must stay with an adult during demonstrations."},
+        {"id":"gvr-95","level":2,"category":"Reading","question":"What should visitors bring for water?","type":"mc","answer":"Their own cup","accepted":[],"explanation":"Bring your own cup indica el recipiente necesario para el agua.","passage":"Food fair notice: The school fair is on Wednesday from 3 p.m. to 6 p.m. Cooking demonstrations start at 4 p.m. Entry is free, but food costs £2 per plate. Bring your own cup for free water. Children must stay with an adult during demonstrations.","options":["Their own cup","Their own pan","A bag of rice"]},
+        {"id":"gvr-96","level":2,"category":"Reading","question":"On which day is the fair? Escribe el día.","type":"text","answer":"Wednesday","accepted":[],"explanation":"The school fair is on Wednesday proporciona el día.","passage":"Food fair notice: The school fair is on Wednesday from 3 p.m. to 6 p.m. Cooking demonstrations start at 4 p.m. Entry is free, but food costs £2 per plate. Bring your own cup for free water. Children must stay with an adult during demonstrations."},
+        {"id":"gvr-97","level":2,"category":"Reading","question":"How many strawberries are needed for four people? Escribe el número.","type":"text","answer":"8","accepted":["eight"],"explanation":"La receta usa cuatro fresas para dos personas. Para cuatro, duplica: ocho.","passage":"Cold fruit dessert for two: Use one banana, four strawberries and a little yoghurt. Wash the strawberries first. Ask an adult to cut all the fruit. Put the pieces into two bowls, add yoghurt and mix gently. There isn't any honey in this recipe. If you make it for four people, double every ingredient."},
+        {"id":"gvr-98","level":2,"category":"Reading","question":"Which ingredient must NOT be added?","type":"mc","answer":"Honey","accepted":[],"explanation":"There isn't any honey excluye la miel de esta receta.","passage":"Cold fruit dessert for two: Use one banana, four strawberries and a little yoghurt. Wash the strawberries first. Ask an adult to cut all the fruit. Put the pieces into two bowls, add yoghurt and mix gently. There isn't any honey in this recipe. If you make it for four people, double every ingredient.","options":["Honey","Yoghurt","Banana"]},
+        {"id":"gvr-99","level":2,"category":"Reading","question":"What happens immediately before mixing?","type":"mc","answer":"Add yoghurt.","accepted":[],"explanation":"En la secuencia, add yoghurt precede a mix gently.","passage":"Cold fruit dessert for two: Use one banana, four strawberries and a little yoghurt. Wash the strawberries first. Ask an adult to cut all the fruit. Put the pieces into two bowls, add yoghurt and mix gently. There isn't any honey in this recipe. If you make it for four people, double every ingredient.","options":["Add yoghurt.","Wash the strawberries.","Ask an adult to cut the fruit."]},
+        {"id":"gvr-100","level":2,"category":"Reading","question":"Copy the word that means «duplicar».","type":"text","answer":"double","accepted":[],"explanation":"Double every ingredient pide multiplicar por dos cada cantidad.","passage":"Cold fruit dessert for two: Use one banana, four strawberries and a little yoghurt. Wash the strawberries first. Ask an adult to cut all the fruit. Put the pieces into two bowls, add yoghurt and mix gently. There isn't any honey in this recipe. If you make it for four people, double every ingredient."}
+      ];
+
+      const form = document.getElementById("examForm");
+      const audioStatus = document.getElementById("audioStatus");
+      const speechAvailable = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+      let questionsData = [];
+      let startTime = 0;
+      let timerInterval = null;
+      let examGraded = false;
+      let activeUtterance = null;
+
+      function shuffle(items) {
+        const result = [...items];
+        for (let index = result.length - 1; index > 0; index--) {
+          const other = Math.floor(Math.random() * (index + 1));
+          [result[index], result[other]] = [result[other], result[index]];
+        }
+        return result;
+      }
+
+      function selectExamQuestions() {
+        const selected = config.quotas.flatMap((quotas, index) => {
+          const level = index + 1;
+          return shuffle(Object.entries(quotas).flatMap(([category, count]) =>
+            shuffle(questionBank.filter(q => q.level === level && q.category === category)).slice(0, count)
+          ));
+        });
+        if (questionsData.length && selected.every(q => questionsData.some(previous => previous.id === q.id))) {
+          const current = selected[0];
+          selected[0] = questionBank.find(q => q.level === current.level && q.category === current.category && !selected.some(item => item.id === q.id));
+        }
+        return selected.map((q, index) => ({ ...q, displayId: index + 1 }));
+      }
+
+      function updateTimer() {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        const minutes = String(Math.floor(elapsed / 60)).padStart(2, "0");
+        const seconds = String(elapsed % 60).padStart(2, "0");
+        document.getElementById("timer").textContent = "⏱️ " + minutes + ":" + seconds;
+      }
+
+      function normalizeAnswer(value) {
+        return value.normalize("NFC").replace(/[’‘]/g, "'").replace(/,/g, "").trim().toLocaleLowerCase("en").replace(/\s+/g, " ").replace(/[.!?]+$/, "");
+      }
+
+      function isCorrectAnswer(question, response) {
+        if (!response.trim()) return false;
+        if (question.type === "mc") return response === String(question.options.indexOf(question.answer));
+        return [question.answer, ...question.accepted].some(answer => normalizeAnswer(answer) === normalizeAnswer(response));
+      }
+
+      function stopAudio() {
+        activeUtterance = null;
+        if (speechAvailable) window.speechSynthesis.cancel();
+      }
+
+      function playAudio(question) {
+        stopAudio();
+        if (!speechAvailable) {
+          audioStatus.textContent = "Audio no disponible: abre esta prueba en un navegador con síntesis de voz y una voz inglesa instalada. No se muestran transcripciones hasta entregar.";
+          return;
+        }
+        const utterance = new SpeechSynthesisUtterance(question.audio);
+        activeUtterance = utterance;
+        utterance.lang = "en-GB";
+        utterance.rate = Number(document.getElementById("audioRate").value);
+        const voices = window.speechSynthesis.getVoices();
+        const voice = voices.find(item => item.lang.toLowerCase() === "en-gb")
+          || voices.find(item => item.lang.toLowerCase().startsWith("en"));
+        if (voice) utterance.voice = voice;
+        utterance.onend = () => {
+          if (activeUtterance !== utterance) return;
+          activeUtterance = null;
+          audioStatus.textContent = "Audio terminado. Puedes escucharlo de nuevo.";
+        };
+        utterance.onerror = event => {
+          if (activeUtterance !== utterance) return;
+          activeUtterance = null;
+          audioStatus.textContent = "No se ha podido reproducir el audio (" + event.error + "). Comprueba la voz inglesa y los permisos del navegador y vuelve a pulsar Escuchar.";
+        };
+        audioStatus.textContent = "Reproduciendo pregunta " + question.displayId + "…";
+        window.speechSynthesis.speak(utterance);
+      }
+
+      function element(tag, text, className) {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+      }
+
+      function makeFigure(image) {
+        const figure = element("figure", undefined, "question-image");
+        const link = document.createElement("a");
+        link.href = image.src;
+        link.target = "_blank";
+        link.rel = "noopener";
+        const img = document.createElement("img");
+        img.src = image.src;
+        img.alt = image.alt;
+        img.loading = "lazy";
+        link.append(img, element("span", "Ampliar imagen (nueva pestaña)"));
+        figure.append(link, element("figcaption", image.alt));
+        return figure;
+      }
+
+      function createQuestionCard(question) {
+        const card = element("fieldset", undefined, "question-card");
+        card.dataset.questionId = question.id;
+        card.append(element("legend", question.displayId + ". " + question.question));
+        card.append(element("div", question.category + " · " + (question.level === 1 ? "Fácil / medio" : "Medio / alto"), "skill"));
+        if (question.passage) {
+          const passage = element("blockquote", question.passage);
+          passage.lang = "en";
+          card.append(passage);
+        }
+        if (question.audio) {
+          const button = element("button", "🔊 Escuchar pregunta " + question.displayId, "audio-button");
+          button.type = "button";
+          button.disabled = !speechAvailable;
+          button.addEventListener("click", () => playAudio(question));
+          card.append(button);
+        }
+        if (question.image) card.append(makeFigure(question.image));
+        if (question.paper) card.append(element("p", "📄 Requiere desarrollo en papel: prepara la frase y escribe aquí la respuesta final.", "paper-notice"));
+        if (question.type === "mc") {
+          const group = element("div", undefined, "options-group");
+          shuffle(question.options.map((text, index) => ({ text, index }))).forEach(option => {
+            const label = element("label", undefined, "option-label");
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = "q_" + question.displayId;
+            input.value = String(option.index);
+            const text = element("span", option.text);
+            text.lang = "en";
+            label.append(input, text);
+            group.append(label);
+          });
+          card.append(group);
+        } else {
+          const label = element("label", "Respuesta en inglés:", "answer-label");
+          label.htmlFor = "answer_" + question.displayId;
+          const input = document.createElement("input");
+          input.type = "text";
+          input.id = label.htmlFor;
+          input.name = "q_" + question.displayId;
+          input.className = "answer-input";
+          input.lang = "en";
+          input.autocomplete = "off";
+          input.spellcheck = false;
+          input.autocapitalize = "none";
+          card.append(label, input);
+        }
+        return card;
+      }
+
+      function responseFor(question) {
+        const name = "q_" + question.displayId;
+        const selected = form.querySelector('input[name="' + name + '"]:checked');
+        const text = form.querySelector('input[name="' + name + '"][type="text"]');
+        return selected?.value ?? text?.value ?? "";
+      }
+
+      function gradeExam() {
+        if (examGraded) return;
+        examGraded = true;
+        clearInterval(timerInterval);
+        updateTimer();
+        stopAudio();
+        if (audioStatus) audioStatus.textContent = "";
+        let score = 0;
+        const byCategory = {};
+        const details = document.getElementById("resultDetails");
+        details.replaceChildren();
+        questionsData.forEach(question => {
+          const response = responseFor(question);
+          const correct = isCorrectAnswer(question, response);
+          if (correct) score++;
+          byCategory[question.category] ??= { correct: 0, total: 0 };
+          byCategory[question.category].total++;
+          if (correct) byCategory[question.category].correct++;
+          const result = element("article", undefined, "result-item " + (correct ? "correct" : "incorrect"));
+          result.append(element("h3", "Pregunta " + question.displayId + " · " + question.category + (correct ? " · Correcta" : " · Revisa tu respuesta")));
+          result.append(element("p", question.question));
+          const displayResponse = question.type === "mc" ? question.options[Number(response)] : response.trim();
+          result.append(element("p", "Tu respuesta: " + (response.trim() ? displayResponse : "(Sin responder)")));
+          result.append(element("p", "Respuesta correcta: " + [question.answer, ...question.accepted].join(" / ")));
+          result.append(element("p", "💡 " + question.explanation, "steps"));
+          if (question.audio) {
+            const transcript = element("blockquote", question.audio);
+            transcript.lang = "en";
+            result.append(element("strong", "Transcripción del audio:"), transcript);
+          }
+          details.append(result);
+        });
+        document.getElementById("finalScore").textContent = ((score / 50) * 10).toFixed(2) + " / 10";
+        document.getElementById("detailScoreText").textContent = score + " aciertos de 50. Sin penalización por errores. Nota de los ejercicios autocorregibles.";
+        document.getElementById("timeTakenText").textContent = "Tiempo total: " + document.getElementById("timer").textContent.replace("⏱️ ", "");
+        const categories = document.getElementById("categoryResults");
+        categories.replaceChildren(...Object.entries(byCategory).map(([name, count]) =>
+          element("p", name + ": " + count.correct + "/" + count.total, "category-result")));
+        form.querySelectorAll("input, textarea, select").forEach(input => { input.disabled = true; });
+        const rate = document.getElementById("audioRate");
+        if (rate) rate.disabled = true;
+        document.getElementById("resultsSummary").hidden = false;
+        document.getElementById("resultsSummary").style.display = "block";
+        document.getElementById("submitButton").hidden = true;
+        document.getElementById("resetButton").hidden = false;
+        document.getElementById("references").hidden = false;
+        const rubric = document.getElementById("writingRubric");
+        if (rubric) rubric.hidden = false;
+        document.getElementById("resultsSummary").focus();
+        document.getElementById("resultsSummary").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function resetExam() {
+        clearInterval(timerInterval);
+        stopAudio();
+        examGraded = false;
+        questionsData = selectExamQuestions();
+        document.getElementById("block1").replaceChildren(...questionsData.slice(0, 25).map(createQuestionCard));
+        document.getElementById("block2").replaceChildren(...questionsData.slice(25).map(createQuestionCard));
+        document.getElementById("resultsSummary").hidden = true;
+        document.getElementById("resultsSummary").style.display = "none";
+        document.getElementById("resultDetails").replaceChildren();
+        document.getElementById("categoryResults").replaceChildren();
+        document.getElementById("references").hidden = true;
+        document.getElementById("submitButton").hidden = false;
+        document.getElementById("resetButton").hidden = true;
+        const draft = document.getElementById("writingDraft");
+        if (draft) {
+          draft.value = "";
+          draft.disabled = false;
+          document.getElementById("wordCount").textContent = "0 palabras · no puntúa automáticamente";
+          document.getElementById("writingRubric").hidden = true;
+        }
+        const rate = document.getElementById("audioRate");
+        if (rate) rate.disabled = false;
+        if (audioStatus) audioStatus.textContent = speechAvailable ? "" : "Audio no disponible. Necesitas un navegador con síntesis de voz y una voz inglesa instalada para hacer Listening.";
+        startTime = Date.now();
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 1000);
+      }
+
+      form.addEventListener("submit", event => event.preventDefault());
+      document.getElementById("submitButton").addEventListener("click", gradeExam);
+      document.getElementById("resetButton").addEventListener("click", () => { resetExam(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      document.getElementById("stopAudio")?.addEventListener("click", () => { stopAudio(); audioStatus.textContent = "Audio detenido."; });
+      document.getElementById("writingDraft")?.addEventListener("input", event => {
+        const text = event.target.value.trim();
+        const count = text ? text.split(/\s+/).length : 0;
+        document.getElementById("wordCount").textContent = count + " palabras · no puntúa automáticamente";
+      });
+      window.addEventListener("pagehide", stopAudio);
+      resetExam();
+
+    </script>
+  </body>
+</html>
