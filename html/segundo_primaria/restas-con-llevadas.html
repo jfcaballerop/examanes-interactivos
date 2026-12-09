@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restas con llevadas · 2.º de Primaria</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf7f7; color: #18343e; font: 1.125rem/1.5 system-ui, sans-serif; }
+    header { position: sticky; top: 0; background: #124652; color: white; z-index: 1; }
+    .wrap, main { width: min(100% - 2rem, 48rem); margin: auto; }
+    .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding: .5rem 0; }
+    header a { color: white; display: inline-flex; min-height: 44px; align-items: center; }
+    header strong { font-variant-numeric: tabular-nums; }
+    main { padding: 1rem 0 3rem; }
+    h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.15; }
+    h2 { font-size: 1.25rem; }
+    article, #summary, details { padding: 1rem; margin: 1rem 0; border: 1px solid #afcbcf; border-radius: .75rem; background: white; }
+    article h2, #summary h2 { margin: 0 0 .5rem; }
+    #summary { scroll-margin-top: 7rem; }
+    label { display: block; margin: .4rem 0; }
+    legend { font-weight: 650; }
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .choice { display: flex; align-items: center; gap: .6rem; padding: .5rem .75rem; min-height: 44px; border: 1px solid #afcbcf; border-radius: .5rem; }
+    input, button { font: inherit; }
+    input[type="radio"] { width: 1.25rem; height: 1.25rem; accent-color: #075969; }
+    input[type="text"] { width: 9rem; min-height: 44px; padding: .35rem .6rem; border: 1px solid #527880; border-radius: .4rem; }
+    input:disabled { opacity: 1; color: #18343e; }
+    button { min-height: 44px; padding: .6rem 1rem; border: 0; border-radius: .45rem; color: white; background: #075969; cursor: pointer; }
+    :focus-visible { outline: 3px solid #b36100; outline-offset: 3px; }
+    .feedback { padding: .75rem; border-radius: .4rem; background: #fce8e7; color: #70251e; }
+    .feedback.correct { background: #e1f4e8; color: #1b5236; }
+    .feedback p { margin: .35rem 0; }
+    summary { cursor: pointer; font-weight: 650; }
+    details img { display: block; max-width: 100%; height: auto; margin: .75rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="../../index.html#segundo">⬅️ Volver al índice principal</a>
+      <span>Restas con llevadas</span>
+      <strong id="timer" role="timer" aria-label="Tiempo transcurrido">⏱️ 00:00</strong>
+    </div>
+  </header>
+  <main>
+    <h1>Restas con llevadas</h1>
+    <p>Matemáticas · 2.º de Primaria · Unidad 3 «Una visita al acuario»</p>
+    <p>Prepara papel y lápiz. Responde a las 50 preguntas y pulsa «Entregar y corregir examen» al terminar.</p>
+    <details>
+      <summary>Recordar cómo se cambia una decena</summary>
+      <img src="../../img/segundo_primaria/mates/unit3/cambio-decena.png" width="640" height="180"
+        alt="Una barra de una decena se cambia por diez fichas sueltas de una unidad.">
+      <p>Si te faltan unidades para restar, cambia una decena por diez unidades. Después, resta las unidades y luego las decenas.</p>
+    </details>
+    <section id="summary" tabindex="-1" hidden></section>
+    <form id="exam">
+      <div id="questions"></div>
+      <button id="submit-exam" type="submit">📄 Entregar y corregir examen</button>
+      <button id="restart" type="button" hidden>🔄 Reiniciar examen (nuevas preguntas)</button>
+    </form>
+  </main>
+  <script>
+    const form = document.querySelector('#exam');
+    const questions = document.querySelector('#questions');
+    const timer = document.querySelector('#timer');
+    const summary = document.querySelector('#summary');
+    const submitButton = document.querySelector('#submit-exam');
+    const restartButton = document.querySelector('#restart');
+    const objects = ['pegatinas', 'conchas', 'canicas', 'tarjetas', 'fichas'];
+
+    function makeBank() {
+      return Array.from({ length: 100 }, (_, id) => {
+        const block = id < 50 ? 1 : 2;
+        const index = id % 50;
+        const ones = index % 5;
+        const tens = 4 + Math.floor(index / 10);
+        const removedOnes = ones + block + Math.floor(index / 5) % 2;
+        const removedTens = block === 1 ? Math.floor(index / 5) % 2 + 1 : tens - 2;
+        const total = tens * 10 + ones;
+        const removed = removedTens * 10 + removedOnes;
+        const result = total - removed;
+        const object = objects[Math.floor(index / 5) % objects.length];
+        const explanation = `En ${total}, cambia 1 decena por 10 unidades. Quedan ${tens - 1} decenas y ${ones + 10} unidades. ` +
+          `Resta las unidades (${ones + 10} − ${removedOnes} = ${(ones + 10) - removedOnes}) y luego las decenas (${tens - 1} − ${removedTens} = ${tens - 1 - removedTens}). `;
+        if (block === 1 && ones === Math.floor(index / 10)) {
+          return {
+            id, block, prompt: `En ${total} − ${removed}, ¿cuántas unidades tienes después de cambiar 1 decena?`,
+            answer: String(ones + 10), options: [ones, ones + 10, ones + 1].map(String),
+            explanation: `Una decena son 10 unidades. ${ones} + 10 = ${ones + 10} unidades.`
+          };
+        }
+        if (block === 2 && index % 5 < 3) {
+          const prompts = [
+            `Marta tenía ${total} ${object}. Regaló ${removed}. ¿Cuántas le quedan?`,
+            `Una caja tiene ${total} ${object} y otra tiene ${removed}. ¿Cuántas más tiene la primera?`,
+            `Hay ${total} ${object}. Ya hemos guardado ${removed}. ¿Cuántas faltan por guardar?`
+          ];
+          return {
+            id, block, prompt: prompts[index % 5], answer: String(result),
+            explanation: `Para resolver el problema, resta ${removed} a ${total}. ${explanation} El resultado es ${result} ${object}.`
+          };
+        }
+        return {
+          id, block, prompt: block === 1 ? `Calcula ${total} − ${removed}.` : `Completa ${removed} + ___ = ${total}.`,
+          answer: String(result),
+          explanation: (block === 2 ? `Para encontrar el número que falta, calcula ${total} − ${removed}. ` : '') +
+            explanation + `El resultado es ${result}.`
+        };
+      });
+    }
+
+    function shuffle(items) {
+      const copy = [...items];
+      for (let index = copy.length - 1; index > 0; index--) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [copy[index], copy[other]] = [copy[other], copy[index]];
+      }
+      return copy;
+    }
+
+    const bank = makeBank();
+    let active = [];
+    let selectionKey = '';
+    let startedAt;
+    let clock;
+    let submitted = false;
+
+    function timeText() {
+      const seconds = Math.floor((Date.now() - startedAt) / 1000);
+      return [Math.floor(seconds / 60), seconds % 60].map(value => String(value).padStart(2, '0')).join(':');
+    }
+
+    function updateClock() {
+      timer.textContent = `⏱️ ${timeText()}`;
+    }
+
+    function element(tag, value) {
+      const node = document.createElement(tag);
+      node.textContent = value;
+      return node;
+    }
+
+    function renderQuestion(question, index) {
+      const article = document.createElement('article');
+      const title = `${index + 1}. ${question.prompt}`;
+      const field = `q-${question.id}`;
+      if (question.options) {
+        const fieldset = document.createElement('fieldset');
+        fieldset.append(element('legend', title));
+        for (const option of shuffle(question.options)) {
+          const label = element('label', '');
+          label.className = 'choice';
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = field;
+          input.value = option;
+          label.append(input, document.createTextNode(option));
+          fieldset.append(label);
+        }
+        article.append(fieldset);
+      } else {
+        const label = element('label', title);
+        label.htmlFor = field;
+        const hint = element('p', '📄 Resuelve en papel y escribe aquí solo el resultado.');
+        hint.id = `${field}-hint`;
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.inputMode = 'numeric';
+        input.autocomplete = 'off';
+        input.id = input.name = field;
+        input.setAttribute('aria-describedby', hint.id);
+        article.append(label, hint, input);
+      }
+      return article;
+    }
+
+    function start() {
+      let nextKey;
+      do {
+        active = [1, 2].flatMap(block => shuffle(bank.filter(question => question.block === block)).slice(0, 25));
+        nextKey = active.map(question => question.id).sort((a, b) => a - b).join(',');
+      } while (nextKey === selectionKey);
+      selectionKey = nextKey;
+      questions.replaceChildren(...active.map(renderQuestion));
+      summary.replaceChildren();
+      summary.hidden = true;
+      submitButton.hidden = false;
+      restartButton.hidden = true;
+      submitted = false;
+      clearInterval(clock);
+      startedAt = Date.now();
+      updateClock();
+      clock = setInterval(updateClock, 250);
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (submitted) return;
+      submitted = true;
+      clearInterval(clock);
+      updateClock();
+      const responses = new FormData(form);
+      let correctCount = 0;
+      active.forEach((question, index) => {
+        const response = (responses.get(`q-${question.id}`) ?? '').trim();
+        const correct = /^[0-9]+$/.test(response) && Number(response) === Number(question.answer);
+        correctCount += Number(correct);
+        const feedback = document.createElement('div');
+        feedback.className = correct ? 'feedback correct' : 'feedback';
+        feedback.append(
+          element('strong', correct ? '✓ ¡Correcto!' : '✗ Vamos a repasarlo'),
+          element('p', `Tu respuesta: ${response || 'En blanco'}. Respuesta correcta: ${question.answer}.`),
+          element('p', question.explanation)
+        );
+        questions.children[index].append(feedback);
+      });
+      form.querySelectorAll('input').forEach(input => { input.disabled = true; });
+      submitButton.hidden = true;
+      restartButton.hidden = false;
+      summary.append(
+        element('h2', 'Resultado'),
+        element('p', `${correctCount} de ${active.length} aciertos · Nota: ${(correctCount / active.length * 10).toFixed(2).replace('.', ',')}/10 · Tiempo: ${timer.textContent.slice(3)}`),
+        element('p', 'Revisa la explicación debajo de cada pregunta.')
+      );
+      summary.hidden = false;
+      summary.focus();
+    });
+
+    restartButton.addEventListener('click', () => {
+      start();
+      window.scrollTo(0, 0);
+      document.querySelector('header a').focus({ preventScroll: true });
+    });
+    start();
+  </script>
+</body>
+</html>
