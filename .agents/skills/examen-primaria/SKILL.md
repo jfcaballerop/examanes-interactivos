@@ -5,7 +5,7 @@ description: Crea o adapta exámenes interactivos autocorregibles de Primaria pa
 
 # Exámenes interactivos de Primaria (5.º y 2.º · Comunidad de Madrid)
 
-Esta skill es común a todos los asistentes de IA del proyecto. Las copias de `.github/skills/`, `.agents/skills/` y `chatgpt-skills/` deben ser idénticas: al cambiar una, actualiza las demás y regenera `chatgpt-skills/examen-primaria.zip`.
+Esta skill se mantiene únicamente en `.agents/skills/examen-primaria/`. Tras modificarla, ejecuta `python3 scripts/empaquetar_skills.py` desde la raíz del proyecto para regenerar `chatgpt-skills/examen-primaria.zip`.
 
 ## 1. Identificar el curso
 
