@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sociales · Unidad 2 · 5.º Primaria</title>
+    <style>
+      :root {
+        --primary: #15803d;
+        --primary-dark: #166534;
+        --success: #16a34a;
+        --danger: #dc2626;
+        --bg-body: #f7fdf9;
+        --card-bg: #ffffff;
+        --text-main: #0f172a;
+        --text-muted: #64748b;
+        --border: #cbd5e1;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding-bottom: 60px;
+        background: var(--bg-body);
+        color: var(--text-main);
+        font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 24px;
+        background: #14532d;
+        color: white;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+      }
+      .sticky-header h1 { margin: 0; font-size: 1.1rem; }
+      .timer-badge {
+        flex: 0 0 auto;
+        padding: 6px 16px;
+        border: 1px solid #166534;
+        border-radius: 20px;
+        background: #052e16;
+        color: #86efac;
+        font: 700 1.1rem monospace;
+      }
+      .container { max-width: 860px; margin: 28px auto; padding: 0 16px; }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 16px;
+        padding: 8px 12px;
+        border: 1px solid var(--primary);
+        border-radius: 6px;
+        color: var(--primary-dark);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .back-link:hover, .back-link:focus-visible { background: #dcfce7; }
+      .exam-info {
+        margin-bottom: 22px;
+        padding: 24px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #14532d, #22c55e);
+        color: white;
+      }
+      .exam-info h2 { margin: 0 0 8px; font-size: 1.6rem; }
+      .exam-info p { margin: 0; }
+      .instructions {
+        margin-bottom: 28px;
+        padding: 16px;
+        border-left: 5px solid #22c55e;
+        border-radius: 4px;
+        background: #ecfdf5;
+      }
+      .instructions ul { margin: 8px 0 0; padding-left: 20px; }
+      .section-header {
+        margin: 32px 0 16px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--primary);
+        color: var(--primary-dark);
+        font-size: 1.3rem;
+      }
+      .question-card {
+        margin-bottom: 18px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--card-bg);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .03);
+      }
+      .question-title { margin: 0 0 12px; font-size: 1.05rem; font-weight: 600; }
+      .q-num {
+        display: inline-block;
+        margin-right: 8px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: #dcfce7;
+        color: #166534;
+        font-size: .9rem;
+      }
+      .paper-tag {
+        display: inline-block;
+        margin-bottom: 10px;
+        padding: 2px 10px;
+        border-radius: 12px;
+        background: #fef3c7;
+        color: #92400e;
+        font-size: .8rem;
+        font-weight: 600;
+      }
+      .crop {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        margin: 0 auto 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+      }
+      .crop img { position: absolute; max-width: none; height: auto; display: block; }
+      .options-group { display: flex; flex-direction: column; gap: 10px; }
+      .option-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .option-label:hover { background: #f1f5f9; }
+      .option-label input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--primary); }
+      .text-answer {
+        width: 100%;
+        max-width: 380px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 1rem;
+      }
+      .text-answer:focus { outline: 2px solid #86efac; border-color: var(--primary); }
+      .hint { margin: 6px 0 0; color: var(--text-muted); font-size: .85rem; }
+      input:disabled, .option-label:has(input:disabled) { cursor: not-allowed; opacity: .8; }
+      .submit-section, .results-box {
+        margin-top: 32px;
+        padding: 24px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: white;
+        text-align: center;
+      }
+      .btn {
+        padding: 14px 28px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--primary);
+        color: white;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn:hover, .btn:focus-visible { background: var(--primary-dark); }
+      .btn.restart { background: #2563eb; }
+      .btn.restart:hover, .btn.restart:focus-visible { background: #1d4ed8; }
+      .score { margin: 0 0 6px; font-size: 1.8rem; font-weight: 800; color: var(--primary-dark); }
+      .results-box { text-align: left; }
+      .results-summary { text-align: center; margin-bottom: 20px; }
+      .feedback {
+        margin-bottom: 12px;
+        padding: 12px 16px;
+        border-left: 5px solid;
+        border-radius: 6px;
+      }
+      .feedback p { margin: 4px 0; }
+      .feedback.correct { border-color: var(--success); background: #f0fdf4; }
+      .feedback.incorrect { border-color: var(--danger); background: #fef2f2; }
+      [hidden] { display: none !important; }
+      @media (max-width: 600px) {
+        .sticky-header { padding: 10px 14px; }
+        .sticky-header h1 { font-size: .95rem; }
+        .exam-info h2 { font-size: 1.3rem; }
+        .question-card { padding: 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sticky-header">
+      <h1>🌍 Sociales · Unidad 2</h1>
+      <div class="timer-badge" id="timer" aria-live="off">⏱️ 00:00</div>
+    </header>
+
+    <main class="container">
+      <a class="back-link" href="../../index.html#quinto">⬅️ Volver al Índice Principal</a>
+
+      <section class="exam-info">
+        <h2>El desafío climático en España</h2>
+        <p>5.º de Primaria · Ciencias Sociales · 50 preguntas elegidas al azar de un banco de 100.</p>
+      </section>
+
+      <section class="instructions">
+        <strong>📝 Instrucciones</strong>
+        <ul>
+          <li>Ten a mano <strong>papel y lápiz</strong>: anota los datos de los gráficos y haz las operaciones antes de contestar.</li>
+          <li>Las preguntas de escribir se responden <strong>en español</strong> con una respuesta breve.</li>
+          <li>No verás si aciertas hasta pulsar <strong>«Entregar y Corregir Examen»</strong>. Después, el examen queda bloqueado.</li>
+        </ul>
+      </section>
+
+      <form id="examForm" autocomplete="off" onsubmit="return false;">
+        <h2 class="section-header">Bloque 1 · El clima y la vegetación (1–25)</h2>
+        <div id="block1"></div>
+        <h2 class="section-header">Bloque 2 · Mapas, climogramas y razonamiento (26–50)</h2>
+        <div id="block2"></div>
+      </form>
+
+      <section class="submit-section" id="submitSection">
+        <button type="button" class="btn" id="submitButton">📄 Entregar y Corregir Examen</button>
+      </section>
+
+      <section class="results-box" id="resultsBox" hidden>
+        <div class="results-summary">
+          <p class="score" id="scoreText"></p>
+          <p id="hitsText"></p>
+          <p id="timeText"></p>
+          <button type="button" class="btn restart" id="restartButton">🔄 Reiniciar Examen (Nuevas Preguntas)</button>
+        </div>
+        <h3>Corrección pregunta a pregunta</h3>
+        <div id="feedbackContainer"></div>
+      </section>
+    </main>
+
+    <script>
+      const IMG_DIR = "../../img/quinto_primaria/sociales/unit2/Captura de pantalla 2026-12-13 ";
+      const PAGES = {"102655": {"file": "102655", "W": 1920}, "102440": {"file": "102440", "W": 1920}, "102728": {"file": "102728", "W": 1920}, "102745": {"file": "102745", "W": 1920}, "102804": {"file": "102804", "W": 1920}, "102820": {"file": "102820", "W": 1920}};
+      const CROPS = {"mapa": {"page": "102655", "x": 210, "y": 507, "w": 735, "h": 474, "alt": "Mapa climático de España con leyenda y recuadro de Canarias"}, "brisa": {"page": "102440", "x": 1044, "y": 357, "w": 666, "h": 165, "alt": "Brisas en la costa de día y de noche con flechas del movimiento del aire"}, "relieve": {"page": "102440", "x": 1392, "y": 555, "w": 318, "h": 213, "alt": "Montaña con termómetros a dos alturas y nubes en una ladera"}, "graf": {"page": "102655", "x": 1212, "y": 183, "w": 342, "h": 270, "alt": "Climograma con temperaturas en rojo y lluvias en azul"}, "seco": {"page": "102728", "x": 1269, "y": 198, "w": 243, "h": 201, "alt": "Climograma con precipitaciones muy escasas en los meses centrales"}, "norte": {"page": "102745", "x": 1419, "y": 135, "w": 291, "h": 357, "alt": "Climograma de la costa norte con lluvias mensuales"}, "islas": {"page": "102745", "x": 459, "y": 243, "w": 255, "h": 198, "alt": "Climograma de una localidad canaria"}, "alta": {"page": "102804", "x": 618, "y": 117, "w": 300, "h": 369, "alt": "Climograma con escala de temperatura que incluye valores negativos"}, "pisos": {"page": "102804", "x": 1047, "y": 120, "w": 381, "h": 288, "alt": "Vegetación a distintas alturas en dos laderas de una montaña"}, "agua": {"page": "102820", "x": 1389, "y": 117, "w": 315, "h": 495, "alt": "Dos vistas de las orillas de un embalse"}};
+      const bank = [
+        {"uid": 1, "b": 1, "t": "text", "q": "¿Cómo se llama el conjunto de condiciones atmosféricas habituales de un lugar durante muchos años?", "a": "clima", "why": "Para conocer el clima se comparan datos de muchos años."},
+        {"uid": 2, "b": 1, "t": "mc", "q": "¿Qué describe la frase «Esta tarde habrá tormentas»?", "a": "El tiempo atmosférico", "why": "Se refiere a unas horas concretas.", "opts": ["El tiempo atmosférico", "El clima", "La vegetación"]},
+        {"uid": 3, "b": 1, "t": "mc", "q": "¿Qué dos elementos se representan en un climograma?", "a": "Temperaturas y precipitaciones", "why": "La línea y las barras resumen el calor y el agua caída cada mes.", "opts": ["Temperaturas y precipitaciones", "Altitud y latitud", "Viento y relieve"]},
+        {"uid": 4, "b": 1, "t": "mc", "q": "¿En qué unidad se expresa la temperatura en los climogramas del libro?", "a": "Grados Celsius", "why": "La escala marcada con °C mide la temperatura.", "opts": ["Grados Celsius", "Milímetros", "Kilómetros"]},
+        {"uid": 5, "b": 1, "t": "text", "q": "¿Qué nombre reciben en conjunto la lluvia, la nieve y el granizo?", "a": "precipitaciones", "why": "Son formas de agua que caen de las nubes.", "acc": ["precipitaciones", "precipitación"]},
+        {"uid": 6, "b": 1, "t": "text", "q": "¿Qué instrumento mide la temperatura del aire?", "a": "termómetro", "why": "Se lee en su escala el valor de la temperatura."},
+        {"uid": 7, "b": 1, "t": "mc", "q": "¿Qué indican las barras azules de un climograma de la unidad?", "a": "Precipitación mensual", "why": "Cada barra recoge el agua caída durante un mes.", "opts": ["Precipitación mensual", "Temperatura media", "Horas de luz"]},
+        {"uid": 8, "b": 1, "t": "mc", "q": "¿Qué representa la línea roja de los climogramas del libro?", "a": "Temperatura media mensual", "why": "Une las temperaturas medias de los doce meses.", "opts": ["Temperatura media mensual", "Lluvia diaria", "Altitud del lugar"]},
+        {"uid": 9, "b": 1, "t": "text", "q": "¿Cuántas barras mensuales tiene un climograma anual completo si llueve todos los meses? Escribe la cifra.", "a": "12", "why": "Cada uno de los doce meses tiene su barra.", "acc": ["12", "doce"]},
+        {"uid": 10, "b": 1, "t": "text", "q": "¿Qué línea imaginaria separa los hemisferios norte y sur?", "a": "ecuador", "why": "Sirve de referencia para medir la latitud."},
+        {"uid": 11, "b": 1, "t": "mc", "q": "¿En qué zona térmica está la mayor parte de España?", "a": "Templada", "why": "La Península se sitúa entre el trópico de Cáncer y el círculo polar ártico.", "opts": ["Templada", "Fría", "Cálida"]},
+        {"uid": 12, "b": 1, "t": "mc", "q": "¿Dónde llegan más directos los rayos solares a lo largo del año?", "a": "Cerca del ecuador", "why": "Los rayos más directos concentran la energía en menos superficie.", "opts": ["Cerca del ecuador", "En los polos", "En el círculo polar ártico"]},
+        {"uid": 13, "b": 1, "t": "mc", "q": "¿Qué factor explica que la costa tenga temperaturas más suaves que el interior cercano?", "a": "La proximidad al mar", "why": "El mar se calienta y se enfría más despacio que la tierra.", "opts": ["La proximidad al mar", "La distancia al ecuador", "La duración del año"]},
+        {"uid": 14, "b": 1, "t": "text", "q": "¿Cómo se llama la altura de un lugar sobre el nivel del mar?", "a": "altitud", "why": "La referencia es el nivel del mar."},
+        {"uid": 15, "b": 1, "t": "mc", "q": "¿Qué suele ocurrir con la temperatura al subir una montaña?", "a": "Disminuye", "why": "El aire suele ser más frío a mayor altitud.", "opts": ["Disminuye", "Aumenta", "Permanece igual"]},
+        {"uid": 16, "b": 1, "t": "text", "q": "¿Qué lado de una montaña recibe más sol, la solana o la umbría?", "a": "solana", "why": "La solana recibe más radiación solar directa."},
+        {"uid": 17, "b": 1, "t": "mc", "q": "¿Qué obstáculo del relieve puede frenar el avance de las nubes?", "a": "Una cordillera", "why": "Al subir por la ladera el aire húmedo se enfría y puede producir lluvia.", "opts": ["Una cordillera", "Una llanura", "Una playa"]},
+        {"uid": 18, "b": 1, "t": "text", "q": "¿Qué clima ocupa la mayor extensión de España?", "a": "mediterráneo", "why": "Abarca gran parte de la Península y las Baleares.", "acc": ["mediterráneo", "clima mediterráneo"]},
+        {"uid": 19, "b": 1, "t": "text", "q": "¿Qué estación suele ser la más seca en el clima mediterráneo?", "a": "verano", "why": "Las lluvias escasean precisamente en los meses de más calor."},
+        {"uid": 20, "b": 1, "t": "mc", "q": "¿Qué variante mediterránea tiene inviernos fríos y veranos calurosos en la Meseta?", "a": "De interior", "why": "Lejos del mar aumenta la diferencia entre invierno y verano.", "opts": ["De interior", "Típica", "Subtropical"]},
+        {"uid": 21, "b": 1, "t": "mc", "q": "¿Qué variante mediterránea es propia de buena parte de la costa de Valencia?", "a": "Mediterránea típica", "why": "El mar suaviza el invierno y el verano es seco.", "opts": ["Mediterránea típica", "Mediterránea de interior", "Oceánica"]},
+        {"uid": 22, "b": 1, "t": "text", "q": "¿Qué variante mediterránea presenta lluvias especialmente escasas en el sureste peninsular?", "a": "mediterráneo seco", "why": "En el sureste hay pocos meses lluviosos.", "acc": ["mediterráneo seco", "seco", "clima mediterráneo seco"]},
+        {"uid": 23, "b": 1, "t": "mc", "q": "¿Qué clima predomina en las islas Baleares?", "a": "Mediterráneo", "why": "Las islas tienen veranos secos e inviernos suaves.", "opts": ["Mediterráneo", "Oceánico", "De montaña"]},
+        {"uid": 24, "b": 1, "t": "mc", "q": "¿Qué árbol de hoja perenne es característico del bosque mediterráneo?", "a": "Encina", "why": "La encina conserva hojas duras que resisten la sequía.", "opts": ["Encina", "Haya", "Abeto"]},
+        {"uid": 25, "b": 1, "t": "mc", "q": "¿Qué pareja de arbustos es típica del matorral mediterráneo?", "a": "Romero y tomillo", "why": "Ambos soportan veranos con poca agua.", "opts": ["Romero y tomillo", "Haya y roble", "Drago y palmera"]},
+        {"uid": 26, "b": 1, "t": "mc", "q": "¿Qué significa que un árbol sea de hoja perenne?", "a": "Mantiene hojas todo el año", "why": "Renueva hojas poco a poco sin perderlas todas a la vez.", "opts": ["Mantiene hojas todo el año", "Pierde todas las hojas cada otoño", "Solo tiene hojas en primavera"]},
+        {"uid": 27, "b": 1, "t": "text", "q": "¿Qué clima predomina en la costa cantábrica?", "a": "oceánico", "why": "La influencia del océano favorece temperaturas suaves y lluvias frecuentes.", "acc": ["oceánico", "clima oceánico", "atlántico", "clima atlántico"]},
+        {"uid": 28, "b": 1, "t": "mc", "q": "¿Cómo son las precipitaciones del clima oceánico español?", "a": "Abundantes y frecuentes", "why": "Llueve a lo largo del año aunque en verano pueda llover menos.", "opts": ["Abundantes y frecuentes", "Limitadas al invierno", "Casi inexistentes"]},
+        {"uid": 29, "b": 1, "t": "mc", "q": "¿Cómo suelen ser los veranos de la costa oceánica española?", "a": "Frescos", "why": "El mar limita el calentamiento del aire costero.", "opts": ["Frescos", "Muy calurosos", "Helados"]},
+        {"uid": 30, "b": 1, "t": "mc", "q": "¿Qué árboles forman parte del bosque caducifolio oceánico?", "a": "Robles y hayas", "why": "Los robles y las hayas crecen bien en ambientes húmedos.", "opts": ["Robles y hayas", "Palmeras y dragos", "Encinas y alcornoques"]},
+        {"uid": 31, "b": 1, "t": "text", "q": "¿Cómo se llama el árbol que pierde todas sus hojas en la estación desfavorable? Escribe el adjetivo que empieza por c.", "a": "caducifolio", "why": "El término indica que la hoja es caduca.", "acc": ["caducifolio", "caducifolia"]},
+        {"uid": 32, "b": 1, "t": "mc", "q": "¿Qué vegetación herbácea abunda en los paisajes húmedos del norte?", "a": "Prados", "why": "Las lluvias frecuentes mantienen la hierba verde.", "opts": ["Prados", "Cardonales", "Espartales"]},
+        {"uid": 33, "b": 1, "t": "text", "q": "¿Qué clima caracteriza a Canarias dentro de la clasificación de la unidad?", "a": "subtropical", "why": "Su situación más próxima al ecuador favorece temperaturas suaves todo el año.", "acc": ["subtropical", "clima subtropical"]},
+        {"uid": 34, "b": 1, "t": "mc", "q": "¿Cómo son las temperaturas de las costas canarias a lo largo del año?", "a": "Suaves y con pocos cambios", "why": "El océano y la latitud reducen las diferencias estacionales.", "opts": ["Suaves y con pocos cambios", "Muy frías en invierno", "Bajo cero en verano"]},
+        {"uid": 35, "b": 1, "t": "mc", "q": "¿Qué árbol de aspecto peculiar, con copa en forma de paraguas, es emblemático de Canarias?", "a": "Drago", "why": "El drago tiene ramas que forman una copa muy característica.", "opts": ["Drago", "Haya", "Abeto"]},
+        {"uid": 36, "b": 1, "t": "text", "q": "¿Cómo se llama el bosque húmedo canario de árboles con hojas parecidas a las del laurel?", "a": "laurisilva", "why": "La humedad de las nubes permite que crezca este bosque.", "acc": ["laurisilva", "laurisilva canaria"]},
+        {"uid": 37, "b": 1, "t": "text", "q": "¿Qué clima se encuentra en las cumbres más altas de los Pirineos?", "a": "de montaña", "why": "La elevada altitud hace que las temperaturas sean bajas.", "acc": ["de montaña", "montaña", "clima de montaña"]},
+        {"uid": 38, "b": 1, "t": "mc", "q": "¿Cómo suele ser el verano en el clima de montaña de España?", "a": "Corto y fresco", "why": "A gran altitud el periodo cálido dura poco.", "opts": ["Corto y fresco", "Largo y caluroso", "Largo y tropical"]},
+        {"uid": 39, "b": 1, "t": "text", "q": "¿En qué forma puede caer la precipitación en invierno en las montañas altas? Escribe la que forma un manto blanco de copos.", "a": "nieve", "why": "El frío permite que los copos lleguen al suelo sin fundirse."},
+        {"uid": 40, "b": 1, "t": "mc", "q": "¿Qué ocurre con la vegetación de montaña al ganar altitud?", "a": "Cambia por pisos", "why": "La temperatura y la humedad cambian con la altura.", "opts": ["Cambia por pisos", "Es idéntica a todas las alturas", "Cada vez hay árboles más altos hasta la cima"]},
+        {"uid": 41, "b": 1, "t": "mc", "q": "¿Qué suele crecer por encima del límite de los bosques y antes de la roca desnuda?", "a": "Prados de montaña", "why": "La hierba soporta condiciones en las que los árboles ya no crecen.", "opts": ["Prados de montaña", "Palmerales", "Bosques de encinas"]},
+        {"uid": 42, "b": 1, "t": "text", "q": "¿Qué nombre recibe un periodo prolongado con mucha menos lluvia de lo habitual?", "a": "sequía", "why": "La clave es comparar la lluvia acumulada con la habitual del lugar."},
+        {"uid": 43, "b": 1, "t": "text", "q": "¿Qué fenómeno consiste en el aumento de la temperatura media del planeta?", "a": "calentamiento global", "why": "La media mundial aumenta durante un periodo largo.", "acc": ["calentamiento global", "calentamiento del planeta"]},
+        {"uid": 44, "b": 1, "t": "mc", "q": "¿Qué gas se libera al quemar carbón y petróleo y contribuye al calentamiento global?", "a": "Dióxido de carbono", "why": "Al quemar estos combustibles se emite CO₂ que retiene calor.", "opts": ["Dióxido de carbono", "Oxígeno", "Helio"]},
+        {"uid": 45, "b": 1, "t": "mc", "q": "¿Qué actividad ayuda a reducir las emisiones en trayectos cortos?", "a": "Ir andando", "why": "Caminar evita quemar combustible durante el trayecto.", "opts": ["Ir andando", "Ir en coche de gasolina", "Dejar el motor encendido al esperar"]},
+        {"uid": 46, "b": 1, "t": "text", "q": "¿Qué recurso se almacena en un embalse para épocas de escasez?", "a": "agua", "why": "El embalse guarda agua para abastecimiento y riego."},
+        {"uid": 47, "b": 1, "t": "text", "q": "¿Qué parte de un mapa explica el significado de sus colores?", "a": "leyenda", "why": "Relaciona cada símbolo o color con una categoría."},
+        {"uid": 48, "b": 1, "t": "text", "q": "¿Qué gráfico combina las temperaturas y las precipitaciones mensuales de un lugar?", "a": "climograma", "why": "Permite comparar los dos elementos del clima a lo largo del año."},
+        {"uid": 49, "b": 1, "t": "mc", "q": "¿En qué meses se suele registrar más calor en la España peninsular?", "a": "Julio y agosto", "why": "Julio y agosto corresponden al verano del hemisferio norte.", "opts": ["Julio y agosto", "Enero y febrero", "Marzo y abril"]},
+        {"uid": 50, "b": 1, "t": "mc", "q": "¿Qué se coloca en el centro de un mapa mental?", "a": "El tema principal", "why": "Del tema central parten ramas con las ideas relacionadas.", "opts": ["El tema principal", "Una lista de fuentes", "Un detalle secundario"]},
+        {"uid": 51, "b": 2, "t": "mc", "q": "Observa el mapa. ¿Dónde se concentra la franja verde más extensa?", "a": "En el norte peninsular", "why": "La franja recorre Galicia y la costa cantábrica, donde domina el clima oceánico.", "opts": ["En el norte peninsular", "En el sureste", "En las Baleares"], "img": "mapa"},
+        {"uid": 52, "b": 2, "t": "mc", "q": "Según el mapa, ¿qué territorio comparte el color de las islas del recuadro inferior izquierdo?", "a": "Ninguna zona de la Península", "why": "El recuadro muestra Canarias. El rojo identifica el clima subtropical.", "opts": ["Ninguna zona de la Península", "Toda la Meseta", "La costa gallega"], "img": "mapa"},
+        {"uid": 53, "b": 2, "t": "mc", "q": "Fíjate en las manchas moradas del mapa. ¿Por qué dibujan franjas estrechas incluso lejos de la costa?", "a": "Siguen las cordilleras", "why": "El morado identifica el clima de montaña y sigue las zonas elevadas.", "opts": ["Siguen las cordilleras", "Marcan las playas", "Señalan los ríos más largos"], "img": "mapa"},
+        {"uid": 54, "b": 2, "t": "mc", "q": "Según la leyenda, ¿qué variante mediterránea ocupa la mayor parte del centro peninsular?", "a": "De interior", "why": "El color del centro coincide con el mediterráneo de interior en la leyenda.", "opts": ["De interior", "Seca", "Típica"], "img": "mapa"},
+        {"uid": 55, "b": 2, "t": "mc", "q": "Observa las dos escenas. ¿En cuál va la brisa junto al suelo desde el mar hacia la tierra?", "a": "En la de día", "why": "De día la tierra se calienta más deprisa. El aire caliente sube y entra aire del mar.", "opts": ["En la de día", "En la de noche", "En las dos"], "img": "brisa"},
+        {"uid": 56, "b": 2, "t": "mc", "q": "Al anochecer la tierra se enfría antes que el agua. Según las flechas de la derecha, ¿hacia dónde se mueve el aire junto al suelo?", "a": "Hacia el mar", "why": "El aire más frío de tierra avanza hacia el mar, donde asciende el aire más cálido.", "opts": ["Hacia el mar", "Hacia el interior de la tierra", "Solo hacia arriba"], "img": "brisa"},
+        {"uid": 57, "b": 2, "t": "mc", "q": "En el dibujo del relieve, ¿qué ladera recibe más precipitación?", "a": "La derecha", "why": "La nube descarga en la ladera derecha. Al otro lado llega aire más seco.", "opts": ["La derecha", "La izquierda", "Ambas por igual"], "img": "relieve"},
+        {"uid": 58, "b": 2, "t": "mc", "q": "Según los termómetros del dibujo, ¿dónde conviene llevar ropa más abrigada?", "a": "En la cumbre", "why": "La columna del termómetro es menor en la cumbre porque la temperatura baja con la altura.", "opts": ["En la cumbre", "Al pie de la ladera izquierda", "A cualquier altura hace el mismo calor"], "img": "relieve"},
+        {"uid": 59, "b": 2, "t": "text", "q": "Localiza la barra más alta del gráfico. ¿En qué mes se registra el máximo de lluvia?", "a": "octubre", "why": "La barra situada sobre la O, después de septiembre, es la más alta.", "img": "graf"},
+        {"uid": 60, "b": 2, "t": "mc", "q": "En este climograma, ¿qué ocurre cuando la curva roja llega a su zona más alta?", "a": "Las barras son muy bajas", "why": "En verano coinciden temperaturas altas y precipitaciones escasas.", "opts": ["Las barras son muy bajas", "Las barras son las más altas", "La lluvia se mantiene igual todo el año"], "img": "graf"},
+        {"uid": 61, "b": 2, "t": "text", "q": "Compara las barras de julio y noviembre. ¿En qué mes hará más falta regar si el cultivo necesita la misma cantidad de agua?", "a": "julio", "why": "La barra de julio es mucho menor. La lluvia aporta menos agua al cultivo.", "img": "graf"},
+        {"uid": 62, "b": 2, "t": "mc", "q": "Observa este climograma. ¿Qué rasgo permite descartar un clima oceánico?", "a": "La sequedad muy marcada del verano", "why": "En el centro del gráfico casi desaparecen las barras. Esa sequedad es propia del Mediterráneo.", "opts": ["La sequedad muy marcada del verano", "La presencia de doce meses", "Que haya lluvias en otoño"], "img": "seco"},
+        {"uid": 63, "b": 2, "t": "text", "q": "¿Qué variante mediterránea encaja mejor con estas barras tan bajas incluso en los meses más lluviosos?", "a": "mediterráneo seco", "why": "Las lluvias son muy escasas durante casi todo el año, como en el sureste peninsular.", "acc": ["mediterráneo seco", "seco", "clima mediterráneo seco"], "img": "seco"},
+        {"uid": 64, "b": 2, "t": "text", "q": "¿Qué mes tiene menos precipitaciones en este gráfico del norte, enero o julio?", "a": "julio", "why": "La barra de julio es más baja que la de enero, aunque sigue lloviendo.", "img": "norte"},
+        {"uid": 65, "b": 2, "t": "text", "q": "¿Qué clima sugieren las barras de lluvia presentes todo el año y la curva suave de este gráfico costero del norte?", "a": "oceánico", "why": "Sin sequía estival marcada y con temperaturas suaves, corresponde al oceánico.", "acc": ["oceánico", "atlántico", "clima oceánico", "clima atlántico"], "img": "norte"},
+        {"uid": 66, "b": 2, "t": "mc", "q": "Fíjate en las barras del gráfico de Canarias. ¿Qué trimestre es más seco?", "a": "Junio a agosto", "why": "En los meses centrales las barras casi desaparecen.", "opts": ["Junio a agosto", "Enero a marzo", "Octubre a diciembre"], "img": "islas"},
+        {"uid": 67, "b": 2, "t": "mc", "q": "Compara la línea roja con la marca de 0 °C. ¿En qué época baja de cero en este lugar?", "a": "En invierno", "why": "La línea cae bajo cero al principio y al final del año, durante el invierno.", "opts": ["En invierno", "En verano", "Durante todo el año"], "img": "alta"},
+        {"uid": 68, "b": 2, "t": "text", "q": "¿Qué clima indica la combinación de inviernos bajo cero, veranos frescos y precipitaciones abundantes de este gráfico español?", "a": "de montaña", "why": "La curva baja y las barras altas indican frío y humedad de alta montaña.", "acc": ["de montaña", "montaña", "clima de montaña"], "img": "alta"},
+        {"uid": 69, "b": 2, "t": "mc", "q": "Una familia sube desde el bosque hasta la cima. ¿Qué cambio muestra el esquema al aproximarse a la cumbre?", "a": "Desaparecen los árboles", "why": "El frío limita los árboles. Por encima del bosque quedan plantas bajas y roca.", "opts": ["Desaparecen los árboles", "Los árboles crecen cada vez más altos", "Surgen palmeras"], "img": "pisos"},
+        {"uid": 70, "b": 2, "t": "mc", "q": "¿Qué pista en las dos fotografías permite detectar que ha bajado el nivel del agua?", "a": "Las franjas claras de roca descubierta", "why": "Al retirarse el agua quedan expuestas zonas de la orilla antes cubiertas.", "opts": ["Las franjas claras de roca descubierta", "La forma de las nubes", "El color del cielo"], "img": "agua"},
+        {"uid": 71, "b": 2, "t": "mc", "q": "En dos pueblos a la misma altura y latitud, uno costero y otro interior, ¿cuál suele tener mayor diferencia entre enero y julio?", "a": "El interior", "why": "El mar suaviza tanto el frío como el calor. Su efecto es menor tierra adentro.", "opts": ["El interior", "El costero", "Siempre será idéntica"]},
+        {"uid": 72, "b": 2, "t": "text", "q": "Una estación registra 6 °C en enero y 27 °C en julio. Calcula la diferencia y escribe solo el número.", "a": "21", "why": "Resta el valor menor al mayor. 27 − 6 = 21 °C.", "paper": true},
+        {"uid": 73, "b": 2, "t": "mc", "q": "En la costa, la máxima media mensual es de 23 °C y la mínima media mensual de 14 °C. En el interior son 26 °C y 4 °C. ¿Dónde es menor la diferencia?", "a": "En la costa", "why": "En la costa son 23 − 14 = 9 °C. En el interior son 26 − 4 = 22 °C.", "opts": ["En la costa", "En el interior", "Es igual"], "paper": true},
+        {"uid": 74, "b": 2, "t": "text", "q": "En abril cayeron 35 mm, en mayo 42 mm y en junio 13 mm. ¿Cuántos milímetros cayeron en total? Escribe solo la cifra.", "a": "90", "why": "Suma los tres meses. 35 + 42 = 77 y 77 + 13 = 90 mm.", "paper": true},
+        {"uid": 75, "b": 2, "t": "text", "q": "Un observatorio suele registrar 80 mm en marzo y este año registra 45 mm. ¿Cuántos milímetros faltan para alcanzar el valor habitual? Escribe solo el número.", "a": "35", "why": "Calcula lo que falta desde 45 hasta 80. La diferencia es 35 mm.", "paper": true},
+        {"uid": 76, "b": 2, "t": "mc", "q": "Dos lugares reciben 600 mm al año. En uno llueve cada mes y en otro casi todo cae en otoño. ¿Qué necesitas comparar para distinguirlos?", "a": "Las barras de cada mes", "why": "La suma coincide, pero la distribución mensual de la lluvia es distinta.", "opts": ["Las barras de cada mes", "Solo el total anual", "Solo la temperatura de enero"]},
+        {"uid": 77, "b": 2, "t": "mc", "q": "En una ciudad ha nevado hoy por primera vez en veinte años. ¿Basta para clasificar su clima como de montaña?", "a": "No, hay que estudiar los datos de muchos años y el relieve", "why": "Una nevada aislada describe el tiempo de ese día y no el patrón habitual.", "opts": ["No, hay que estudiar los datos de muchos años y el relieve", "Sí, cualquier nevada lo demuestra", "Sí, si nieva por la mañana"]},
+        {"uid": 78, "b": 2, "t": "mc", "q": "Dos islas están a la misma altitud y a distinta distancia del ecuador. Si todo lo demás es igual, ¿cuál recibe rayos más directos de media?", "a": "La más cercana al ecuador", "why": "Cuanto menor es la distancia al ecuador, menos inclinados llegan los rayos en promedio.", "opts": ["La más cercana al ecuador", "La más alejada del ecuador", "La más pequeña"]},
+        {"uid": 79, "b": 2, "t": "mc", "q": "Una masa de aire húmedo asciende por una montaña. ¿Qué secuencia explica que llueva?", "a": "El aire se enfría y el vapor forma gotitas", "why": "Al enfriarse el aire, el vapor se condensa. Las gotas pueden crecer y caer.", "opts": ["El aire se enfría y el vapor forma gotitas", "El aire se calienta y desaparece el vapor", "La montaña produce agua de la roca"]},
+        {"uid": 80, "b": 2, "t": "text", "q": "En dos laderas de igual altura ha nevado lo mismo. ¿En cuál durará más la nieve si solo cambia la luz recibida?", "a": "umbría", "why": "La umbría recibe menos sol y la nieve tarda más en fundirse.", "acc": ["umbría", "la umbría"]},
+        {"uid": 81, "b": 2, "t": "mc", "q": "Viajas de Santander a Valladolid. ¿Qué cambio esperas al alejarte del mar y entrar en la Meseta?", "a": "Inviernos más fríos y veranos más calurosos", "why": "Al disminuir la influencia del mar aumentan los contrastes entre estaciones.", "opts": ["Inviernos más fríos y veranos más calurosos", "Temperaturas iguales todo el año", "Lluvias tropicales diarias"]},
+        {"uid": 82, "b": 2, "t": "mc", "q": "Un lugar tiene inviernos suaves, veranos calurosos y secos y lluvias frecuentes en otoño. ¿Qué destino encaja mejor?", "a": "Costa de Valencia", "why": "El invierno suave y la sequía de verano apuntan al mediterráneo típico.", "opts": ["Costa de Valencia", "Cumbres de los Pirineos", "Costa de Asturias"]},
+        {"uid": 83, "b": 2, "t": "mc", "q": "Buscas un paisaje con prados verdes, hayas y lluvias repartidas durante el año. ¿A dónde viajarías?", "a": "Costa de Asturias", "why": "La humedad oceánica favorece los prados y el bosque caducifolio.", "opts": ["Costa de Asturias", "Sureste de Almería", "Costa sur de Lanzarote"]},
+        {"uid": 84, "b": 2, "t": "mc", "q": "Una planta tiene hojas pequeñas, duras y cubiertas de cera. ¿Qué ventaja tiene en el verano mediterráneo?", "a": "Pierde menos agua", "why": "Una superficie pequeña y protegida reduce la pérdida de agua en los meses secos.", "opts": ["Pierde menos agua", "Necesita más lluvia", "Absorbe nieve"]},
+        {"uid": 85, "b": 2, "t": "mc", "q": "En una excursión por el sureste ves esparto y arbustos muy separados. ¿Qué explica los espacios sin plantas?", "a": "La escasez de agua", "why": "Con poca lluvia solo sobreviven plantas resistentes y la cubierta vegetal es poco densa.", "opts": ["La escasez de agua", "El exceso de lluvia diaria", "El hielo permanente"]},
+        {"uid": 86, "b": 2, "t": "mc", "q": "Una isla canaria tiene una ladera con nubes frecuentes y otra muy seca. ¿En cuál buscarías la laurisilva?", "a": "En la ladera húmeda", "why": "La laurisilva necesita humedad que aportan las nubes.", "opts": ["En la ladera húmeda", "En la más seca", "En la playa sin vegetación"]},
+        {"uid": 87, "b": 2, "t": "mc", "q": "En Tenerife puedes pasar de una costa cálida a una cumbre nevada. ¿Qué factor cambia más en el recorrido?", "a": "La altitud", "why": "Aunque la latitud apenas cambia, se ascienden miles de metros y baja la temperatura.", "opts": ["La altitud", "La distancia al ecuador", "La zona horaria"]},
+        {"uid": 88, "b": 2, "t": "mc", "q": "Un grupo encuentra pinos y, más arriba, prados sin árboles. ¿Qué explicación concuerda con los pisos de vegetación?", "a": "El frío limita el crecimiento de árboles", "why": "Al ascender baja la temperatura. La hierba puede vivir donde los árboles no resisten.", "opts": ["El frío limita el crecimiento de árboles", "Los prados necesitan más calor que el bosque", "El mar calienta la cima"]},
+        {"uid": 89, "b": 2, "t": "mc", "q": "¿Dónde tendría más sentido buscar un bosque de alcornoques y encinas adaptado al verano seco?", "a": "En una zona mediterránea", "why": "Estos árboles de hoja perenne soportan la falta de agua en verano.", "opts": ["En una zona mediterránea", "En una cumbre nevada", "En un bosque de laurisilva"]},
+        {"uid": 90, "b": 2, "t": "mc", "q": "Un agricultor observa poca lluvia durante dos veranos normales en una zona mediterránea. ¿Qué dato adicional indicaría una sequía?", "a": "Meses con mucha menos lluvia que la habitual", "why": "El verano seco es habitual allí. Para reconocer la sequía se compara con el promedio de la zona.", "opts": ["Meses con mucha menos lluvia que la habitual", "Mucho sol cada mediodía", "Días largos en junio"]},
+        {"uid": 91, "b": 2, "t": "mc", "q": "Si durante meses apenas llueve y se sigue consumiendo la misma agua, ¿qué cadena es más probable?", "a": "Menor caudal, menos reservas y dificultades de riego", "why": "Entra menos agua a los ríos y embalses. Al seguir gastando, quedan menos reservas.", "opts": ["Menor caudal, menos reservas y dificultades de riego", "Más caudal y embalses llenos", "Más reservas y mayor cosecha asegurada"]},
+        {"uid": 92, "b": 2, "t": "text", "q": "Un embalse tenía 120 unidades de agua. Entraron 15 y se usaron 48. ¿Cuántas quedan? Escribe solo el número.", "a": "87", "why": "Primero suma 120 + 15 = 135. Después resta 48 y quedan 87 unidades.", "paper": true},
+        {"uid": 93, "b": 2, "t": "mc", "q": "Durante una sequía, ¿qué medida permite llevar agua directamente a las raíces y reducir pérdidas?", "a": "Riego por goteo", "why": "El goteo aplica pequeñas cantidades junto a cada planta.", "opts": ["Riego por goteo", "Inundar el terreno al mediodía", "Regar el camino"]},
+        {"uid": 94, "b": 2, "t": "mc", "q": "¿Qué acción del colegio ahorra agua incluso cuando nadie usa los baños?", "a": "Reparar grifos que gotean", "why": "Una fuga pierde agua de forma continua. Repararla evita esa pérdida.", "opts": ["Reparar grifos que gotean", "Abrir las ventanas", "Encender la luz"]},
+        {"uid": 95, "b": 2, "t": "mc", "q": "Si aumentan los gases que retienen calor en la atmósfera, ¿qué puede ocurrir a largo plazo?", "a": "Sube la temperatura media del planeta", "why": "Al escapar menos calor hacia el espacio aumenta la temperatura media.", "opts": ["Sube la temperatura media del planeta", "El planeta se enfría siempre", "Se detienen las estaciones"]},
+        {"uid": 96, "b": 2, "t": "mc", "q": "¿Qué pondrías en la rama «Causas del calentamiento» de un mapa mental?", "a": "Quema de combustibles fósiles", "why": "La quema emite gases que retienen calor. Las otras opciones son consecuencias.", "opts": ["Quema de combustibles fósiles", "Deshielo de glaciares", "Subida del nivel del mar"]},
+        {"uid": 97, "b": 2, "t": "mc", "q": "¿Qué pondrías en la rama «Consecuencias» del calentamiento global?", "a": "Retroceso de glaciares", "why": "Con más calor se derrite más hielo. La bicicleta y la energía solar ayudan a reducir emisiones.", "opts": ["Retroceso de glaciares", "Uso de la bicicleta", "Instalación de paneles solares"]},
+        {"uid": 98, "b": 2, "t": "mc", "q": "¿Por qué conservar los bosques ayuda a frenar el calentamiento global?", "a": "Los árboles absorben CO₂ al crecer", "why": "Las plantas toman dióxido de carbono del aire y almacenan carbono al crecer.", "opts": ["Los árboles absorben CO₂ al crecer", "Los árboles impiden todas las sequías", "Los bosques eliminan el verano"]},
+        {"uid": 99, "b": 2, "t": "mc", "q": "Un barrio quiere reducir emisiones y prepararse para olas de calor. ¿Qué pareja de medidas cumple ambos objetivos?", "a": "Mejorar el transporte público y crear zonas de sombra", "why": "El transporte colectivo puede reducir viajes en coche y la sombra protege del calor.", "opts": ["Mejorar el transporte público y crear zonas de sombra", "Aumentar el tráfico y quitar árboles", "Abrir más aparcamientos y cubrir parques con asfalto"]},
+        {"uid": 100, "b": 2, "t": "mc", "q": "¿Qué comparación sirve mejor para investigar si una ciudad se está calentando?", "a": "Las medias de varias décadas de la misma estación meteorológica", "why": "Las series largas del mismo lugar permiten distinguir tendencias de los cambios diarios y estacionales.", "opts": ["Las medias de varias décadas de la misma estación meteorológica", "La temperatura de ayer y hoy", "Un día de enero y otro de agosto"]}
+      ];
+
+      const timerElement = document.getElementById("timer");
+      const submitButton = document.getElementById("submitButton");
+      const restartButton = document.getElementById("restartButton");
+      let questionsData = [];
+      let startTime = 0;
+      let timerInterval = null;
+      let examGraded = false;
+
+      function shuffle(items) {
+        const copy = [...items];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function normalize(text) {
+        return String(text)
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[.,;:!?¡¿'"]/g, "")
+          .replace(/-/g, " ")
+          .replace(/\s+/g, " ")
+          .trim()
+          .replace(/^(el|la|los|las|un|una) /, "");
+      }
+
+      function selectExamQuestions() {
+        const block1 = shuffle(bank.filter((q) => q.b === 1)).slice(0, 25);
+        const block2 = shuffle(bank.filter((q) => q.b === 2)).slice(0, 25);
+        return [...block1, ...block2].map((q, index) => ({
+          ...q,
+          id: index + 1,
+          opts: q.t === "mc" ? shuffle(q.opts) : null,
+        }));
+      }
+
+      function buildCrop(key) {
+        const crop = CROPS[key];
+        const page = PAGES[crop.page];
+        const wrapper = document.createElement("div");
+        wrapper.className = "crop";
+        wrapper.style.aspectRatio = crop.w + " / " + crop.h;
+        wrapper.style.maxWidth = Math.min(Math.round(crop.w * 2.2), 560) + "px";
+        const img = document.createElement("img");
+        img.src = encodeURI(IMG_DIR + page.file + ".png");
+        img.alt = crop.alt;
+        img.loading = "lazy";
+        img.style.width = (page.W / crop.w) * 100 + "%";
+        img.style.left = (-crop.x / crop.w) * 100 + "%";
+        img.style.top = (-crop.y / crop.h) * 100 + "%";
+        wrapper.append(img);
+        return wrapper;
+      }
+
+      function renderQuestions() {
+        document.getElementById("block1").replaceChildren();
+        document.getElementById("block2").replaceChildren();
+        for (const question of questionsData) {
+          const container = document.getElementById(question.id <= 25 ? "block1" : "block2");
+          const card = document.createElement("div");
+          card.className = "question-card";
+
+          if (question.paper) {
+            const tag = document.createElement("span");
+            tag.className = "paper-tag";
+            tag.textContent = "📄 Requiere cálculo / desarrollo en papel";
+            card.append(tag);
+          }
+
+          const title = document.createElement("p");
+          title.className = "question-title";
+          const number = document.createElement("span");
+          number.className = "q-num";
+          number.textContent = question.id;
+          title.append(number, document.createTextNode(question.q));
+          card.append(title);
+
+          if (question.img) card.append(buildCrop(question.img));
+
+          if (question.t === "mc") {
+            const options = document.createElement("div");
+            options.className = "options-group";
+            question.opts.forEach((option, index) => {
+              const label = document.createElement("label");
+              label.className = "option-label";
+              const input = document.createElement("input");
+              input.type = "radio";
+              input.name = "q_" + question.id;
+              input.value = option;
+              const text = document.createElement("span");
+              text.textContent = String.fromCharCode(65 + index) + ". " + option;
+              label.append(input, text);
+              options.append(label);
+            });
+            card.append(options);
+          } else {
+            const input = document.createElement("input");
+            input.type = "text";
+            if (question.paper) input.inputMode = "numeric";
+            input.className = "text-answer";
+            input.name = "q_" + question.id;
+            input.placeholder = "Escribe tu respuesta";
+            input.spellcheck = false;
+            input.setAttribute("autocapitalize", "off");
+            input.setAttribute("aria-label", "Respuesta a la pregunta " + question.id);
+            const hint = document.createElement("p");
+            hint.className = "hint";
+            hint.textContent = "✍️ Respuesta breve.";
+            card.append(input, hint);
+          }
+          container.append(card);
+        }
+      }
+
+      function getAnswer(question) {
+        if (question.t === "mc") {
+          const selected = document.querySelector('input[name="q_' + question.id + '"]:checked');
+          return selected ? selected.value : "";
+        }
+        return document.querySelector('input[name="q_' + question.id + '"]').value.trim();
+      }
+
+      function isCorrect(question, answer) {
+        if (!answer) return false;
+        if (/^\d+$/.test(question.a) && /\d/.test(answer)) return answer === question.a;
+        if (question.t === "mc") return answer === question.a;
+        const accepted = (question.acc || [question.a]).map(normalize);
+        return accepted.includes(normalize(answer));
+      }
+
+      function appendFeedbackLine(container, label, value) {
+        const line = document.createElement("p");
+        const heading = document.createElement("strong");
+        heading.textContent = label + ": ";
+        line.append(heading, document.createTextNode(value));
+        container.append(line);
+      }
+
+      function formatTime(totalSeconds) {
+        const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+        const seconds = String(totalSeconds % 60).padStart(2, "0");
+        return minutes + ":" + seconds;
+      }
+
+      function elapsedSeconds() {
+        return Math.floor((Date.now() - startTime) / 1000);
+      }
+
+      function updateTimer() {
+        timerElement.textContent = "⏱️ " + formatTime(elapsedSeconds());
+      }
+
+      function startExam() {
+        examGraded = false;
+        const previous = new Set(questionsData.map(q => q.uid));
+        questionsData = selectExamQuestions();
+        if (questionsData.every(q => previous.has(q.uid))) {
+          const other = bank.find(q => q.b === 1 && !previous.has(q.uid));
+          questionsData[0] = { ...other, id: 1, opts: other.opts ? shuffle(other.opts) : null };
+        }
+        renderQuestions();
+        document.getElementById("feedbackContainer").replaceChildren();
+        document.getElementById("resultsBox").hidden = true;
+        document.getElementById("submitSection").hidden = false;
+        clearInterval(timerInterval);
+        startTime = Date.now();
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 1000);
+      }
+
+      function evaluateQuiz() {
+        if (examGraded) return;
+        const unansweredCount = questionsData.filter((q) => !getAnswer(q)).length;
+        if (unansweredCount > 0 && !confirm("Tienes " + unansweredCount + " preguntas sin responder. ¿Quieres entregar el examen igualmente?")) {
+          return;
+        }
+        examGraded = true;
+        clearInterval(timerInterval);
+        updateTimer();
+
+        let score = 0;
+        const feedbackContainer = document.getElementById("feedbackContainer");
+        questionsData.forEach((question) => {
+          const userAnswer = getAnswer(question);
+          const correct = isCorrect(question, userAnswer);
+          if (correct) score++;
+
+          const feedback = document.createElement("div");
+          feedback.className = "feedback " + (correct ? "correct" : "incorrect");
+          const heading = document.createElement("p");
+          const strong = document.createElement("strong");
+          strong.textContent = (correct ? "✅ " : "❌ ") + "Pregunta " + question.id + ": ";
+          heading.append(strong, document.createTextNode(question.q));
+          feedback.append(heading);
+          if (question.img) feedback.append(buildCrop(question.img));
+          appendFeedbackLine(feedback, "Tu respuesta", userAnswer || "Sin responder");
+          appendFeedbackLine(feedback, "Respuesta correcta", question.a);
+          appendFeedbackLine(feedback, "Explicación", question.why);
+          feedbackContainer.append(feedback);
+        });
+
+        const mark = ((score / questionsData.length) * 10).toFixed(2).replace(".", ",");
+        document.getElementById("scoreText").textContent = "Nota final: " + mark + " / 10";
+        document.getElementById("hitsText").textContent =
+          score + " aciertos de " + questionsData.length + " · " + (questionsData.length - score - unansweredCount) +
+          " errores · " + unansweredCount + " sin responder";
+        document.getElementById("timeText").textContent = "Tiempo empleado: " + formatTime(elapsedSeconds());
+        document.querySelectorAll("#examForm input").forEach((input) => { input.disabled = true; });
+        document.getElementById("submitSection").hidden = true;
+        document.getElementById("resultsBox").hidden = false;
+        window.scrollTo({ top: document.getElementById("resultsBox").offsetTop - 70, behavior: "smooth" });
+      }
+
+      submitButton.addEventListener("click", evaluateQuiz);
+      restartButton.addEventListener("click", () => {
+        startExam();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      startExam();
+    </script>
+  </body>
+</html>

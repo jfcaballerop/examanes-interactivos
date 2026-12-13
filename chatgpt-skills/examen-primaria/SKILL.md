@@ -1,11 +1,11 @@
 ---
-name: examen-quinto-primaria
-description: Genera exámenes interactivos autocorregibles en un único HTML (HTML5, CSS y JavaScript vanilla) para 5.º de Primaria (Álvaro) y 2.º de Primaria (Marta) según el currículo LOMLOE de la Comunidad de Madrid. En 2.º toma como referencia el libro de Santillana. Úsala cuando se pida un examen web de repaso o evaluación de una asignatura o unidad, con banco de 100 preguntas, 50 aleatorias por intento, cronómetro, corrección bloqueada hasta entregar, explicaciones, reinicio e integración en index.html.
+name: examen-primaria
+description: Crea o adapta exámenes interactivos autocorregibles de Primaria para Marta (2.º) y Álvaro (5.º) en la Comunidad de Madrid. Úsala para preparar repasos o evaluaciones en HTML a partir de una asignatura, unidad, libro o pantallazos. Busca la guía docente de la editorial y adapta las preguntas al curso y a la edición.
 ---
 
 # Exámenes interactivos de Primaria (5.º y 2.º · Comunidad de Madrid)
 
-Esta skill es común a todos los asistentes de IA del proyecto. Las copias de `.github/skills/`, `.agents/skills/` y `chatgpt-skills/` deben ser idénticas: al cambiar una, actualiza las demás y regenera `chatgpt-skills/examen-quinto-primaria.zip`.
+Esta skill es común a todos los asistentes de IA del proyecto. Las copias de `.github/skills/`, `.agents/skills/` y `chatgpt-skills/` deben ser idénticas: al cambiar una, actualiza las demás y regenera `chatgpt-skills/examen-primaria.zip`.
 
 ## 1. Identificar el curso
 
@@ -23,25 +23,33 @@ Antes de redactar, determina el curso. Si no se indica, dedúcelo de la alumna o
 
 Ambos cursos usan el marco del currículo LOMLOE de la Comunidad de Madrid (Decreto 61/2022). Ajusta siempre el examen a la asignatura, la unidad y los materiales aportados.
 
-## 2. Contenido y banco de preguntas
+## 2. Investigar la unidad y preparar el examen
 
-- Usa el libro y las imágenes como referencia de alcance, vocabulario y tipo de actividad. Redacta ejercicios originales: no copies literalmente textos, audios ni fichas del libro.
-- Si se conoce un contenido de 2.º pero falta la unidad de Santillana, consulta primero el índice o una muestra oficial de la editorial y contrasta el alcance con el currículo vigente de la Comunidad de Madrid. Identifica el proyecto o edición, el número y título de la unidad y, si figura, la página donde empieza. Cita la fuente y señala la edición tomada como referencia si la familia no ha confirmado su libro. Pide ISBN, índice, páginas o fotos solo cuando la evidencia disponible no permita delimitar el contenido. En Matemáticas 2, Construyendo mundos, las restas llevando de dos cifras se trabajan en la unidad 3 «Una visita al acuario» (empieza en la p. 52). Las restas llevando con números de tres cifras se trabajan en la unidad 7 «Vamos de compras». Consulta el [índice oficial de Santillana](https://recursos.santillana.es/catalogos/Edupack/298298/).
+Aplica el mismo proceso en 2.º y 5.º antes de redactar preguntas.
+
+1. Revisa todos los pantallazos y páginas aportados. Identifica la editorial, el proyecto, la edición, el curso, la asignatura, el idioma y la unidad por las pistas disponibles (portada, ISBN, títulos, páginas y actividades). Da prioridad a las indicaciones de la familia y al material aportado. En 2.º usa Santillana como referencia provisional solo si falta la editorial.
+2. Busca en la web el libro del profesor, la guía didáctica o la propuesta docente y los modelos de evaluación de esa editorial. Combina los datos del libro con el título de la unidad y términos como «guía del profesorado» o «Teacher’s Book». Prioriza las muestras oficiales de la misma edición. Comprueba el contenido de las fuentes y distingue una ficha de catálogo de una guía consultada.
+3. Contrasta los objetivos, el vocabulario, los métodos de resolución, los tipos de ejercicio y los criterios de corrección con los pantallazos. Si hay discrepancias, respeta el temario solicitado y las páginas aportadas. Evita mezclar ediciones o añadir contenidos de otras unidades.
+4. Si la guía es privada o no está disponible, utiliza el índice y las muestras oficiales del libro del alumno y contrasta el alcance con el currículo de Madrid. Si no puedes navegar, trabaja con el material disponible. Pide ISBN, índice o fotos solo si sigue sin estar claro qué evaluar.
+5. Distribuye las preguntas por temas según el peso que tienen en la unidad. Reproduce el nivel de dificultad y los formatos de actividad con ejemplos, datos y enunciados originales. Evita copiar textos, audios o fichas. Al entregar, indica a la familia qué edición has identificado, enlaza las fuentes consultadas y explica qué has podido verificar y qué queda por confirmar.
+
+### Banco de preguntas
+
 - Prepara **100 preguntas** completas, con identificador único, bloque, tipo, respuesta correcta, variantes aceptadas cuando procedan y explicación.
 - Reparte el banco en dos bloques de 50:
   - **Bloque 1 (preguntas visibles 1-25, fácil a medio):** vocabulario clave, identificación de conceptos, reglas directas y cálculos sencillos.
-  - **Bloque 2 (preguntas visibles 26-50, medio a alto):** razonamiento de varios pasos, interpretación de textos, imágenes o datos y aplicación práctica.
+  - **Bloque 2 (preguntas visibles 26-50, medio a alto):** razonamiento adaptado al curso (una operación en 2.º y varios pasos en 5.º), interpretación de textos, imágenes o datos y aplicación práctica.
 - Combina selección múltiple y respuesta escrita. Exige precisión ortográfica cuando forme parte del ejercicio.
 - Señala con `📄 Requiere cálculo / desarrollo en papel` las preguntas que necesiten operaciones, esquemas o borradores.
 - Si se aportan imágenes, úsalas donde el enunciado dependa de ellas. Emplea rutas relativas verificadas desde la ubicación real del HTML, texto alternativo descriptivo y contexto en el enunciado. Si la carpeta indicada no está disponible, solicita los archivos cuando sean imprescindibles.
 
-## 3. Adaptación a 5.º de Primaria
+## 3. Adaptación a 5.º de Primaria (Álvaro)
 
 - Fomenta la autonomía, el razonamiento deductivo de varios pasos y la precisión ortográfica y numérica.
 - Repertorio de Matemáticas, según la unidad: valor posicional, redondeo y estimación; operaciones con naturales y operaciones combinadas; fracciones y decimales; múltiplos y divisores; problemas de varias operaciones, dinero y porcentajes sencillos; magnitudes, perímetro y área; polígonos, circunferencia, ángulos y simetría; tablas, gráficos, media y probabilidad sencilla.
 - Lengua, Inglés y Ciencias pueden incluir textos y pasajes de lectura más extensos, inferencias y producción escrita guiada.
 
-## 4. Adaptación a 2.º de Primaria (Marta · Santillana)
+## 4. Adaptación a 2.º de Primaria (Marta)
 
 Escribe para una niña de 7-8 años que todavía está consolidando la lectura:
 
