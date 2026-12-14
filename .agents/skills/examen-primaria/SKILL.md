@@ -1,6 +1,6 @@
 ---
 name: examen-primaria
-description: Crea o adapta exámenes interactivos autocorregibles de Primaria para Marta (2.º) y Álvaro (5.º) en la Comunidad de Madrid. Úsala para preparar repasos o evaluaciones en HTML a partir de una asignatura, unidad, libro o pantallazos. Busca la guía docente de la editorial y adapta las preguntas al curso y a la edición.
+description: Crea o adapta exámenes interactivos autocorregibles de Primaria para Marta (2.º) y Álvaro (5.º) en la Comunidad de Madrid. Úsala para preparar repasos o evaluaciones en HTML a partir de una asignatura, unidad, libro o pantallazos. Busca la guía docente de la editorial y adapta las preguntas al curso y a la edición. Prioriza Inglés y Lengua de Álvaro con investigación docente, práctica espaciada y refuerzo de Listening.
 ---
 
 # Exámenes interactivos de Primaria (5.º y 2.º · Comunidad de Madrid)
@@ -48,6 +48,56 @@ Aplica el mismo proceso en 2.º y 5.º antes de redactar preguntas.
 - Fomenta la autonomía, el razonamiento deductivo de varios pasos y la precisión ortográfica y numérica.
 - Repertorio de Matemáticas, según la unidad: valor posicional, redondeo y estimación; operaciones con naturales y operaciones combinadas; fracciones y decimales; múltiplos y divisores; problemas de varias operaciones, dinero y porcentajes sencillos; magnitudes, perímetro y área; polígonos, circunferencia, ángulos y simetría; tablas, gráficos, media y probabilidad sencilla.
 - Lengua, Inglés y Ciencias pueden incluir textos y pasajes de lectura más extensos, inferencias y producción escrita guiada.
+
+### Prioridad de 5.º · Inglés y Lengua de Álvaro
+
+Antes de preparar cualquiera de estas asignaturas, consulta [Materiales docentes de 5.º](references/materiales-docentes.md) y aplica la sección 2. Para cada nueva unidad amplía la búsqueda y comprueba los enlaces. Usa el libro que corresponda a esa unidad aunque sea de otra colección.
+
+- Busca por separado guía docente, programación, instrumentos de evaluación y recursos de práctica. Explora el catálogo, las muestras, el portal del proyecto y los materiales aportados. Sigue los enlaces relevantes aunque ya hayas encontrado el índice. Busca por título, curso, unidad, ISBN si consta y nombres de recursos en el idioma de la asignatura. Contrasta también con los modelos corregidos que facilite la familia.
+- Para la familia, resume en una tabla las fuentes distintas localizadas, enlace y página, coincidencia de edición, acceso, destreza y aplicación al examen. Separa documentos revisados, referencias de catálogo y material pendiente. Indica qué buscaste sin éxito. Si gestionas la skill, añade al inventario las nuevas fuentes verificadas y regenera el ZIP.
+- Para cada destreza decide qué debe demostrar Álvaro, en qué formato y cómo se corrige. Incluye una tarea familiar y otra de transferencia con contenido nuevo. Si hay pruebas corregidas, da prioridad a los errores observados. Evita atribuir intenciones, criterios o pruebas concretas al docente sin evidencias. Mantén fuera del examen los datos personales del profesorado y las preocupaciones familiares.
+
+**Tiempo de práctica adicional.** Conserva el simulacro de 50 preguntas. En los HTML de estas dos asignaturas ofrece también «Práctica breve» con 10 preguntas (5 por bloque), cronómetro sin límite y corrección sobre 10 al entregar. Separa su nota de la del simulacro. Aplica este tamaño a los contadores, reinicio y resultados de la práctica. Respeta las destrezas solicitadas y ajusta las cuotas solo en este modo.
+
+- Propón tres sesiones de 15 a 20 minutos por asignatura a la semana, alternando ambas materias. Dedica unos minutos a revisar errores, continúa con ejercicios nuevos y termina explicando una corrección. Ajusta la duración a la familia y permite parar sin penalización por tiempo.
+- En Inglés general incluye 5 escuchas por sesión breve y 5 preguntas rotativas de las otras destrezas. En Writing & Listening usa 4 de Writing y 6 de Listening. En práctica exclusivamente oral usa 10 escuchas. Aplica el repaso auditivo de la sección siguiente.
+- En Lengua alterna comprensión y vocabulario, gramática y ortografía, y una sesión mixta con dictado o escritura guiada si entra en la unidad. En ambas asignaturas vuelve a trabajar los fallos a los dos días y a la semana con ejemplos distintos. Si no hay historial, ofrece una selección equilibrada y permite elegir la destreza que se quiere repetir.
+- Al entregar, muestra aciertos por destreza, una explicación de los fallos y una recomendación concreta para la siguiente sesión. Facilita repetir los errores sin alterar la calificación. Si no hay fallos, propone una aplicación nueva de lo aprendido.
+
+### Lengua de Álvaro · Comprender, aplicar y revisar
+
+- En exámenes generales incluye lectura literal e inferencial, vocabulario, gramática, ortografía y revisión de textos según la unidad. Reserva en cada bloque al menos una tarea de cada área trabajada. Vincula cada texto con sus preguntas para que el sorteo conserve el contexto.
+- Pide localizar la frase que justifica una inferencia, clasificar palabras dentro de oraciones, transformar una frase, corregir errores y elegir la regla que justifica una tilde. Combina reconocimiento y escritura sin opciones. En el bloque 2 incluye edición de textos breves con varios pasos.
+- En dictados usa voz española o audio autorizado, oculta la transcripción hasta entregar y explica cada dificultad. Evalúa tildes, mayúsculas y puntuación cuando sean el objetivo. Acepta variantes válidas en comprensión. Para redacción libre añade una rúbrica de contenido, orden, cohesión y ortografía con ejemplo tras entregar. Deja la valoración abierta fuera de la nota automática y conserva el número previsto de preguntas corregibles.
+
+### Inglés de Álvaro · Refuerzo de Listening
+
+En exámenes completos y repasos generales de Inglés de 5.º, incluye comprensión oral aunque no se mencione. Respeta las destrezas y proporciones que pida la familia. Si se pide exclusivamente Reading, Grammar u otra destreza sin Listening, mantén ese alcance. No apliques estas cuotas a Marta ni a asignaturas bilingües de Ciencias.
+
+**Reparto por defecto.** En cada bloque de 50 prepara el doble de preguntas de cada categoría que se mostrarán. Sortea por bloque y categoría sin reemplazo para mantener las cuotas en cada intento y reinicio.
+
+| Modalidad | Por bloque visible de 25 | Listening por intento |
+| --- | --- | --- |
+| Inglés completo | 10 Listening, 4 Writing, 4 Grammar, 4 Vocabulary y 3 Reading en el primer bloque. En el segundo, intercambia las cantidades de Grammar y Reading. | 20 de 50 |
+| Writing & Listening | 15 Listening y 10 Writing | 30 de 50 |
+| Solo Listening | 25 Listening | 50 de 50 |
+
+**Diseño de las escuchas**
+
+- Usa el vocabulario, las estructuras y el acento de la unidad. Si hay un modelo de evaluación disponible, sigue su formato. Escribe audios originales con situaciones familiares, como un encargo, una conversación en clase o un mensaje de voz.
+- En el bloque 1 usa frases o diálogos de 1 a 3 intervenciones para identificar el tema y datos concretos como personas, cantidades, horas o lugares. En el bloque 2 usa mensajes de 3 a 6 frases o turnos para seguir instrucciones, ordenar acciones y distinguir una primera propuesta de la decisión final.
+- Etiqueta cada pregunta con una habilidad principal (idea general, detalle, secuencia o cambio de información). Incluye las cuatro en cada intento con Listening, repartidas entre ambos bloques. Varía hablantes, situaciones y respuestas. Evita repetir el mismo guion en preguntas independientes.
+- Antes de entregar, muestra la pregunta y las opciones o el campo de respuesta. Reserva la transcripción, traducción y pistas de corrección para después. Comprueba que sin escuchar no se pueda deducir la respuesta y que el audio justifique una sola solución.
+- Combina elección entre tres alternativas plausibles y respuestas breves. En comprensión oral acepta variantes equivalentes inequívocas, como `three` y `3`, o `7:30` y `half past seven`. Evalúa la ortografía por separado si se solicita dictado.
+- Ejemplo de cambio de información. Audio «Let’s meet at four. Oh, my class ends at four. Can we meet at half past four instead? — Sure!». Pregunta «What time will they meet?». Acepta `4:30`, `four thirty` y `half past four`. Al corregir, explica que las cuatro fue la propuesta inicial y que «instead» introduce el cambio aceptado.
+
+**Reproducción y repaso**
+
+- Incluye una prueba de sonido con una frase ajena al examen. Usa audios disponibles autorizados o `speechSynthesis` con voz inglesa, preferentemente del acento de la unidad. Si hay varias voces, distingue los interlocutores. Comprueba la carga de voces también con `voiceschanged`.
+- Ofrece Escuchar, Repetir y Detener. Recomienda una primera escucha para captar el sentido y otra para confirmar detalles. En práctica permite repetir sin penalización y escuchar más despacio. En simulacros sigue los límites del modelo si se conocen. Cancela el audio anterior al cambiar de pregunta, entregar o reiniciar.
+- Si falla la reproducción, avisa, permite reintentar y conserva las respuestas. Evita puntuar como fallo un problema técnico. Si falta audio necesario, indica que la evaluación está incompleta y permite completar la escucha antes de calificar.
+- Tras entregar, muestra además de la nota global los aciertos y la nota de Listening sobre 10, con desglose por habilidad. En cada corrección permite volver a escuchar, muestra el guion, destaca la frase clave y explica en español por qué decide la respuesta. Recomienda qué practicar según los errores observados.
+- Añade «Practicar fallos de Listening» para repetir las escuchas falladas o en blanco sin pistas visibles ni cambios en la nota original. Oculta las soluciones hasta terminar el repaso. Si todo está bien, indica que no quedan escuchas pendientes.
 
 ## 4. Adaptación a 2.º de Primaria (Marta)
 
@@ -101,3 +151,7 @@ Contenidos orientativos de 2.º de la Comunidad de Madrid. Prioriza siempre lo q
 ## 9. Verificación antes de entregar
 
 Comprueba los 100 registros (50 + 50), el muestreo 25 + 25, el barajado, la corrección y las respuestas en blanco, el bloqueo tras entregar, el cronómetro, el reinicio y la adaptación a móvil. Si trabajas con archivos del proyecto, comprueba también los enlaces, las imágenes y la pestaña del curso en `index.html`. Informa de las verificaciones que no hayas podido ejecutar.
+
+En Inglés con Listening, verifica las cuotas y las habilidades en varios reinicios, la prueba de sonido, la repetición sin solapamientos, el caso sin voz inglesa, la ocultación del guion, las variantes aceptadas, la nota parcial y el repaso independiente. Distingue las pruebas automáticas de la comprobación auditiva real.
+
+En Inglés y Lengua de Álvaro verifica por separado práctica breve y simulacro, tamaño y distribución de cada intento, acceso a lecturas y audios, notas independientes y repetición de errores.
